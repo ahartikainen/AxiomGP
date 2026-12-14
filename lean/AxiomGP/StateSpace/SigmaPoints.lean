@@ -73,7 +73,7 @@ theorem sigma_covariance {n r : Nat} (f : FiniteGaussian.Factor â„š n r) (s : â„
   simp only [FiniteGaussian.Factor.moments, mm, transpose]
   apply Finset.sum_congr rfl
   intro t _
-  simp only [diag, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+  simp only [diag, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   unfold pairWeight
   field_simp
   ring

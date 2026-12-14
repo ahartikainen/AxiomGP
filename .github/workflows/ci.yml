@@ -10,7 +10,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Install pinned Lean toolchain
         run: |
           set -o pipefail
@@ -42,7 +44,7 @@ jobs:
           python3 scripts/package_audit.py --out "zip-axiomgp-audit-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.zip"
       - name: Upload consolidated verification evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: zip-axiomgp-audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: zip-axiomgp-audit-${{ github.run_id }}-${{ github.run_attempt }}.zip

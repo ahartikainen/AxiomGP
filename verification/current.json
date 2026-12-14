@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "round": "0005",
-  "scope": "Lean finite references, real kernel PSD (including positive mixtures and one-dimensional half-integer Matern), and selected Gaussian law theorems; no family-wide L3 or native L4",
+  "round": "0008",
+  "scope": "Lean reference batch 0006-0008: scoped structural proofs for filtering, spatial constraints/simulation, and splines. Real analytic Matern specifications audited separately; no family-wide L3 or native L4.",
   "algorithms": [
     {
       "id": "LA-001",
@@ -1663,6 +1663,282 @@
       ],
       "assumptions": "Finite component set; each component PSD, mixture weights nonnegative. Empty sums/products follow algebraic conventions.",
       "next": "Structured solver detection, general anisotropic spectral mixtures and native assembly."
+    },
+    {
+      "id": "SS-016",
+      "family": "state-space",
+      "scope": "Paired weighted point prediction and update with rank-aware gain and Joseph residual covariance",
+      "level": "L2",
+      "modules": [
+        "StateSpace/PointFilter"
+      ],
+      "definitions": [
+        "StateSpace.Nonlinear.pointPredict",
+        "StateSpace.Nonlinear.pointUpdate"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Nonlinear.pointJoseph_psd",
+        "AxiomGP.StateSpace.Nonlinear.pointJoseph_eq",
+        "AxiomGP.StateSpace.Nonlinear.pointUpdate_psd",
+        "AxiomGP.StateSpace.Nonlinear.pointPredict_psd",
+        "AxiomGP.StateSpace.Nonlinear.checkedCubature_sound",
+        "AxiomGP.StateSpace.Nonlinear.centralCorrection_psd"
+      ],
+      "assumptions": "Nonnegative covariance weights and PSD caller-supplied noise; affine covariance identity uses exact accepted gain.",
+      "next": "Signed UKF covariance weights, nonlinear approximation accuracy, ensemble-specific sampling laws."
+    },
+    {
+      "id": "SS-017",
+      "family": "state-space",
+      "scope": "Bounded iterated extended Kalman update from an unchanged prior",
+      "level": "L2",
+      "modules": [
+        "StateSpace/Iterated"
+      ],
+      "definitions": [
+        "StateSpace.Nonlinear.iterated",
+        "StateSpace.Nonlinear.linearizeAt"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Nonlinear.linearize_at",
+        "AxiomGP.StateSpace.Nonlinear.iteratedStep_psd",
+        "AxiomGP.StateSpace.Nonlinear.iterated_psd"
+      ],
+      "assumptions": "Supplied Jacobian; PSD prior, initial estimate covariance and noise.",
+      "next": "Verified derivatives, line search and convergence."
+    },
+    {
+      "id": "SS-018",
+      "family": "state-space",
+      "scope": "Checked covariance/precision conversion and information-form measurement update",
+      "level": "L2",
+      "modules": [
+        "StateSpace/Information"
+      ],
+      "definitions": [
+        "StateSpace.Information.encode",
+        "StateSpace.Information.decode",
+        "StateSpace.Information.update"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Information.encode_sound",
+        "AxiomGP.StateSpace.Information.decode_sound",
+        "AxiomGP.StateSpace.Information.decode_psd",
+        "AxiomGP.StateSpace.Information.encode_decode",
+        "AxiomGP.StateSpace.Information.observe_precision_psd",
+        "AxiomGP.StateSpace.Information.observe_psd",
+        "AxiomGP.StateSpace.Information.update_psd",
+        "AxiomGP.StateSpace.Information.covariance_identity"
+      ],
+      "assumptions": "Full-rank covariance and measurement noise; two-sided inverse checks; PSD hypotheses.",
+      "next": "Sparse information factorization, general information prediction and full Kalman equivalence."
+    },
+    {
+      "id": "SS-019",
+      "family": "state-space",
+      "scope": "Backward affine conditional moment kernel with Joseph covariance and supplied residual draw",
+      "level": "L2",
+      "modules": [
+        "StateSpace/BackwardKernel"
+      ],
+      "definitions": [
+        "StateSpace.reverseKernel",
+        "StateSpace.backwardDraw"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.reverse_noise_psd",
+        "AxiomGP.StateSpace.reverseKernel_sound",
+        "AxiomGP.StateSpace.reverse_smooth",
+        "AxiomGP.StateSpace.backwardDraw_zero"
+      ],
+      "assumptions": "Symmetric prior and process noise; consistent gain; PSD assumptions for conditional covariance.",
+      "next": "FFBS joint probability law, support checks for backward samples, fixed-lag smoother and streaming."
+    },
+    {
+      "id": "SS-020",
+      "family": "state-space",
+      "scope": "Scalar observed-segment elimination and semantic associativity",
+      "level": "L2",
+      "modules": [
+        "StateSpace/ScalarScan"
+      ],
+      "definitions": [
+        "StateSpace.ScalarScan.checkedCombine",
+        "StateSpace.ScalarScan.observedEdge",
+        "StateSpace.ScalarScan.terminal"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.ScalarScan.eliminate_identity",
+        "AxiomGP.StateSpace.ScalarScan.eliminate_minimum",
+        "AxiomGP.StateSpace.ScalarScan.eliminate_attains",
+        "AxiomGP.StateSpace.ScalarScan.checkedCombine_sound",
+        "AxiomGP.StateSpace.ScalarScan.combine_assoc_energy",
+        "AxiomGP.StateSpace.ScalarScan.observedEdge_energy"
+      ],
+      "assumptions": "All elimination pivots positive; measurement and process noise positive for Gaussian semantics. Exact rational energy; endpoint-independent Gaussian normalization omitted.",
+      "next": "Multivariate elimination, full filtering correspondence, parallel native execution and log normalizer."
+    },
+    {
+      "id": "SS-021",
+      "family": "state-space",
+      "scope": "Rectangular weighted covariance-factor prediction and Joseph update",
+      "level": "L2",
+      "modules": [
+        "Foundations/WeightedFactors"
+      ],
+      "definitions": [
+        "FiniteGaussian.transformFactor",
+        "FiniteGaussian.josephFactor"
+      ],
+      "theorems": [
+        "AxiomGP.FiniteGaussian.factorCov_entry",
+        "AxiomGP.FiniteGaussian.appendCov",
+        "AxiomGP.FiniteGaussian.transformCov",
+        "AxiomGP.FiniteGaussian.transformFactor_cov",
+        "AxiomGP.FiniteGaussian.josephFactor_cov",
+        "AxiomGP.FiniteGaussian.josephFactor_psd"
+      ],
+      "assumptions": "Nonnegative weights; checked gain supplied by caller; factor is rectangular, may grow.",
+      "next": "Direct triangular QR compression and numerical stability."
+    },
+    {
+      "id": "GE-016",
+      "family": "geostatistics",
+      "scope": "Inequality-constrained finite field mode with checked KKT certificate",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/ConstrainedFields"
+      ],
+      "definitions": [
+        "ConstrainedFields.check"
+      ],
+      "theorems": [
+        "AxiomGP.ConstrainedFields.check_sound",
+        "AxiomGP.ConstrainedFields.optimal",
+        "AxiomGP.ConstrainedFields.checked_optimal"
+      ],
+      "assumptions": "PSD quadratic matrix, feasible candidate, nonnegative multipliers, complementarity and stationarity.",
+      "next": "Active-set solver completeness, truncated Gaussian conditioning and nonlinear constraints."
+    },
+    {
+      "id": "GE-017",
+      "family": "geostatistics",
+      "scope": "Finite Hermite feature interpolation and generalized kernel side constraints",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/HermiteFeatures"
+      ],
+      "definitions": [
+        "Geostatistics.Hermite.interpolate",
+        "Geostatistics.Hermite.kernelInterpolate"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Hermite.observationGram_psd",
+        "AxiomGP.Geostatistics.Hermite.interpolate_exact",
+        "AxiomGP.Geostatistics.Hermite.kernelInterpolate_constraints"
+      ],
+      "assumptions": "Provided value/derivative rows or Gram matrix and drift; checked consistent solve.",
+      "next": "Analytic derivative kernels including radial RBF mixed derivatives, conditional positive definiteness."
+    },
+    {
+      "id": "GE-018",
+      "family": "geostatistics",
+      "scope": "Sequential Gaussian site simulation with supplied innovations and checked rational square roots",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/SequentialSimulation"
+      ],
+      "definitions": [
+        "Geostatistics.Simulation.siteValue",
+        "Geostatistics.Simulation.siteStep",
+        "Geostatistics.Simulation.sequential"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Simulation.siteValue_sound",
+        "AxiomGP.Geostatistics.Simulation.identity_draw",
+        "AxiomGP.Geostatistics.Simulation.sequential_length"
+      ],
+      "assumptions": "Consistent covariance; supplied standardized draws; roots nonnegative and exactly square to current variance.",
+      "next": "Joint simulation distribution, external RNG law and approximate local neighborhoods."
+    },
+    {
+      "id": "SP-016",
+      "family": "splines",
+      "scope": "Cubic Hermite endpoint formulas and third-order integrated Wiener moment transitions",
+      "level": "L2",
+      "modules": [
+        "Splines/Hermite"
+      ],
+      "definitions": [
+        "Splines.hermite",
+        "Splines.hermiteDt",
+        "Splines.iwp3"
+      ],
+      "theorems": [
+        "AxiomGP.Splines.hermite_left",
+        "AxiomGP.Splines.hermite_right",
+        "AxiomGP.Splines.hermite_slope_left",
+        "AxiomGP.Splines.hermite_slope_right",
+        "AxiomGP.Splines.iwp3_matrix_comp",
+        "AxiomGP.Splines.iwp3_cov_symm",
+        "AxiomGP.Splines.iwp3_cov_comp",
+        "AxiomGP.Splines.iwp3_cov_psd"
+      ],
+      "assumptions": "Exact rational normalized segment coordinate; nonnegative elapsed time and diffusion for PSD.",
+      "next": "Actual analytic derivative bridge, general arbitrary-order IWP and smoothing spline priors."
+    },
+    {
+      "id": "SP-017",
+      "family": "splines",
+      "scope": "Second-order integrated Wiener bridge conditional moments and cubic Hermite mean identity",
+      "level": "L2",
+      "modules": [
+        "Splines/IWPBridge"
+      ],
+      "definitions": [
+        "Splines.bridgeGain",
+        "Splines.bridge"
+      ],
+      "theorems": [
+        "AxiomGP.Splines.bridgeGain_residual",
+        "AxiomGP.Splines.bridgeMean_value",
+        "AxiomGP.Splines.bridgeMean_slope",
+        "AxiomGP.Splines.bridgeCovariance_psd",
+        "AxiomGP.Splines.bridgeCovariance_subtractive",
+        "AxiomGP.Splines.bridge_psd"
+      ],
+      "assumptions": "Positive segment length/diffusion and normalized time in [0,1]; endpoint value and slope supplied.",
+      "next": "Full bridge conditional probability law, natural spline and penalized objective equivalence."
+    },
+    {
+      "id": "SS-022",
+      "family": "state-space",
+      "scope": "Exact real OU and dimensionless half-integer Matern transition identities",
+      "level": "L0",
+      "modules": [
+        "StateSpace/MaternTransitions"
+      ],
+      "definitions": [
+        "StateSpace.Stationary.ou",
+        "StateSpace.Stationary.m32",
+        "StateSpace.Stationary.m52"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Stationary.stationary_covariance",
+        "AxiomGP.StateSpace.Stationary.stationary_compose",
+        "AxiomGP.StateSpace.Stationary.ou_noise_psd",
+        "AxiomGP.StateSpace.Stationary.ou_matrix_comp",
+        "AxiomGP.StateSpace.Stationary.m32_matrix_comp",
+        "AxiomGP.StateSpace.Stationary.m32_semigroup",
+        "AxiomGP.StateSpace.Stationary.m32_prior_psd",
+        "AxiomGP.StateSpace.Stationary.m32_kernel",
+        "AxiomGP.StateSpace.Stationary.m52_matrix_comp",
+        "AxiomGP.StateSpace.Stationary.m52_semigroup",
+        "AxiomGP.StateSpace.Stationary.m52_prior_psd",
+        "AxiomGP.StateSpace.Stationary.m52_kernel"
+      ],
+      "assumptions": "Real-valued specifications, not executable rational solvers. Nonnegative variance/time for OU noise PSD.",
+      "next": "Executable interval-to-transition evaluator, native state space solver, remaining Matern transition noise PSD if not separately proved."
     }
   ]
 }

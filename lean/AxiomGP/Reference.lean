@@ -61,3 +61,14 @@ import AxiomGP.StateSpace.Masked
 import AxiomGP.StateSpace.Nonlinear
 import AxiomGP.StateSpace.SigmaPoints
 import AxiomGP.Structured.Operators
+import AxiomGP.Foundations.WeightedFactors
+import AxiomGP.Geostatistics.ConstrainedFields
+import AxiomGP.Geostatistics.HermiteFeatures
+import AxiomGP.Geostatistics.SequentialSimulation
+import AxiomGP.Splines.Hermite
+import AxiomGP.Splines.IWPBridge
+import AxiomGP.StateSpace.BackwardKernel
+import AxiomGP.StateSpace.Information
+import AxiomGP.StateSpace.Iterated
+import AxiomGP.StateSpace.PointFilter
+import AxiomGP.StateSpace.ScalarScan

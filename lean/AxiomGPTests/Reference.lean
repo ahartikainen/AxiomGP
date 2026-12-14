@@ -482,4 +482,102 @@ def obsStencil : QMat 1 2 := fun _ j => if j.val = 0 then -1 else 1
 #guard Kernels.separable (fun _ : Fin 2 => Kernels.compactWindow (2 : ℚ)) (vec2 0 0) (vec2 2 0) == 0
 #guard Kernels.separable (fun _ : Fin 0 => Kernels.compactWindow (2 : ℚ)) vzero vzero == 1
 
+-- Rounds 006-008: moment transforms, filter variants, constrained fields,
+-- conditional simulation, observed-segment reduction and stochastic splines.
+def batchPoint : StateSpace.Nonlinear.WeightedPoints 1 3 :=
+  StateSpace.Nonlinear.symmetricSigma sigScalar 2
+#guard (match StateSpace.Nonlinear.pointUpdate batchPoint (fun x => one (3*x 0+2)) (scalar 1) (one 8) with
+  | some z => z.mean 0 == 9/5 && z.covariance 0 0 == 1/10 | none => false)
+#guard (match StateSpace.Nonlinear.pointUpdate batchPoint (fun x => one (x 0^2)) (scalar 1) (one 7) with
+  | some z => z.mean 0 == 0 && z.covariance 0 0 == 1 | none => false)
+#guard (StateSpace.Nonlinear.pointUpdate {batchPoint with covarianceWeights := fun _ => -1} id (scalar 1) (one 1)).isNone
+#guard (StateSpace.Nonlinear.pointPredict batchPoint (fun x => one (2*x 0+1)) (scalar 3)).covariance 0 0 == 7
+#guard (match StateSpace.Nonlinear.checkedCubature sigScalar 1 with
+  | some s => s.meanWeights 0 == 0 && s.meanWeights 1 == 1/2 && s.meanWeights 2 == 1/2 | none => false)
+#guard (StateSpace.Nonlinear.checkedCubature sigScalar 2).isNone
+#guard (match StateSpace.Nonlinear.withCentralCorrection batchPoint 2 with
+  | some z => z.covarianceWeights 0 == 11/4 && z.meanWeights 0 == 3/4 | none => false)
+#guard (StateSpace.Nonlinear.withCentralCorrection batchPoint (-1)).isNone
+#guard (match StateSpace.Nonlinear.iterated (scalarMoments 0 1) (fun x => one (2*x 0+1))
+  (fun _ => scalar 2) (scalar 1) (one 5) 3 (scalarMoments 0 1) with
+  | some z => z.mean 0 == 8/5 && z.covariance 0 0 == 1/5 | none => false)
+#guard (match StateSpace.Nonlinear.iterated (scalarMoments 0 1) (fun x => one (x 0^2))
+  (fun x => scalar (2*x 0)) (scalar 1) (one 4) 0 (scalarMoments 2 3) with
+  | some z => z.mean 0 == 2 && z.covariance 0 0 == 3 | none => false)
+#guard (match StateSpace.Information.update (scalarMoments 1 2) (scalarObs 3 4) (one 7) with
+  | some z => z.mean 0 == 23/11 && z.covariance 0 0 == 4/11 | none => false)
+#guard (StateSpace.Information.update (scalarMoments 1 0) (scalarObs 1 1) (one 4)).isNone
+#guard (StateSpace.Information.update (scalarMoments 1 1) (scalarObs 1 0) (one 4)).isNone
+#guard (match StateSpace.Information.encode (scalarMoments 3 2) >>= StateSpace.Information.decode with
+  | some z => z.mean 0 == 3 && z.covariance 0 0 == 2 | none => false)
+def reverseT : StateSpace.Transition ℚ 1 := ⟨scalar 1,one 0,scalar 1⟩
+#guard (match StateSpace.reverseKernel (scalarMoments 0 1) reverseT with
+  | some z => z.matrix 0 0 == 1/2 && z.noise 0 0 == 1/2 && (StateSpace.predict z (scalarMoments 2 1)).covariance 0 0 == 3/4 | none => false)
+#guard (match StateSpace.reverseKernel (scalarMoments 3 0) {reverseT with noise := scalar 0} with
+  | some z => z.matrix 0 0 == 0 && z.offset 0 == 3 && z.noise 0 0 == 0 | none => false)
+#guard StateSpace.backwardDraw reverseT (one 2) (one (-3)) 0 == -1
+
+def factorPrior : FiniteGaussian.Factor ℚ 1 1 := ⟨one 0,scalar 2,one 1⟩
+def factorNoise : FiniteGaussian.Factor ℚ 1 1 := ⟨one 0,scalar 1,one 1⟩
+#guard (FiniteGaussian.josephFactor factorPrior (scalar 1) factorNoise (scalar (4/5)) (one 5) (one 0)).moments.covariance 0 0 == 4/5
+#guard (FiniteGaussian.josephFactor factorPrior (scalar 1) factorNoise (scalar (4/5)) (one 5) (one 0)).mean 0 == 4
+#guard (FiniteGaussian.transformFactor factorPrior (scalar 2) (one 3) factorNoise).moments.covariance 0 0 == 17
+#guard (FiniteGaussian.transformFactor factorPrior (scalar 2) (one 3) factorNoise).mean 0 == 3
+
+def scanEdge1 := StateSpace.ScalarScan.observedEdge 1 0 1 1 0 1 3
+def scanEdge2 := StateSpace.ScalarScan.observedEdge 1 0 1 1 0 1 1
+def scanEdge3 := StateSpace.ScalarScan.observedEdge 2 1 3 1 2 4 5
+#guard StateSpace.ScalarScan.terminal scanEdge1 0 1 == some (2,2/3)
+#guard (StateSpace.ScalarScan.checkedCombine scanEdge1 scanEdge2 >>= fun s => StateSpace.ScalarScan.terminal s 0 1) == some (11/8,5/8)
+#guard StateSpace.ScalarScan.energy (StateSpace.ScalarScan.combine (StateSpace.ScalarScan.combine scanEdge1 scanEdge2) scanEdge3) 2 7 ==
+  StateSpace.ScalarScan.energy (StateSpace.ScalarScan.combine scanEdge1 (StateSpace.ScalarScan.combine scanEdge2 scanEdge3)) 2 7
+#guard StateSpace.ScalarScan.energy scanEdge3 2 7 == (16/3 : ℚ)
+#guard (StateSpace.ScalarScan.checkedCombine ⟨0,0,0,0,0,0⟩ ⟨0,0,0,0,0,0⟩).isNone
+#guard (StateSpace.ScalarScan.terminal scanEdge1 0 0).isNone
+
+def inequalityProblem : Constrained.Problem ℚ 1 1 := ⟨scalar 1,one 2,scalar 1,one 1⟩
+#guard (ConstrainedFields.check inequalityProblem ⟨one 1,one 1⟩).isSome
+#guard (ConstrainedFields.check inequalityProblem ⟨one 2,one 0⟩).isNone
+#guard (ConstrainedFields.check inequalityProblem ⟨one 0,one 2⟩).isNone
+#guard (ConstrainedFields.check inequalityProblem ⟨one 1,one (-1)⟩).isNone
+#guard (ConstrainedFields.check {inequalityProblem with linearTerm := one 0} ⟨one 0,one 0⟩).isSome
+
+def hermiteRows : QMat 3 3 := fun i j => if i.val < 2 then (if i=j then 1 else 0) else 1
+#guard (match Geostatistics.Hermite.interpolate hermiteRows (fun i => if i.val=0 then 1 else if i.val=1 then 2 else 6) with
+  | some z => z 0 == 1 && z 1 == 2 && z 2 == 3 | none => false)
+#guard (Geostatistics.Hermite.interpolate (fun (_ : Fin 2) (_ : Fin 1) => 1) (vec2 1 2)).isNone
+#guard (match Geostatistics.Hermite.interpolate (fun (_ : Fin 2) (_ : Fin 1) => 1) (vec2 2 2) with
+  | some z => z 0 == 2 | none => false)
+#guard (match Geostatistics.Hermite.kernelInterpolate (mat2 1 0 0 1) (fun (_ : Fin 2) (_ : Fin 1) => 1) (vec2 1 3) with
+  | some z => z.primal 0 == -1 && z.primal 1 == 1 && z.multiplier 0 == 2 | none => false)
+
+def simPrior : Moments ℚ 2 := ⟨vec2 0 0,mat2 1 1 1 5⟩
+#guard (match Geostatistics.Simulation.sequential simPrior [⟨0,1,2⟩,⟨1,2,-1⟩] with
+  | some (vs,z) => vs == [2,0] && z.mean 0 == 2 && z.mean 1 == 0 && z.covariance 1 1 == 0 | none => false)
+#guard (Geostatistics.Simulation.sequential simPrior [⟨0,2,1⟩]).isNone
+#guard (Geostatistics.Simulation.sequential simPrior [⟨0,-1,1⟩]).isNone
+#guard (match Geostatistics.Simulation.sequential simPrior [⟨0,1,2⟩,⟨0,0,7⟩] with
+  | some (vs,_) => vs == [2,2] | none => false)
+#guard (match Geostatistics.Simulation.sequential simPrior [] with
+  | some (vs,z) => vs.isEmpty && z.covariance 1 1 == 5 | none => false)
+
+#guard Splines.hermite 2 0 2 0 0 (1/2) == 1
+#guard Splines.hermiteDt 2 0 2 0 0 (1/2) == 3
+#guard Splines.hermite 2 1 5 2 2 (1/4) == 2
+#guard Splines.iwp3Matrix 2 0 2 == 2
+#guard Splines.iwp3Cov 1 1 0 0 == 1/20
+#guard Splines.iwp3Cov 1 1 1 0 == 1/8
+#guard Splines.iwp3Cov 2 3 2 2 == 6
+#guard Splines.iwp3Cov 0 3 0 1 == 0
+#guard (StateSpace.compose (Splines.iwp3 1 2) (Splines.iwp3 2 2)).noise 0 2 == 9
+#guard (match Splines.bridge 2 1 (1/2) (vec2 0 0) (vec2 2 0) with
+  | some z => z.mean 0 == 1 && z.mean 1 == 3/2 && z.covariance 0 0 == 1/24 && z.covariance 1 1 == 1/8 | none => false)
+#guard (match Splines.bridge 2 1 0 (vec2 3 4) (vec2 7 9) with
+  | some z => z.mean 0 == 3 && z.mean 1 == 4 && z.covariance 1 1 == 0 | none => false)
+#guard (match Splines.bridge 2 1 1 (vec2 3 4) (vec2 7 9) with
+  | some z => z.mean 0 == 7 && z.mean 1 == 9 && z.covariance 0 0 == 0 | none => false)
+#guard (Splines.bridge 0 1 0 (vec2 0 0) (vec2 1 1)).isNone
+#guard (Splines.bridge 2 0 1 (vec2 0 0) (vec2 1 1)).isNone
+#guard (Splines.bridge 2 1 (3/2) (vec2 0 0) (vec2 1 1)).isNone
+
 end AxiomGPTests

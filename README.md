@@ -1,6 +1,6 @@
 # AxiomGP
 
-A Lean-first scientific computing project for Gaussian processes, stochastic processes, random fields, filtering, smoothing and structured probabilistic computation. **Round 0005: Lean only. All 77 registered reference scopes have L2 obligations.** Rust algorithms and Python/R/Julia bindings are planned, not implemented. Verification is incremental; this repository does not yet claim production-level formally verified inference.
+A Lean-first scientific computing project for Gaussian processes, stochastic processes, random fields, filtering, smoothing and structured probabilistic computation. **Round 0008: Lean only. 88 registered executable reference scopes have L2 obligations; one additional real-valued analytic scope is L0 with structural theorems.** Rust algorithms and Python/R/Julia bindings are planned, not implemented. Verification is incremental; this repository does not yet claim production-level formally verified inference.
 
 ## Build and audit
 
@@ -41,4 +41,4 @@ def model : GaussianProcesses.Model ℚ ℚ :=
 - `benchmarks/registry.json`: extensible external black-box targets including GPy, GPyTorch and GPflow; no benchmark adapters yet.
 - `rust/`, `bindings/python/`, `bindings/r/`, `bindings/julia/`: reserved design boundaries.
 
-Read [Round 0005](docs/round-0005.md), [Round 0004](docs/round-0004.md), [interoperability](docs/interoperability.md), [architecture](docs/architecture.md), [verification policy](docs/verification.md), and [research registry](research/README.md). AxiomAD, AxiomInfer and AxiomGeo adapters are optional future integrations, not dependencies of the Lean build. No L4 native claims. License choice is pending repository-owner selection.
+Read [Rounds 0006–0008](docs/round-0006-0008.md), [Round 0005](docs/round-0005.md), [Round 0004](docs/round-0004.md), [interoperability](docs/interoperability.md), [architecture](docs/architecture.md), [verification policy](docs/verification.md), and [research registry](research/README.md). AxiomAD, AxiomInfer and AxiomGeo adapters are optional future integrations, not dependencies of the Lean build. No L4 native claims. License choice is pending repository-owner selection.

@@ -10,3 +10,4 @@ import AxiomGP.Kernels.Compact
 import AxiomGP.Kernels.Matern
 import AxiomGP.Kernels.FiniteCombinations
 import AxiomGP.Kernels.ReferenceBridge
+import AxiomGP.StateSpace.MaternTransitions
