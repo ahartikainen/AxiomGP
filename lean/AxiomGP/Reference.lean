@@ -12,6 +12,7 @@ import AxiomGP.Foundations.Inverse
 import AxiomGP.Foundations.Linear
 import AxiomGP.Foundations.MatrixBridge
 import AxiomGP.Foundations.Moments
+import AxiomGP.Foundations.Pathwise
 import AxiomGP.Foundations.Probability
 import AxiomGP.Foundations.RankSolve
 import AxiomGP.Foundations.Solve
@@ -36,6 +37,7 @@ import AxiomGP.Kernels.Bounds
 import AxiomGP.Kernels.Closure
 import AxiomGP.Kernels.Continuous
 import AxiomGP.Kernels.Core
+import AxiomGP.Kernels.Observation
 import AxiomGP.Kernels.Variogram
 import AxiomGP.Likelihoods.LocalGaussian
 import AxiomGP.ProbabilisticNumerics.Quadrature
@@ -55,5 +57,7 @@ import AxiomGP.Splines.Penalties
 import AxiomGP.StateSpace.Composition
 import AxiomGP.StateSpace.Factorized
 import AxiomGP.StateSpace.Linear
+import AxiomGP.StateSpace.Masked
 import AxiomGP.StateSpace.Nonlinear
+import AxiomGP.StateSpace.SigmaPoints
 import AxiomGP.Structured.Operators

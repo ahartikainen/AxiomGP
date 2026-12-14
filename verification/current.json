@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "round": "0003",
-  "scope": "Lean finite reference, structural and selected law-bridge obligations only; no family-wide L3 or native L4",
+  "round": "0004",
+  "scope": "Lean finite references, real kernel PSD and selected Gaussian law theorems; no family-wide L3 or native L4",
   "algorithms": [
     {
       "id": "LA-001",
@@ -1287,6 +1287,225 @@
       ],
       "assumptions": "Supplied canonical conditional at selected parameter and checked precision solve.",
       "next": "Correct marginal and conditional probability laws; actual AxiomInfer integration."
+    },
+    {
+      "id": "GA-006",
+      "family": "gaussian",
+      "scope": "rectangular linear and affine Gaussian law pushforward and cross covariance",
+      "level": "L2",
+      "modules": [
+        "Foundations/AffineLaw"
+      ],
+      "definitions": [
+        "GaussianLaw.euclideanMap",
+        "GaussianLaw.linearSpec",
+        "GaussianLaw.affineSpec"
+      ],
+      "theorems": [
+        "AxiomGP.GaussianLaw.euclideanMap_apply",
+        "AxiomGP.GaussianLaw.linear_covariance",
+        "AxiomGP.GaussianLaw.law_linear",
+        "AxiomGP.GaussianLaw.law_translate",
+        "AxiomGP.GaussianLaw.law_affine"
+      ],
+      "assumptions": "Validated real covariance, finite dimensions; rank deficiency allowed.",
+      "next": "Extend to joint conditional probability kernels and path-space laws."
+    },
+    {
+      "id": "GA-007",
+      "family": "gaussian",
+      "scope": "actual finite Gaussian marginal law consistency under arbitrary index selection",
+      "level": "L2",
+      "modules": [
+        "Foundations/AffineLaw"
+      ],
+      "definitions": [
+        "GaussianLaw.marginalSpec"
+      ],
+      "theorems": [
+        "AxiomGP.GaussianLaw.marginal_linear",
+        "AxiomGP.GaussianLaw.law_marginal",
+        "AxiomGP.GaussianLaw.gp_law_consistency"
+      ],
+      "assumptions": "Finite selections with duplicates; any valid real GP parameter specification.",
+      "next": "Construct projective measure families and prove process existence."
+    },
+    {
+      "id": "GP-004",
+      "family": "gaussian_process",
+      "scope": "checked pathwise conditioning, residual covariance, PSD and orthogonality",
+      "level": "L2",
+      "modules": [
+        "Foundations/Pathwise"
+      ],
+      "definitions": [
+        "Pathwise.joint",
+        "Pathwise.residual",
+        "Pathwise.draw",
+        "Pathwise.checkedDraw"
+      ],
+      "theorems": [
+        "AxiomGP.Pathwise.residual_cross_zero",
+        "AxiomGP.Pathwise.cross_transpose",
+        "AxiomGP.Pathwise.residual_covariance",
+        "AxiomGP.Pathwise.residual_covariance_psd",
+        "AxiomGP.Pathwise.draw_affine",
+        "AxiomGP.Pathwise.checkedDraw_affine"
+      ],
+      "assumptions": "Finite linear source representation, symmetric or PSD covariance as appropriate, checked gain and supported observation.",
+      "next": "Conditional law and efficient conditional sampling with certified RNG."
+    },
+    {
+      "id": "GP-005",
+      "family": "gaussian_process",
+      "scope": "Gaussian law of pathwise update and residual independence",
+      "level": "L2",
+      "modules": [
+        "Foundations/ConditionalDrawLaw"
+      ],
+      "definitions": [
+        "Pathwise.drawSpec"
+      ],
+      "theorems": [
+        "AxiomGP.Pathwise.drawSpec_covariance",
+        "AxiomGP.Pathwise.drawSpec_mean",
+        "AxiomGP.Pathwise.law_draw",
+        "AxiomGP.Pathwise.linear_independent",
+        "AxiomGP.Pathwise.residual_independent"
+      ],
+      "assumptions": "Valid real Gaussian source; gain satisfies covariance equation for residual independence and subtractive covariance.",
+      "next": "Disintegration, observation support and native sampling."
+    },
+    {
+      "id": "KE-005",
+      "family": "kernel",
+      "scope": "rank-one envelopes, convergent kernel series, entrywise exponential and RBF PSD",
+      "level": "L2",
+      "modules": [
+        "Kernels/Positive"
+      ],
+      "definitions": [
+        "Kernels.rankOne",
+        "Kernels.envelope",
+        "Kernels.rbfCoordinates"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.rankOne_valid",
+        "AxiomGP.Kernels.constant_valid",
+        "AxiomGP.Kernels.envelope_valid",
+        "AxiomGP.Kernels.series_valid",
+        "AxiomGP.Kernels.exp_valid",
+        "AxiomGP.Kernels.rbfCoordinates_valid",
+        "AxiomGP.Kernels.squaredExponential_valid"
+      ],
+      "assumptions": "Real PSD inputs, pointwise series convergence, nonnegative variance, positive length scale.",
+      "next": "Native kernel matrix rounding, Matern PSD, other kernel families."
+    },
+    {
+      "id": "KE-006",
+      "family": "kernel",
+      "scope": "Brownian covariance on nonnegative times and real exponential PSD",
+      "level": "L2",
+      "modules": [
+        "Kernels/Positive"
+      ],
+      "definitions": [
+        "Kernels.exponential"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.brownian_nonnegative_valid",
+        "AxiomGP.Kernels.exponential_unit_valid",
+        "AxiomGP.Kernels.exponential_valid"
+      ],
+      "assumptions": "Finite arbitrary sample locations, positive length scale, nonnegative variance.",
+      "next": "Process-level Brownian path and OU state-space equivalence."
+    },
+    {
+      "id": "KE-007",
+      "family": "kernel",
+      "scope": "cosine, periodic RBF and spectral component PSD",
+      "level": "L2",
+      "modules": [
+        "Kernels/Periodic"
+      ],
+      "definitions": [
+        "Kernels.circleFeatures",
+        "Kernels.cosineKernel",
+        "Kernels.periodic",
+        "Kernels.spectralComponent"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.cosine_valid",
+        "AxiomGP.Kernels.periodic_valid",
+        "AxiomGP.Kernels.periodic_closed_form",
+        "AxiomGP.Kernels.spectralComponent_valid"
+      ],
+      "assumptions": "Ideal real kernels, nonnegative variance and positive length scale; positive period for physical interpretation.",
+      "next": "Certified trigonometric reference evaluation, spectral fitting and rational quadratic kernels."
+    },
+    {
+      "id": "KE-008",
+      "family": "kernel",
+      "scope": "finite linear observation Gram PSD, composition and cross covariance symmetry",
+      "level": "L2",
+      "modules": [
+        "Kernels/Observation"
+      ],
+      "definitions": [
+        "Kernels.observationGram",
+        "Kernels.observationCross"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.observationGram_psd",
+        "AxiomGP.Kernels.observationGram_compose",
+        "AxiomGP.Kernels.observationGram_selection",
+        "AxiomGP.Kernels.observationCross_transpose"
+      ],
+      "assumptions": "Finite covariance and linear maps over a commutative ordered ring.",
+      "next": "Continuous derivatives and integrals with approximation error."
+    },
+    {
+      "id": "SS-005",
+      "family": "state_space",
+      "scope": "partial measurement selection, covariance consistency and successful update PSD",
+      "level": "L2",
+      "modules": [
+        "StateSpace/Masked"
+      ],
+      "definitions": [
+        "StateSpace.selectObservation",
+        "StateSpace.filterSelected"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.selectObservation_psd",
+        "AxiomGP.StateSpace.selectObservation_compose",
+        "AxiomGP.StateSpace.filterSelected_psd"
+      ],
+      "assumptions": "Exact rational solve, valid prior/process/measurement noise; singular selected covariance may be rejected.",
+      "next": "Rank-aware masked updates and dynamic array API."
+    },
+    {
+      "id": "SS-006",
+      "family": "state_space",
+      "scope": "checked symmetric rational sigma-point moment matching and nonlinear propagation PSD",
+      "level": "L2",
+      "modules": [
+        "StateSpace/SigmaPoints"
+      ],
+      "definitions": [
+        "StateSpace.Nonlinear.symmetricSigma",
+        "StateSpace.Nonlinear.checkedSigma",
+        "StateSpace.Nonlinear.mapPoints"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Nonlinear.sigmaWeights_sum",
+        "AxiomGP.StateSpace.Nonlinear.sigma_mean",
+        "AxiomGP.StateSpace.Nonlinear.sigma_covariance",
+        "AxiomGP.StateSpace.Nonlinear.checkedSigma_sound",
+        "AxiomGP.StateSpace.Nonlinear.mapPoints_psd"
+      ],
+      "assumptions": "Weighted factor, nonzero scale and nonnegative accepted weights.",
+      "next": "Complete nonlinear filter and smoother, canonical UKF and higher-order integration rules."
     }
   ]
 }

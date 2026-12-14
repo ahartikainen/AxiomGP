@@ -389,4 +389,65 @@ def ioPolicy : Interop.ProviderRequest := ⟨ioRequest,true,100,some ⟨ioMetric
 #guard (match Interop.chooseProvider ioPolicy [{ioCandidate with bytes := 101},ioCandidate] with
   | some c => c.bytes == 100 | none => false)
 
+
+-- Round 004: common pathwise updates, singular support, partial observations,
+-- weighted observations and a moment-matching sigma rule.
+def pwModel : Moments ℚ 2 := ⟨vec2 0 0, mat2 1 0 0 1⟩
+def pwOperator : Pathwise.JointOperator ℚ 2 1 1 :=
+  ⟨fun _ j => if j.val = 0 then 1 else 0, fun _ _ => 1⟩
+#guard (match Pathwise.checkedDraw pwModel pwOperator (vec2 1 3) (one 6) with
+  | some z => z 0 == 2 | none => false)
+#guard (match Pathwise.checkedDraw pwModel pwOperator (vec2 1 3) (one 4) with
+  | some z => z 0 == 1 | none => false)
+#guard Pathwise.cross pwModel.covariance (Pathwise.residual pwOperator (scalar (1/2))) pwOperator.observation 0 0 == 0
+#guard Pathwise.cross pwModel.covariance (Pathwise.residual pwOperator (scalar (1/2))) (Pathwise.residual pwOperator (scalar (1/2))) 0 0 == 1/2
+#guard (Pathwise.checkedDraw {pwModel with covariance := mzero} pwOperator (vec2 0 0) (one 1)).isNone
+#guard (match Pathwise.checkedDraw {pwModel with covariance := mzero} pwOperator (vec2 0 0) (one 0) with
+  | some z => z 0 == 0 | none => false)
+
+def maskTransition : StateSpace.Transition ℚ 1 := ⟨scalar 1, one 0, scalar 0⟩
+def maskObservation : LinearObservation ℚ 1 2 :=
+  ⟨fun i _ => if i.val = 0 then 1 else 2, vec2 0 0, mat2 2 1 1 3⟩
+#guard (StateSpace.selectObservation maskObservation (fun _ : Fin 1 => (1 : Fin 2))).noise 0 0 == 3
+#guard (StateSpace.selectObservation maskObservation (fun i : Fin 2 => if i.val = 0 then (1 : Fin 2) else 0)).noise 0 1 == 1
+#guard (StateSpace.selectObservation maskObservation (fun i : Fin 2 => if i.val = 0 then (1 : Fin 2) else 0)).noise 0 0 == 3
+#guard (match StateSpace.filterSelected (scalarMoments 0 1) maskTransition maskObservation (fun _ : Fin 1 => (1 : Fin 2)) (one 7) with
+  | some z => z.filtered.mean 0 == 2 && z.filtered.covariance 0 0 == 3/7 | none => false)
+#guard (match StateSpace.filterSelected (scalarMoments 0 1) maskTransition maskObservation (fun i : Fin 0 => Fin.elim0 i) vzero with
+  | some z => z.filtered.mean 0 == 0 && z.filtered.covariance 0 0 == 1 | none => false)
+-- Repeated observations produce a singular submatrix; the full-rank filter rejects it.
+#guard (StateSpace.filterSelected (scalarMoments 0 1) maskTransition maskObservation (fun _ : Fin 2 => (1 : Fin 2)) (vec2 7 7)).isNone
+
+def sigFactor : FiniteGaussian.Factor ℚ 2 2 := ⟨vec2 2 (-1), mat2 1 0 1 1, vec2 1 2⟩
+#guard (match StateSpace.Nonlinear.checkedSigma sigFactor 2 with
+  | some z => StateSpace.Nonlinear.mean z 0 == 2 && StateSpace.Nonlinear.mean z 1 == -1 | none => false)
+#guard (match StateSpace.Nonlinear.checkedSigma sigFactor 2 with
+  | some z => StateSpace.Nonlinear.covariance z 0 0 == 1 && StateSpace.Nonlinear.covariance z 0 1 == 1 && StateSpace.Nonlinear.covariance z 1 1 == 3 | none => false)
+#guard (StateSpace.Nonlinear.checkedSigma sigFactor 0).isNone
+#guard (StateSpace.Nonlinear.checkedSigma sigFactor 1).isNone
+#guard (StateSpace.Nonlinear.checkedSigma {sigFactor with variance := vec2 1 (-2)} 2).isNone
+#guard (match StateSpace.Nonlinear.checkedSigma {sigFactor with variance := vec2 0 0} 2 with
+  | some z => StateSpace.Nonlinear.covariance z 0 0 == 0 && z.meanWeights 0 == 1 | none => false)
+def sigScalar : FiniteGaussian.Factor ℚ 1 1 := ⟨one 0, scalar 1, one 1⟩
+#guard (match StateSpace.Nonlinear.checkedSigma sigScalar 2 with
+  | some z => z.meanWeights 0 == 3/4 && z.meanWeights 1 == 1/8 && z.meanWeights 2 == 1/8 | none => false)
+#guard (match StateSpace.Nonlinear.checkedSigma sigScalar 2 with
+  | some z => let q := StateSpace.Nonlinear.mapPoints z (fun x => one (x 0 ^ 2))
+              StateSpace.Nonlinear.mean q 0 == 1 && StateSpace.Nonlinear.covariance q 0 0 == 3
+  | none => false)
+#guard (match StateSpace.Nonlinear.checkedSigma sigScalar 2 with
+  | some z => let q := StateSpace.Nonlinear.mapPoints z (fun x => one (3*x 0 + 2))
+              StateSpace.Nonlinear.mean q 0 == 2 && StateSpace.Nonlinear.covariance q 0 0 == 9
+  | none => false)
+
+def obsKernel : Kernels.Kernel ℚ ℚ := fun x y => x*y
+def obsPoints : QVec 2 := vec2 2 3
+def obsAverage : QMat 1 2 := fun _ _ => 1/2
+def obsStencil : QMat 1 2 := fun _ j => if j.val = 0 then -1 else 1
+#guard Kernels.observationGram obsKernel obsPoints obsAverage 0 0 == 25/4
+#guard Kernels.observationGram obsKernel obsPoints obsStencil 0 0 == 1
+#guard Kernels.observationCross obsKernel obsPoints obsAverage obsStencil 0 0 == 5/2
+#guard Kernels.observationGram obsKernel obsPoints (mm (scalar 2) obsAverage) 0 0 == 25
+#guard Kernels.observationGram obsKernel obsPoints (select (fun _ : Fin 1 => (1 : Fin 2))) 0 0 == 9
+
 end AxiomGPTests
