@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 4,
+  "round": 5,
   "allow_axioms": [
     "propext",
     "Classical.choice",
@@ -804,6 +804,30 @@
       "source": "lean/AxiomGP/Kernels/Closure.lean"
     },
     {
+      "name": "AxiomGP.Kernels.intervalFeature_product",
+      "source": "lean/AxiomGP/Kernels/Compact.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.windowOverlap_integral",
+      "source": "lean/AxiomGP/Kernels/Compact.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.windowOverlap_valid",
+      "source": "lean/AxiomGP/Kernels/Compact.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.compactWindow_valid",
+      "source": "lean/AxiomGP/Kernels/Compact.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.compactWindow_diagonal",
+      "source": "lean/AxiomGP/Kernels/Compact.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.compactWindow_support",
+      "source": "lean/AxiomGP/Kernels/Compact.lean"
+    },
+    {
       "name": "AxiomGP.Kernels.squaredExponential_diagonal",
       "source": "lean/AxiomGP/Kernels/Continuous.lean"
     },
@@ -840,6 +864,94 @@
       "source": "lean/AxiomGP/Kernels/Core.lean"
     },
     {
+      "name": "AxiomGP.Kernels.finiteMixture_valid",
+      "source": "lean/AxiomGP/Kernels/FiniteCombinations.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.finiteProduct_valid",
+      "source": "lean/AxiomGP/Kernels/FiniteCombinations.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.separable_valid",
+      "source": "lean/AxiomGP/Kernels/FiniteCombinations.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.gammaMoment_integrable",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.gammaMoment_integral",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.gammaMoment_shift_integrable",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.gammaMoment_shift_integral",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.causalFeature_product",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.overlapMoment_integrable",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.causalFeature_integrable",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.overlapMoment_integral",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.maternScale_nonneg",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.maternUnit_ordered_integral",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.maternUnit_symm",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.maternUnit_integral",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.maternUnit_valid",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.matern32_valid",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.matern52_valid",
+      "source": "lean/AxiomGP/Kernels/Matern.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.mixture_valid",
+      "source": "lean/AxiomGP/Kernels/Mixture.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.distanceSquared_nonneg",
+      "source": "lean/AxiomGP/Kernels/Mixture.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.gaussianRate_valid",
+      "source": "lean/AxiomGP/Kernels/Mixture.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.rationalQuadratic_valid",
+      "source": "lean/AxiomGP/Kernels/Mixture.lean"
+    },
+    {
       "name": "AxiomGP.Kernels.observationGram_psd",
       "source": "lean/AxiomGP/Kernels/Observation.lean"
     },
@@ -854,6 +966,26 @@
     {
       "name": "AxiomGP.Kernels.observationCross_transpose",
       "source": "lean/AxiomGP/Kernels/Observation.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.polynomialKernel_valid",
+      "source": "lean/AxiomGP/Kernels/Parametric.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.nugget_valid",
+      "source": "lean/AxiomGP/Kernels/Parametric.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.gatedSum_valid",
+      "source": "lean/AxiomGP/Kernels/Parametric.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.checkedRationalQuadratic_parameters",
+      "source": "lean/AxiomGP/Kernels/Parametric.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.checkedRationalQuadratic_positive",
+      "source": "lean/AxiomGP/Kernels/Parametric.lean"
     },
     {
       "name": "AxiomGP.Kernels.cosine_valid",
@@ -910,6 +1042,10 @@
     {
       "name": "AxiomGP.Kernels.exponential_valid",
       "source": "lean/AxiomGP/Kernels/Positive.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.checkedRationalQuadratic_sound",
+      "source": "lean/AxiomGP/Kernels/ReferenceBridge.lean"
     },
     {
       "name": "AxiomGP.Kernels.quadratic_outer",

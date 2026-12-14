@@ -1,4 +1,7 @@
 import AxiomGP.Reference
+import AxiomGP.Kernels.Parametric
+import AxiomGP.Kernels.Compact
+import AxiomGP.Kernels.FiniteCombinations
 
 /-! Exact regression fixtures; these are tests, not proofs of general algorithms. -/
 namespace AxiomGPTests
@@ -449,5 +452,34 @@ def obsStencil : QMat 1 2 := fun _ j => if j.val = 0 then -1 else 1
 #guard Kernels.observationCross obsKernel obsPoints obsAverage obsStencil 0 0 == 5/2
 #guard Kernels.observationGram obsKernel obsPoints (mm (scalar 2) obsAverage) 0 0 == 25
 #guard Kernels.observationGram obsKernel obsPoints (select (fun _ : Fin 1 => (1 : Fin 2))) 0 0 == 9
+
+-- Round 005: executable integer-shape RQ and algebraic kernels.
+#guard Kernels.checkedRationalQuadratic 1 1 (vec2 0 0) (vec2 1 2) == some (1/6)
+#guard Kernels.checkedRationalQuadratic 2 1 (vec2 0 0) (vec2 1 2) == some (1/36)
+#guard Kernels.checkedRationalQuadratic 2 3 (vec2 5 (-2)) (vec2 5 (-2)) == some 1
+#guard Kernels.checkedRationalQuadratic 3 0 (vec2 0 0) (vec2 9 3) == some 1
+#guard (Kernels.checkedRationalQuadratic 0 1 (one 1) (one 2)).isNone
+#guard (Kernels.checkedRationalQuadratic 1 (-1) (one 1) (one 2)).isNone
+#guard Kernels.checkedRationalQuadratic 2 (1/2) (vec2 2 4) (vec2 4 2) == some (1/25)
+#guard Kernels.polynomialKernel 2 3 2 (vec2 1 2) (vec2 3 4) == 1225
+#guard Kernels.polynomialKernel 1 1 3 (one (-3)) (one 2) == -125
+#guard Kernels.polynomialKernel 0 0 0 (one 0) (one 0) == 1
+#guard Kernels.nugget (7 : ℚ) (2 : ℚ) 2 == 7
+#guard Kernels.nugget (7 : ℚ) (2 : ℚ) 3 == 0
+#guard Kernels.gatedSum (fun x : ℚ => x) (Kernels.constant 2) (Kernels.constant 3) 1 0 == 0
+#guard Kernels.gatedSum (fun x : ℚ => x) (Kernels.constant 2) (Kernels.constant 3) (1/2) (1/2) == 5/4
+#guard Kernels.windowOverlap (2 : ℚ) 0 1 == 1
+#guard Kernels.windowOverlap (2 : ℚ) 0 (-1) == 1
+#guard Kernels.windowOverlap (2 : ℚ) 0 2 == 0
+#guard Kernels.windowOverlap (2 : ℚ) 0 3 == 0
+#guard Kernels.compactWindow (2 : ℚ) 10 10 == 1
+#guard Kernels.compactWindow (2 : ℚ) 10 11 == 1/2
+#guard Kernels.compactWindow (2 : ℚ) 10 8 == 0
+#guard Kernels.finiteMixture ({0,1} : Finset Nat) (fun i => (i : ℚ)+1)
+    (fun i => Kernels.constant (X := ℚ) ((i : ℚ)+2)) 0 1 == 8
+#guard Kernels.finiteMixture (∅ : Finset Nat) (fun _ => (2 : ℚ)) (fun _ => Kernels.constant (X := ℚ) 3) 0 1 == 0
+#guard Kernels.separable (fun _ : Fin 2 => Kernels.compactWindow (2 : ℚ)) (vec2 0 0) (vec2 1 1) == 1/4
+#guard Kernels.separable (fun _ : Fin 2 => Kernels.compactWindow (2 : ℚ)) (vec2 0 0) (vec2 2 0) == 0
+#guard Kernels.separable (fun _ : Fin 0 => Kernels.compactWindow (2 : ℚ)) vzero vzero == 1
 
 end AxiomGPTests

@@ -4,3 +4,9 @@ import AxiomGP.Foundations.AffineLaw
 import AxiomGP.Foundations.ConditionalDrawLaw
 import AxiomGP.Kernels.Positive
 import AxiomGP.Kernels.Periodic
+import AxiomGP.Kernels.Mixture
+import AxiomGP.Kernels.Parametric
+import AxiomGP.Kernels.Compact
+import AxiomGP.Kernels.Matern
+import AxiomGP.Kernels.FiniteCombinations
+import AxiomGP.Kernels.ReferenceBridge

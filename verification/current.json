@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "round": "0004",
-  "scope": "Lean finite references, real kernel PSD and selected Gaussian law theorems; no family-wide L3 or native L4",
+  "round": "0005",
+  "scope": "Lean finite references, real kernel PSD (including positive mixtures and one-dimensional half-integer Matern), and selected Gaussian law theorems; no family-wide L3 or native L4",
   "algorithms": [
     {
       "id": "LA-001",
@@ -1506,6 +1506,163 @@
       ],
       "assumptions": "Weighted factor, nonzero scale and nonnegative accepted weights.",
       "next": "Complete nonlinear filter and smoother, canonical UKF and higher-order integration rules."
+    },
+    {
+      "id": "KE-009",
+      "family": "kernel",
+      "scope": "Positive integral mixtures and nonnegative-rate squared-exponential covariance",
+      "level": "L2",
+      "modules": [
+        "Kernels/Mixture"
+      ],
+      "definitions": [
+        "Kernels.mixture",
+        "Kernels.gaussianRate",
+        "Kernels.distanceSquared"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.mixture_valid",
+        "AxiomGP.Kernels.distanceSquared_nonneg",
+        "AxiomGP.Kernels.gaussianRate_valid"
+      ],
+      "assumptions": "Each kernel is PSD almost everywhere and each kernel entry is integrable; finite-dimensional real coordinates for Gaussian rates.",
+      "next": "Extend to signed operator-valued spectral measures and numerical integration error."
+    },
+    {
+      "id": "KE-010",
+      "family": "kernel",
+      "scope": "Rational quadratic covariance for arbitrary positive real shape and exact integer-shape executable evaluation",
+      "level": "L2",
+      "modules": [
+        "Kernels/Mixture",
+        "Kernels/Parametric",
+        "Kernels/ReferenceBridge"
+      ],
+      "definitions": [
+        "Kernels.rationalQuadratic",
+        "Kernels.checkedRationalQuadratic"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.rationalQuadratic_valid",
+        "AxiomGP.Kernels.checkedRationalQuadratic_parameters",
+        "AxiomGP.Kernels.checkedRationalQuadratic_positive",
+        "AxiomGP.Kernels.checkedRationalQuadratic_sound"
+      ],
+      "assumptions": "Positive shape and nonnegative rate. Executable reference is restricted to positive integer shape and rational rate/coordinates.",
+      "next": "Certified rational interval evaluations for noninteger shapes and native correspondence."
+    },
+    {
+      "id": "KE-011",
+      "family": "kernel",
+      "scope": "One-dimensional Matern 3/2 and 5/2 PSD via normalized exponential-polynomial feature overlaps",
+      "level": "L2",
+      "modules": [
+        "Kernels/Matern",
+        "Kernels/Bounds"
+      ],
+      "definitions": [
+        "Kernels.causalFeature",
+        "Kernels.maternUnit",
+        "Kernels.matern32",
+        "Kernels.matern52"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.gammaMoment_integrable",
+        "AxiomGP.Kernels.gammaMoment_integral",
+        "AxiomGP.Kernels.gammaMoment_shift_integrable",
+        "AxiomGP.Kernels.gammaMoment_shift_integral",
+        "AxiomGP.Kernels.causalFeature_product",
+        "AxiomGP.Kernels.causalFeature_integrable",
+        "AxiomGP.Kernels.overlapMoment_integrable",
+        "AxiomGP.Kernels.overlapMoment_integral",
+        "AxiomGP.Kernels.maternUnit_integral",
+        "AxiomGP.Kernels.maternUnit_valid",
+        "AxiomGP.Kernels.matern32_valid",
+        "AxiomGP.Kernels.matern52_valid"
+      ],
+      "assumptions": "Real line, arbitrary finite inputs including duplicates, nonnegative variance and strictly positive length scale. Existing Bounds provides entry enclosures.",
+      "next": "Radial multidimensional and arbitrary smoothness Matern, SDE/state-space equivalence and certified matrix assembly."
+    },
+    {
+      "id": "KE-012",
+      "family": "kernel",
+      "scope": "Moving-window compact support from interval overlap, normalized diagonal and support boundary",
+      "level": "L2",
+      "modules": [
+        "Kernels/Compact"
+      ],
+      "definitions": [
+        "Kernels.windowOverlap",
+        "Kernels.compactWindow",
+        "Kernels.intervalFeature"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.intervalFeature_product",
+        "AxiomGP.Kernels.windowOverlap_integral",
+        "AxiomGP.Kernels.windowOverlap_valid",
+        "AxiomGP.Kernels.compactWindow_valid",
+        "AxiomGP.Kernels.compactWindow_diagonal",
+        "AxiomGP.Kernels.compactWindow_support"
+      ],
+      "assumptions": "One-dimensional kernel; normalized width strictly positive. Separable products use KE-015.",
+      "next": "Wendland radial kernels in their admissible dimensions, smooth compact support and sparse construction."
+    },
+    {
+      "id": "KE-013",
+      "family": "kernel",
+      "scope": "Polynomial covariance and input-indexed nugget PSD",
+      "level": "L2",
+      "modules": [
+        "Kernels/Parametric"
+      ],
+      "definitions": [
+        "Kernels.polynomialKernel",
+        "Kernels.nugget"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.polynomialKernel_valid",
+        "AxiomGP.Kernels.nugget_valid"
+      ],
+      "assumptions": "Nonnegative offset/weight and natural degree; nonnegative nugget variance. Input equality is exact; independent replicate noise is a separate observation model.",
+      "next": "Typed user-facing parameter validators and native matrix assembly."
+    },
+    {
+      "id": "KE-014",
+      "family": "kernel",
+      "scope": "Nonstationary change-point covariance from gated independent kernels",
+      "level": "L2",
+      "modules": [
+        "Kernels/Parametric"
+      ],
+      "definitions": [
+        "Kernels.gatedSum"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.gatedSum_valid"
+      ],
+      "assumptions": "Both input kernels PSD. Real gates are arbitrary; [0,1] gates give the usual change-point interpretation.",
+      "next": "Specific smooth gating functions, fitting and differentiation."
+    },
+    {
+      "id": "KE-015",
+      "family": "kernel",
+      "scope": "Finite nonnegative spectral/additive mixtures, coordinate-wise products and separable kernels",
+      "level": "L2",
+      "modules": [
+        "Kernels/FiniteCombinations"
+      ],
+      "definitions": [
+        "Kernels.finiteMixture",
+        "Kernels.finiteProduct",
+        "Kernels.separable"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.finiteMixture_valid",
+        "AxiomGP.Kernels.finiteProduct_valid",
+        "AxiomGP.Kernels.separable_valid"
+      ],
+      "assumptions": "Finite component set; each component PSD, mixture weights nonnegative. Empty sums/products follow algebraic conventions.",
+      "next": "Structured solver detection, general anisotropic spectral mixtures and native assembly."
     }
   ]
 }

@@ -111,7 +111,8 @@
           "scopes": [
             "KE-002",
             "KE-005",
-            "KE-006"
+            "KE-006",
+            "KE-011"
           ]
         },
         {
@@ -120,14 +121,20 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "KE-007"
+            "KE-007",
+            "KE-009",
+            "KE-010"
           ]
         },
         {
           "id": "R02-05",
           "subject": "Wendland and compact support",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-012",
+            "KE-015"
+          ]
         },
         {
           "id": "R02-06",
@@ -136,7 +143,11 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "KE-007",
-            "KE-005"
+            "KE-005",
+            "KE-009",
+            "KE-013",
+            "KE-014",
+            "KE-015"
           ]
         },
         {
@@ -147,7 +158,8 @@
           "scopes": [
             "KE-001",
             "KE-004",
-            "KE-005"
+            "KE-005",
+            "KE-015"
           ]
         },
         {
@@ -733,8 +745,11 @@
         {
           "id": "R06-27",
           "subject": "changepoint GP kernels",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-014"
+          ]
         },
         {
           "id": "R06-28",
