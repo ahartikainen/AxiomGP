@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 2,
+  "round": 3,
   "allow_axioms": [
     "propext",
     "Classical.choice",
@@ -464,6 +464,182 @@
       "source": "lean/AxiomGP/Geostatistics/ConstrainedBLUP.lean"
     },
     {
+      "name": "AxiomGP.Interop.checkBound_sound",
+      "source": "lean/AxiomGP/Interop/Certificates.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.combineBounds_sound",
+      "source": "lean/AxiomGP/Interop/Certificates.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.boundFits_sound",
+      "source": "lean/AxiomGP/Interop/Certificates.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.compatible_sound",
+      "source": "lean/AxiomGP/Interop/Compatibility.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.receiptMatches_sound",
+      "source": "lean/AxiomGP/Interop/Compatibility.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.declaredFits_sound",
+      "source": "lean/AxiomGP/Interop/Compatibility.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.chooseProvider_sound",
+      "source": "lean/AxiomGP/Interop/Compatibility.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.checkedSolveVec_sound",
+      "source": "lean/AxiomGP/Interop/Conditioning.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.providerGain_sound",
+      "source": "lean/AxiomGP/Interop/Conditioning.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.conditionWith_sound",
+      "source": "lean/AxiomGP/Interop/Conditioning.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.conditionWith_provider_independent",
+      "source": "lean/AxiomGP/Interop/Conditioning.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.conditionWith_linear_psd",
+      "source": "lean/AxiomGP/Interop/Conditioning.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.reconstructCanonical_sound",
+      "source": "lean/AxiomGP/Interop/Conditioning.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.solveTangent_sound",
+      "source": "lean/AxiomGP/Interop/Differentiation.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.solveTangent_unique",
+      "source": "lean/AxiomGP/Interop/Differentiation.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.quadratic_expansion",
+      "source": "lean/AxiomGP/Interop/Differentiation.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.quadraticProvider_gradient",
+      "source": "lean/AxiomGP/Interop/Differentiation.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.distinctCells_sound",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.squaredDistance_nonneg",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.squaredDistance_symmetric",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.compatibleFrames_sound",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.checkAverageRows_sound",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.average_preserves_constant",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.average_preserves_bounds",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.average_compose",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.aggregateMoments_psd",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.checkBarycentric_sound",
+      "source": "lean/AxiomGP/Interop/Geometry.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.rowMajor_index",
+      "source": "lean/AxiomGP/Interop/Layout.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.columnMajor_index",
+      "source": "lean/AxiomGP/Interop/Layout.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.readMatrix_sound",
+      "source": "lean/AxiomGP/Interop/Layout.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.emptyRows_fit",
+      "source": "lean/AxiomGP/Interop/Layout.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.emptyCols_fit",
+      "source": "lean/AxiomGP/Interop/Layout.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.checkSameMatrix_sound",
+      "source": "lean/AxiomGP/Interop/Layout.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.smooth_add_derivative",
+      "source": "lean/AxiomGP/Interop/Objectives.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.addObjective_value",
+      "source": "lean/AxiomGP/Interop/Objectives.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.addObjective_gradient",
+      "source": "lean/AxiomGP/Interop/Objectives.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.addObjective_missing_hessian",
+      "source": "lean/AxiomGP/Interop/Objectives.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.reconstructAt_sound",
+      "source": "lean/AxiomGP/Interop/Objectives.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.operator_adjoint_pairing",
+      "source": "lean/AxiomGP/Interop/Operators.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.operator_linear_add",
+      "source": "lean/AxiomGP/Interop/Operators.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.operator_composed_apply",
+      "source": "lean/AxiomGP/Interop/Operators.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.operator_dual_apply",
+      "source": "lean/AxiomGP/Interop/Operators.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.checkVector_sound",
+      "source": "lean/AxiomGP/Interop/Operators.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.checkedApply_sound",
+      "source": "lean/AxiomGP/Interop/Operators.lean"
+    },
+    {
       "name": "AxiomGP.Interop.choose_eligible",
       "source": "lean/AxiomGP/Interop/Planner.lean"
     },
@@ -482,6 +658,22 @@
     {
       "name": "AxiomGP.Interop.strict_only_exact",
       "source": "lean/AxiomGP/Interop/Providers.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.drawBatch_sound",
+      "source": "lean/AxiomGP/Interop/Randomness.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.splitRange_sound",
+      "source": "lean/AxiomGP/Interop/Randomness.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.splitRange_disjoint",
+      "source": "lean/AxiomGP/Interop/Randomness.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.splitRange_covers",
+      "source": "lean/AxiomGP/Interop/Randomness.lean"
     },
     {
       "name": "AxiomGP.Kernels.Bounds.exp_neg_enclosure",

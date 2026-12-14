@@ -67,7 +67,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "GP-003"
+            "GP-003",
+            "IO-012"
           ]
         }
       ]
@@ -226,6 +227,18 @@
           "subject": "forward-filter backward-sampling",
           "status": "planned",
           "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R03-13",
+          "subject": "ensemble transform Kalman methods",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R03-14",
+          "subject": "moving horizon and constrained dynamic estimation",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
         }
       ]
     },
@@ -320,7 +333,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "KE-004",
-            "PN-001"
+            "PN-001",
+            "IO-010"
           ]
         },
         {
@@ -388,6 +402,90 @@
         {
           "id": "R05-12",
           "subject": "Student-t and copula fields",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-13",
+          "subject": "Matheron pathwise conditioning and efficient conditional draws",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-14",
+          "subject": "sequential Gaussian and direct sequential simulation",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-15",
+          "subject": "turning bands simulation",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-16",
+          "subject": "truncated and plurigaussian categorical fields",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-17",
+          "subject": "sequential indicator simulation",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-18",
+          "subject": "Gaussian anamorphosis and normal-score transform",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-19",
+          "subject": "change-of-support and block integration error",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-20",
+          "subject": "barrier and discontinuous spatial covariance",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-21",
+          "subject": "disjunctive kriging",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-22",
+          "subject": "multiple-point statistics",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-23",
+          "subject": "extreme-value random fields",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-24",
+          "subject": "random closed sets and excursion sets",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-25",
+          "subject": "dual co-kriging and Hermite radial basis interpolation",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R05-26",
+          "subject": "metric-graph Matern and manifold domains",
           "status": "planned",
           "target": "L0-L2 before L3/L4"
         }
@@ -507,6 +605,84 @@
         {
           "id": "R06-15",
           "subject": "GPU/parallel planning",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-16",
+          "subject": "selected sparse inversion and marginal variances",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-17",
+          "subject": "incremental rank updates and downdates",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-18",
+          "subject": "pivoted Cholesky and structured preconditioning",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-19",
+          "subject": "block CG, MINRES and GMRES provider contracts",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-20",
+          "subject": "Hutchinson/Hutch++ trace estimators and stochastic Lanczos quadrature",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-21",
+          "subject": "BBMM matrix-free GP inference and LOVE predictive variance",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-22",
+          "subject": "contour-integral quadrature for matrix functions and sampling",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-23",
+          "subject": "fast multipole, H2 and recursive skeletonization",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-24",
+          "subject": "online variational conditioning",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-25",
+          "subject": "LatticeKrig and fixed-rank multiresolution models",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-26",
+          "subject": "constrained Gaussian processes and truncated conditioning",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-27",
+          "subject": "changepoint GP kernels",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R06-28",
+          "subject": "multi-fidelity and uncertain-input GP models",
           "status": "planned",
           "target": "L0-L2 before L3/L4"
         }
@@ -656,8 +832,11 @@
         {
           "id": "R09-02",
           "subject": "finite element mesh/boundaries",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-009"
+          ]
         },
         {
           "id": "R09-03",
@@ -733,7 +912,10 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "IO-001"
+            "IO-001",
+            "IO-007",
+            "IO-008",
+            "IO-015"
           ]
         }
       ]
@@ -779,6 +961,18 @@
           "subject": "experimental design and Bayesian optimization",
           "status": "planned",
           "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R11-07",
+          "subject": "polynomial chaos and uncertainty propagation",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R11-08",
+          "subject": "multilevel Monte Carlo",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
         }
       ]
     },
@@ -791,7 +985,10 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "IO-001"
+            "IO-001",
+            "IO-005",
+            "IO-006",
+            "IO-007"
           ]
         },
         {
@@ -800,14 +997,20 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "IO-001"
+            "IO-001",
+            "IO-008",
+            "IO-015"
           ]
         },
         {
           "id": "R12-03",
           "subject": "cross-language model IR and C ABI",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-011",
+            "IO-014"
+          ]
         },
         {
           "id": "R12-04",
@@ -815,7 +1018,9 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "IO-002"
+            "IO-002",
+            "IO-013",
+            "IO-014"
           ]
         },
         {
@@ -827,6 +1032,114 @@
         {
           "id": "R12-06",
           "subject": "Python/R/Julia and external benchmarks",
+          "status": "planned",
+          "target": "L0-L2 before L3/L4"
+        },
+        {
+          "id": "R12-07",
+          "subject": "typed operator and adjoint exchange",
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-003"
+          ]
+        },
+        {
+          "id": "R12-08",
+          "subject": "provider-independent supported moment conditioning",
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-004"
+          ]
+        },
+        {
+          "id": "R12-09",
+          "subject": "implicit differentiation through numerical solves",
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-005",
+            "IO-006"
+          ]
+        },
+        {
+          "id": "R12-10",
+          "subject": "log-density composition and derivative contracts",
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-007"
+          ]
+        },
+        {
+          "id": "R12-11",
+          "subject": "canonical latent reconstruction reference",
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-008",
+            "IO-015"
+          ]
+        },
+        {
+          "id": "R12-12",
+          "subject": "geometry provider mesh and barycentric exchange",
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-009"
+          ]
+        },
+        {
+          "id": "R12-13",
+          "subject": "finite change of support and normalized aggregation",
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-010"
+          ]
+        },
+        {
+          "id": "R12-14",
+          "subject": "random tape replay and stream allocation",
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-012"
+          ]
+        },
+        {
+          "id": "R12-15",
+          "subject": "error composition and provenance verification",
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-013",
+            "IO-014"
+          ]
+        },
+        {
+          "id": "R12-16",
+          "subject": "cross-language read-only array layout reference",
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-011"
+          ]
+        },
+        {
+          "id": "R12-17",
+          "subject": "cross-repository conformance fixtures and semantic version negotiation",
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-014"
+          ]
+        },
+        {
+          "id": "R12-18",
+          "subject": "native ABI lifecycle, status, ownership and serialized model versioning",
           "status": "planned",
           "target": "L0-L2 before L3/L4"
         }

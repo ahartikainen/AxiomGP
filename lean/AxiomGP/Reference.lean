@@ -21,8 +21,17 @@ import AxiomGP.GaussianProcesses.Dense
 import AxiomGP.GaussianProcesses.Likelihood
 import AxiomGP.Geostatistics.BLUP
 import AxiomGP.Geostatistics.ConstrainedBLUP
+import AxiomGP.Interop.Certificates
+import AxiomGP.Interop.Compatibility
+import AxiomGP.Interop.Conditioning
+import AxiomGP.Interop.Differentiation
+import AxiomGP.Interop.Geometry
+import AxiomGP.Interop.Layout
+import AxiomGP.Interop.Objectives
+import AxiomGP.Interop.Operators
 import AxiomGP.Interop.Planner
 import AxiomGP.Interop.Providers
+import AxiomGP.Interop.Randomness
 import AxiomGP.Kernels.Bounds
 import AxiomGP.Kernels.Closure
 import AxiomGP.Kernels.Continuous

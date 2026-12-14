@@ -13,3 +13,5 @@
 - Higham (2001), *An Algorithmic Introduction to Numerical Simulation of Stochastic Differential Equations*, DOI 10.1137/S0036144500378302.
 
 Round 0002 links related reference scopes in the registry. `reference_L2` denotes a covered reference subject at structural level; `partial_L2` denotes a related verified component with remaining obligations; `planned` is not a completed claim. No new literature survey, external benchmark results or performance claims are asserted.
+
+Round 0003 adds the interdisciplinary research gap list and a dedicated interoperability sub-campaign. The additions marked `planned` are research targets, not claims that the methods are implemented. Use AxiomAD for generic numerical algorithms, AxiomGeo for geometry, and AxiomInfer for general inference. Prefer adapters and shared fixtures over duplicate optimized engines.

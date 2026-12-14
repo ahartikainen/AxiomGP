@@ -282,4 +282,111 @@ def candidateExact : Interop.Candidate := ⟨⟨"dense", .covariance, .exactMode
 #guard (Interop.choose ⟨true, 100, some (1/100)⟩ [{candidateExact with bytes := 200}, candidateExact]).isSome
 #guard (Interop.checkedSolve Interop.rankNumerics (mat2 1 1 1 1) (fun _ (_ : Fin 1) => 3)).isSome
 
+-- Interoperability: operator pairing and exact result checks.
+def ioOperator := Interop.ExactOperator.dense (mat2 2 3 4 5)
+#guard (ioOperator.apply (vec2 1 2)) 0 == 8 && (ioOperator.apply (vec2 1 2)) 1 == 14
+#guard (ioOperator.adjoint (vec2 1 2)) 0 == 10 && (ioOperator.adjoint (vec2 1 2)) 1 == 13
+#guard ((ioOperator.compose ioOperator).apply (vec2 1 2)) 0 == 58
+#guard (Interop.checkedApply (mat2 2 3 4 5) (fun x => some (mv (mat2 2 3 4 5) x)) (vec2 1 2)).isSome
+#guard (Interop.checkedApply (mat2 2 3 4 5) (fun _ => some vzero) (vec2 1 2)).isNone
+#guard (Interop.checkedSolveVec badProvider (scalar 2) (one 4)).isNone
+#guard (match Interop.conditionWith Interop.rankNumerics duplicateJoint (vec2 4 4) with
+  | some z => z.result.posterior.mean 0 == 4 && z.result.posterior.covariance 0 0 == 0 | none => false)
+#guard (Interop.conditionWith Interop.rankNumerics duplicateJoint (vec2 4 5)).isNone
+#guard (Interop.conditionWith badProvider duplicateJoint (vec2 4 4)).isNone
+#guard (match Interop.reconstructCanonical Interop.referenceNumerics (n := 2) ⟨mat2 2 1 1 2,vec2 3 0⟩ with
+  | some z => z.mean 0 == 2 && z.mean 1 == -1 && z.covariance 0 0 == 2/3 && z.covariance 0 1 == -1/3 | none => false)
+#guard (Interop.reconstructCanonical Interop.referenceNumerics (n := 1) ⟨scalar (-1),one 3⟩).isNone
+#guard (Interop.reconstructCanonical badProvider (n := 1) ⟨scalar 2,one 3⟩).isNone
+
+-- AxiomAD-facing directional equation and objective composition.
+#guard (match Interop.solveTangent Interop.referenceNumerics (scalar 2) (scalar 3) (one 4) (one 5) with
+  | some z => z 0 == -7/2 | none => false)
+#guard (Interop.solveTangent badProvider (scalar 2) (scalar 3) (one 4) (one 5)).isNone
+def objectiveA := Interop.quadraticProvider (scalar 2) (one 3)
+def objectiveB := Interop.quadraticProvider (scalar 4) (one (-1))
+def objectiveSum := Interop.addObjective objectiveA objectiveB
+#guard objectiveSum.value (one 2) == some 16
+#guard (match objectiveSum.gradient (one 2) with | some g => g 0 == 14 | none => false)
+#guard (match objectiveSum.hessian with
+  | some f => (match f (one 2) with | some h => h 0 0 == 6 | none => false)
+  | none => false)
+#guard ((Interop.quadraticProvider (mat2 1 2 0 1) vzero).gradient (vec2 1 2)).isNone
+#guard ((Interop.addObjective {objectiveA with hessian := none} objectiveB).hessian).isNone
+#guard ((Interop.addObjective {objectiveA with gradient := fun _ => none} objectiveB).gradient (one 2)).isNone
+def ioLatent : Interop.LatentGaussianProvider 1 1 := ⟨objectiveA, fun theta => some ⟨scalar 2,theta⟩⟩
+#guard (match Interop.reconstructAt Interop.referenceNumerics ioLatent (one 4) with
+  | some z => z.mean 0 == 2 && z.covariance 0 0 == 1/2 | none => false)
+
+-- AxiomGeo-facing finite observations and mesh checks.
+def ioVertices : Vec (QVec 1) 2 := fun i => one (2 * i.val)
+def ioDomain : Interop.SpatialDomain 2 1 := ⟨ioVertices,"local","m"⟩
+def ioMesh : Interop.MeshView 2 1 1 2 := ⟨ioDomain,fun _ j => j⟩
+#guard Interop.distinctCells ioMesh
+#guard !(Interop.distinctCells ({ioMesh with connectivity := fun _ _ => 0} : Interop.MeshView 2 1 1 2))
+#guard Interop.compatibleFrames ioDomain ioDomain
+#guard !(Interop.compatibleFrames ioDomain {ioDomain with lengthUnit := "mm"})
+#guard Interop.squaredDistance (vec2 1 3) (vec2 4 7) == 25
+#guard (Interop.checkBarycentric ioVertices (one (1/2)) (vec2 (3/4) (1/4))).isSome
+#guard (Interop.checkBarycentric ioVertices (one (1/2)) (vec2 (1/2) (1/2))).isNone
+#guard (Interop.checkBarycentric ioVertices (one 4) (vec2 (-1) 2)).isNone
+def ioWeights : QMat 1 2 := fun _ => vec2 (1/4) (3/4)
+#guard (match Interop.aggregateMoments (⟨vec2 2 6,mat2 4 0 0 4⟩ : Moments ℚ 2) ioWeights with
+  | some z => z.mean 0 == 5 && z.covariance 0 0 == 5/2 | none => false)
+#guard (Interop.checkAverageRows (fun (_ : Fin 1) => vec2 (-1) 2)).isNone
+#guard (Interop.checkAverageRows (fun (_ : Fin 1) => vec2 1 1)).isNone
+
+-- Row/column-major and strided exchange; invalid views fail closed.
+#guard (match Interop.readMatrix 2 2 (#[1,2,3,4] : Array ℚ) (Interop.rowMajor 2),
+  Interop.readMatrix 2 2 (#[1,3,2,4] : Array ℚ) (Interop.columnMajor 2) with
+  | some a,some b => Interop.checkSameMatrix a b && a 1 0 == 3 | _,_ => false)
+#guard (match Interop.readMatrix 2 2 (#[0,1,2,0,3,4] : Array ℚ) ⟨1,3,1⟩ with
+  | some a => a 0 1 == 2 && a 1 1 == 4 | none => false)
+#guard (Interop.readMatrix 2 2 (#[1,2,3] : Array ℚ) (Interop.rowMajor 2)).isNone
+#guard (Interop.readMatrix 0 5 (#[] : Array ℚ) ⟨99,100,2⟩).isSome
+#guard (match Interop.readMatrix 3 2 (#[7] : Array ℚ) ⟨0,0,0⟩ with
+  | some a => a 2 1 == 7 | none => false)
+
+-- Random tape exhaustion and disjoint counter addresses.
+def ioTape : Interop.RandomTape := ⟨[1,2,3]⟩
+#guard (match Interop.drawBatch ioTape 2 with | some z => z.drawn == [1,2] && z.rest.words == [3] | none => false)
+#guard (Interop.drawBatch ioTape 4).isNone
+#guard (match Interop.drawBatch ioTape 0 with | some z => z.drawn.isEmpty && z.rest.words == ioTape.words | none => false)
+def ioRange : Interop.CounterRange := ⟨⟨"counter-test",42,3⟩,10,20⟩
+#guard (match Interop.splitRange ioRange 7 with | some (a,b) => a.stop == 17 && b.start == 17 && b.stop == 30 | none => false)
+#guard (Interop.splitRange ioRange 21).isNone
+
+-- Error bounds and provider compatibility: declarations are not certificates.
+def ioMetric : Interop.ErrorMetric := ⟨"mean","m"⟩
+def ioBoundA : Interop.VectorBound 1 := ⟨ioMetric,.discretization,one 0,one 1,1⟩
+def ioBoundB : Interop.VectorBound 1 := ⟨ioMetric,.iterativeSolve,one 1,one 3,2⟩
+#guard (Interop.checkBound ioBoundA).isSome
+#guard (Interop.checkBound {ioBoundA with radius := 1/2}).isNone
+#guard (match Interop.combineBounds ioBoundA ioBoundB with | some b => b.radius == 3 && Interop.boundFits ioMetric 3 b | none => false)
+#guard (Interop.combineBounds ioBoundA {ioBoundB with metric := ⟨"mean","mm"⟩}).isNone
+#guard (Interop.combineBounds ioBoundA {ioBoundB with input := one 2}).isNone
+#guard !(Interop.boundFits ioMetric (1/2) ioBoundA)
+def ioRequest : Interop.ContractRequest := ⟨⟨"solver",1,2⟩,[.solve,.apply]⟩
+def ioOffer : Interop.ContractOffer := ⟨⟨"solver",1,3⟩,[.apply,.solve,.adjoint]⟩
+#guard Interop.compatible ioRequest ioOffer
+#guard !(Interop.compatible ioRequest {ioOffer with version := ⟨"solver",2,3⟩})
+#guard !(Interop.compatible ioRequest {ioOffer with version := ⟨"solver",1,1⟩})
+#guard !(Interop.compatible ioRequest {ioOffer with capabilities := [.solve]})
+def ioIdentity : Interop.ProviderIdentity := ⟨"test-provider","revision","build"⟩
+def ioKey : Interop.EvidenceKey := ⟨ioIdentity,"scope","manifest"⟩
+def ioReceipt : Interop.EvidenceReceipt := ⟨ioKey,.l2,true⟩
+#guard Interop.receiptMatches ioKey .l2 ioReceipt
+#guard !(Interop.receiptMatches ioKey .l3 ioReceipt)
+#guard !(Interop.receiptMatches {ioKey with manifestFingerprint := "other"} .l2 ioReceipt)
+#guard !(Interop.receiptMatches ioKey .l2 {ioReceipt with auditPassed := false})
+def ioCandidate : Interop.ProviderCandidate := ⟨ioIdentity,ioOffer,candidateExact.solver,100,some ⟨ioMetric,1/100⟩⟩
+def ioPolicy : Interop.ProviderRequest := ⟨ioRequest,true,100,some ⟨ioMetric,1/100⟩⟩
+#guard Interop.providerEligible ioPolicy ioCandidate
+#guard !(Interop.providerEligible ioPolicy {ioCandidate with error := none})
+#guard !(Interop.providerEligible ioPolicy {ioCandidate with error := some ⟨⟨"variance","m2"⟩,1/100⟩})
+#guard !(Interop.providerEligible ioPolicy {ioCandidate with bytes := 101})
+#guard !(Interop.providerEligible ioPolicy {ioCandidate with solver := {candidateExact.solver with exactness := .heuristic}})
+#guard (match Interop.chooseProvider ioPolicy [{ioCandidate with bytes := 101},ioCandidate] with
+  | some c => c.bytes == 100 | none => false)
+
 end AxiomGPTests

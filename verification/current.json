@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": "0002",
+  "round": "0003",
   "scope": "Lean finite reference, structural and selected law-bridge obligations only; no family-wide L3 or native L4",
   "algorithms": [
     {
@@ -637,7 +637,7 @@
         "AxiomGP.SPDE.discrete_precision_psd"
       ],
       "assumptions": "",
-      "next": "Continuous weak forms, finite element meshes, Mat\u00e9rn SPDE convergence and fractional operators."
+      "next": "Continuous weak forms, finite element meshes, Matérn SPDE convergence and fractional operators."
     },
     {
       "id": "NG-001",
@@ -990,6 +990,303 @@
       ],
       "assumptions": "Declared candidate bounds and memory requirements.",
       "next": "Verify provider bounds, actual memory and optimal scheduling."
+    },
+    {
+      "id": "IO-003",
+      "family": "interop",
+      "scope": "typed operator application, adjoint, linearity and composition",
+      "level": "L2",
+      "modules": [
+        "Interop/Operators"
+      ],
+      "definitions": [
+        "Interop.ExactOperator",
+        "Interop.ExactOperator.dense",
+        "Interop.ExactOperator.compose",
+        "Interop.ExactOperator.dual",
+        "Interop.checkedApply",
+        "Interop.checkVector"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.operator_adjoint_pairing",
+        "AxiomGP.Interop.operator_linear_add",
+        "AxiomGP.Interop.operator_composed_apply",
+        "AxiomGP.Interop.operator_dual_apply",
+        "AxiomGP.Interop.checkVector_sound",
+        "AxiomGP.Interop.checkedApply_sound"
+      ],
+      "assumptions": "Finite commutative semiring; rational reference checks against explicit matrix.",
+      "next": "Native matrix-free provider, derivative and roundoff correspondence."
+    },
+    {
+      "id": "IO-004",
+      "family": "interop",
+      "scope": "checked linear solves and supported conditioning independent of provider",
+      "level": "L2",
+      "modules": [
+        "Interop/Conditioning"
+      ],
+      "definitions": [
+        "Interop.checkedSolveVec",
+        "Interop.providerGain",
+        "Interop.conditionWith"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.checkedSolveVec_sound",
+        "AxiomGP.Interop.providerGain_sound",
+        "AxiomGP.Interop.conditionWith_sound",
+        "AxiomGP.Interop.conditionWith_provider_independent",
+        "AxiomGP.Interop.conditionWith_linear_psd"
+      ],
+      "assumptions": "Exact rational equations; symmetric observation covariance for invariance; PSD linear model for PSD result.",
+      "next": "Probability-law conditioning, numerical tolerances and native adapters."
+    },
+    {
+      "id": "IO-005",
+      "family": "interop",
+      "scope": "linear solve tangent equation and uniqueness",
+      "level": "L2",
+      "modules": [
+        "Interop/Differentiation"
+      ],
+      "definitions": [
+        "Interop.solveTangent"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.solveTangent_sound",
+        "AxiomGP.Interop.solveTangent_unique"
+      ],
+      "assumptions": "Supplied primal and directional inputs, exact residual; left inverse for uniqueness.",
+      "next": "Real differentiability of solve map and implementation of implicit derivative."
+    },
+    {
+      "id": "IO-006",
+      "family": "interop",
+      "scope": "quadratic oracle directional expansion",
+      "level": "L2",
+      "modules": [
+        "Interop/Differentiation"
+      ],
+      "definitions": [
+        "Interop.quadraticObjective",
+        "Interop.quadraticGradient",
+        "Interop.quadraticProvider"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.quadratic_expansion",
+        "AxiomGP.Interop.quadraticProvider_gradient"
+      ],
+      "assumptions": "Symmetric rational coefficient matrix.",
+      "next": "AxiomAD native adapter and real derivative correspondence."
+    },
+    {
+      "id": "IO-007",
+      "family": "interop",
+      "scope": "objective composition, missing derivatives and real Frechet derivative addition",
+      "level": "L2",
+      "modules": [
+        "Interop/Objectives"
+      ],
+      "definitions": [
+        "Interop.SmoothObjective",
+        "Interop.SmoothObjective.add",
+        "Interop.addObjective"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.smooth_add_derivative",
+        "AxiomGP.Interop.addObjective_value",
+        "AxiomGP.Interop.addObjective_gradient",
+        "AxiomGP.Interop.addObjective_missing_hessian"
+      ],
+      "assumptions": "Real objectives differentiable on declared domain; rational oracle outputs otherwise checked only by composition.",
+      "next": "Connect exact and native oracles; log-zero and nonsmooth domains; Hessian correspondence."
+    },
+    {
+      "id": "IO-008",
+      "family": "interop",
+      "scope": "checked canonical latent Gaussian reconstruction",
+      "level": "L2",
+      "modules": [
+        "Interop/Conditioning"
+      ],
+      "definitions": [
+        "Interop.reconstructCanonical"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.reconstructCanonical_sound"
+      ],
+      "assumptions": "Accepted LDL factor with positive pivots and exact mean residual and two-sided inverse.",
+      "next": "Law-level reconstruction and RNG; native AxiomInfer adapter."
+    },
+    {
+      "id": "IO-009",
+      "family": "interop",
+      "scope": "geometry exchange and barycentric validation",
+      "level": "L2",
+      "modules": [
+        "Interop/Geometry"
+      ],
+      "definitions": [
+        "Interop.SpatialDomain",
+        "Interop.MeshView",
+        "Interop.distinctCells",
+        "Interop.squaredDistance",
+        "Interop.compatibleFrames",
+        "Interop.checkBarycentric"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.distinctCells_sound",
+        "AxiomGP.Interop.squaredDistance_nonneg",
+        "AxiomGP.Interop.squaredDistance_symmetric",
+        "AxiomGP.Interop.compatibleFrames_sound",
+        "AxiomGP.Interop.checkBarycentric_sound"
+      ],
+      "assumptions": "Finite rational geometry; coordinate-frame and unit labels; typed indices.",
+      "next": "AxiomGeo adapters, valid geometry, actual CRS transforms and mesh quality."
+    },
+    {
+      "id": "IO-010",
+      "family": "interop",
+      "scope": "finite normalized observation weights, composition and covariance",
+      "level": "L2",
+      "modules": [
+        "Interop/Geometry"
+      ],
+      "definitions": [
+        "Interop.AverageRows",
+        "Interop.checkAverageRows",
+        "Interop.aggregateMoments"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.checkAverageRows_sound",
+        "AxiomGP.Interop.average_preserves_constant",
+        "AxiomGP.Interop.average_preserves_bounds",
+        "AxiomGP.Interop.average_compose",
+        "AxiomGP.Interop.aggregateMoments_psd"
+      ],
+      "assumptions": "Nonnegative normalized finite weights; PSD input covariance.",
+      "next": "Continuous change-of-support integration and quadrature error."
+    },
+    {
+      "id": "IO-011",
+      "family": "interop",
+      "scope": "logical array layout and read-only bounds",
+      "level": "L2",
+      "modules": [
+        "Interop/Layout"
+      ],
+      "definitions": [
+        "Interop.MatrixLayout",
+        "Interop.rowMajor",
+        "Interop.columnMajor",
+        "Interop.layoutFits",
+        "Interop.readMatrix",
+        "Interop.checkSameMatrix"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.rowMajor_index",
+        "AxiomGP.Interop.columnMajor_index",
+        "AxiomGP.Interop.readMatrix_sound",
+        "AxiomGP.Interop.emptyRows_fit",
+        "AxiomGP.Interop.emptyCols_fit",
+        "AxiomGP.Interop.checkSameMatrix_sound"
+      ],
+      "assumptions": "Nonnegative element offsets and strides; immutable arrays; arbitrary natural arithmetic.",
+      "next": "Native size overflow, alignment, mutable aliasing, ownership, serialization and ABI."
+    },
+    {
+      "id": "IO-012",
+      "family": "interop",
+      "scope": "deterministic random tape and disjoint counter ranges",
+      "level": "L2",
+      "modules": [
+        "Interop/Randomness"
+      ],
+      "definitions": [
+        "Interop.RandomTape",
+        "Interop.drawBatch",
+        "Interop.StreamKey",
+        "Interop.CounterRange",
+        "Interop.splitRange"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.drawBatch_sound",
+        "AxiomGP.Interop.splitRange_sound",
+        "AxiomGP.Interop.splitRange_disjoint",
+        "AxiomGP.Interop.splitRange_covers"
+      ],
+      "assumptions": "Supplied finite random words and fixed stream key, natural counters.",
+      "next": "RNG law and statistical independence; finite counter width and native replay."
+    },
+    {
+      "id": "IO-013",
+      "family": "interop",
+      "scope": "checked deterministic componentwise error and composition",
+      "level": "L2",
+      "modules": [
+        "Interop/Certificates"
+      ],
+      "definitions": [
+        "Interop.ErrorMetric",
+        "Interop.VectorBound",
+        "Interop.checkBound",
+        "Interop.combineBounds",
+        "Interop.boundFits"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.checkBound_sound",
+        "AxiomGP.Interop.combineBounds_sound",
+        "AxiomGP.Interop.boundFits_sound"
+      ],
+      "assumptions": "Exact reference endpoints, same metric and units, matching intermediate vector.",
+      "next": "Actual model/numerical errors and probabilistic bounds, physical units and native correspondence."
+    },
+    {
+      "id": "IO-014",
+      "family": "interop",
+      "scope": "version, capability, evidence metadata and qualified provider selection",
+      "level": "L2",
+      "modules": [
+        "Interop/Compatibility"
+      ],
+      "definitions": [
+        "Interop.ContractVersion",
+        "Interop.ContractOffer",
+        "Interop.ContractRequest",
+        "Interop.compatible",
+        "Interop.ProviderIdentity",
+        "Interop.EvidenceKey",
+        "Interop.EvidenceReceipt",
+        "Interop.receiptMatches",
+        "Interop.DeclaredBound",
+        "Interop.providerEligible",
+        "Interop.chooseProvider"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.compatible_sound",
+        "AxiomGP.Interop.receiptMatches_sound",
+        "AxiomGP.Interop.declaredFits_sound",
+        "AxiomGP.Interop.chooseProvider_sound"
+      ],
+      "assumptions": "Declared protocol and provider metadata; error claims are not independently certified.",
+      "next": "Authenticating and replaying evidence, cross-repository conformance, native ABI and measured memory."
+    },
+    {
+      "id": "IO-015",
+      "family": "interop",
+      "scope": "parameterized latent oracle checked canonical reconstruction",
+      "level": "L2",
+      "modules": [
+        "Interop/Objectives"
+      ],
+      "definitions": [
+        "Interop.reconstructAt"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.reconstructAt_sound"
+      ],
+      "assumptions": "Supplied canonical conditional at selected parameter and checked precision solve.",
+      "next": "Correct marginal and conditional probability laws; actual AxiomInfer integration."
     }
   ]
 }
