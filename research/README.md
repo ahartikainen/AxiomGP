@@ -12,4 +12,4 @@
 - Wilson and Nickisch (2015), *Kernel Interpolation for Scalable Structured Gaussian Processes (KISS-GP)*, ICML.
 - Higham (2001), *An Algorithmic Introduction to Numerical Simulation of Stochastic Differential Equations*, DOI 10.1137/S0036144500378302.
 
-No new survey claims, external benchmarks or performance measurements are asserted by this initial code commit.
+Round 0002 links related reference scopes in the registry. `reference_L2` denotes a covered reference subject at structural level; `partial_L2` denotes a related verified component with remaining obligations; `planned` is not a completed claim. No new literature survey, external benchmark results or performance claims are asserted.

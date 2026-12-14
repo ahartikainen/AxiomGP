@@ -11,6 +11,8 @@ import re
 import shlex
 import subprocess
 import sys
+import time
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -99,8 +101,11 @@ def inventory():
     return declarations, errors, source_hashes
 
 def run(cmd, path, log):
+    started = time.monotonic()
     res = subprocess.run(cmd+[str(path)], cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    log.write_text(res.stdout, encoding='utf-8')
+    duration = time.monotonic() - started
+    res.duration = duration
+    log.write_text(f"command: {shlex.join(cmd+[str(path)])}\nexit: {res.returncode}\nduration_seconds: {duration:.3f}\n\n" + res.stdout, encoding='utf-8')
     print(f'{path.name}: exit {res.returncode}', flush=True)
     if res.stdout:
         print(res.stdout[-2000:], flush=True)
@@ -128,7 +133,7 @@ def main():
             errors.append(f'Duplicate scope ID {item["id"]}')
         ids.add(item['id'])
         if item['level'] not in {'L0','L1','L2'}:
-            errors.append(f'Unsupported round 0001 level {item["id"]}')
+            errors.append(f'Unsupported level {item["id"]}')
         if item['level']=='L2' and not item['theorems']:
             errors.append(f'L2 without theorem obligation {item["id"]}')
         if not set(item['theorems']).issubset(names):
@@ -163,11 +168,19 @@ def main():
         revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
     except subprocess.CalledProcessError:
         revision=None
-    report={'schema':1,'round':levels['round'],'passed':not errors,'git_revision':revision,
+    roadmap=json.loads((ROOT/'research/roadmap.json').read_text())
+    subjects=[x for f in roadmap['families'] for x in f['items']]
+    for x in subjects:
+        if not set(x.get('scopes',[])).issubset(ids):
+            errors.append(f'Unknown scope in roadmap {x["id"]}')
+    report={'schema':2,'round':levels['round'],'passed':not errors,'git_revision':revision,
         'theorems_expected':len(names),'theorems_receipted':len(receipts),'theorems':receipts,
         'reference_guards':guard_count,'reference_guards_passed':guard_count if not test.returncode else None,
         'scoped_levels':{level:sum(x['level']==level for x in levels['algorithms']) for level in ['L0','L1','L2']},
-        'source_sha256':hashes,'manifest_sha256':{f:sha(ROOT/f) for f in ['lean-toolchain','lakefile.toml','lake-manifest.json','verification/current.json','verification/theorems.json']},'errors':errors}
+        'roadmap_status':dict(Counter(x['status'] for x in subjects)),
+        'unexpected_axioms':sorted({a for vals in receipts.values() for a in vals}-allowed),
+        'timings_seconds':{'axiom_audit':res.duration,'reference_guards':test.duration},
+        'source_sha256':hashes,'manifest_sha256':{f:sha(ROOT/f) for f in ['lean-toolchain','lakefile.toml','lake-manifest.json','verification/current.json','verification/theorems.json','research/roadmap.json']},'errors':errors}
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k not in {'theorems','source_sha256','manifest_sha256'}},indent=2),flush=True)
     return 0 if not errors else 1

@@ -1,6 +1,6 @@
 # AxiomGP
 
-A Lean-first scientific computing project for Gaussian processes, stochastic processes, random fields, filtering, smoothing and structured probabilistic computation. **Round 0001: Lean only.** Rust algorithms and Python/R/Julia bindings are planned, not implemented. Verification is incremental; this repository does not yet claim production-level formally verified inference.
+A Lean-first scientific computing project for Gaussian processes, stochastic processes, random fields, filtering, smoothing and structured probabilistic computation. **Round 0002: Lean only. All 47 registered reference scopes have L2 obligations.** Rust algorithms and Python/R/Julia bindings are planned, not implemented. Verification is incremental; this repository does not yet claim production-level formally verified inference.
 
 ## Build and audit
 
@@ -14,7 +14,7 @@ lake build
 python3 scripts/audit.py
 ```
 
-The `Lean CI and proof audit` workflow also runs on push, PR and manual dispatch with no parameters. It produces one `zip-axiomgp-audit-...` artifact. Do not upgrade the toolchain without reviewing proof and dependency changes.
+The `Lean CI and proof audit` workflow also runs on push, PR and manual dispatch with no parameters. It produces one `zip-axiomgp-audit-...` artifact containing a single evidence ZIP, including available failure logs. Do not upgrade the toolchain without reviewing proof and dependency changes.
 
 ## Example reference
 
@@ -34,10 +34,10 @@ def model : GaussianProcesses.Model ℚ ℚ :=
 
 ## Organization
 
-- `lean/AxiomGP/Foundations`: typed algebra, checked solves and LDL, moment and valid Gaussian parameter specifications.
+- `lean/AxiomGP/Foundations`: typed algebra, rank-aware and constrained checked solves, LDL, moment and finite Gaussian law bridges.
 - `lean/AxiomGP`: kernels, GP/BLUP, state space, splines, precision fields, structured approximations, processes, SDE/SPDE, local non-Gaussian and probabilistic numerics.
 - `lean/AxiomGPTests`: executable fixtures including singular matrices, duplicate observations, invalid neighbors and bad provider output.
-- `verification/current.json` and `theorems.json`: scoped proof claims and theorem inventory. `research/roadmap.json`: planned (not credited) methods.
+- `verification/current.json` and `theorems.json`: scoped proof claims and theorem inventory. `research/roadmap.json`: planned and partially covered research subjects; these are not family-wide certification.
 - `benchmarks/registry.json`: extensible external black-box targets including GPy, GPyTorch and GPflow; no benchmark adapters yet.
 - `rust/`, `bindings/python/`, `bindings/r/`, `bindings/julia/`: reserved design boundaries.
 

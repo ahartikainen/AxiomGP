@@ -1,4 +1,4 @@
-import AxiomGP
+import AxiomGP.Reference
 
 /-! Exact regression fixtures; these are tests, not proofs of general algorithms. -/
 namespace AxiomGPTests
@@ -158,5 +158,128 @@ def badProvider : Interop.NumericalProvider := ⟨"bad", "0", fun _ _ _ _ => som
 #guard !(Interop.permitted true ⟨"approx", .basis, .heuristic, false, false⟩)
 -- IO003: strict policy accepts exact model representation, not an L4 promise.
 #guard Interop.permitted true ⟨"dense", .covariance, .exactModel, true, true⟩
+
+end AxiomGPTests
+
+namespace AxiomGPTests
+open AxiomGP AxiomGP.Linear
+
+-- Round 0002: rank-aware solve, including consistent rank deficiency.
+#guard (match solveConsistentVec (mat2 1 1 1 1) (vec2 3 3) with
+  | some x => x 0 == 3 && x 1 == 0 | none => false)
+#guard (solveConsistentVec (mat2 1 1 1 1) (vec2 3 4)).isNone
+#guard (match solveConsistentVec (mat2 0 2 0 4) (vec2 6 12) with
+  | some x => x 0 == 0 && x 1 == 3 | none => false)
+#guard (solveConsistentVec (n := 2) mzero vzero).isSome
+#guard (solveConsistentVec (n := 2) mzero (vec2 0 1)).isNone
+#guard (solveConsistentVec (n := 0) mzero vzero).isSome
+
+-- Degenerate conditioning: duplicate noiseless observations, conflicting data,
+-- and incompatible cross covariance.
+def duplicateJoint : JointMoments ℚ 1 2 := ⟨scalarMoments 0 1,
+  ⟨vec2 0 0, mat2 1 1 1 1⟩, fun _ _ => 1⟩
+#guard (match Conditioning.conditionSupported duplicateJoint (vec2 3 3) with
+  | some z => z.result.posterior.mean 0 == 3 && z.result.posterior.covariance 0 0 == 0
+  | none => false)
+#guard (Conditioning.conditionSupported duplicateJoint (vec2 3 4)).isNone
+#guard (Conditioning.conditionSupported {duplicateJoint with cross := fun _ j => if j.val == 0 then 1 else 0}
+  (vec2 3 3)).isNone
+#guard (match Conditioning.conditionSupported (JointMoments.linear (scalarMoments 1 0) (scalarObs 1 0)) (one 1) with
+  | some z => z.result.posterior.mean 0 == 1 && z.result.posterior.covariance 0 0 == 0
+  | none => false)
+
+-- Singular covariance through a shared factor and repeated-coordinate selection.
+def singularFactor : FiniteGaussian.Factor ℚ 2 1 := ⟨vec2 1 2, fun i _ => if i.val == 0 then 2 else 3, one 4⟩
+#guard (match FiniteGaussian.checked singularFactor with
+  | some z => z.covariance 0 0 == 16 && z.covariance 0 1 == 24 && z.covariance 1 1 == 36
+  | none => false)
+#guard (FiniteGaussian.checked {singularFactor with variance := one (-1)}).isNone
+#guard (FiniteGaussian.marginal singularFactor.moments (fun (_ : Fin 2) => (1 : Fin 2))).covariance 0 1 == 36
+#guard (FiniteGaussian.checked {singularFactor with variance := one 0}).isSome
+
+-- Certified interval evaluation of real continuous kernel formulas.
+#guard (match Kernels.Bounds.evaluate .rbf 8 3 2 1 1 with
+  | some v => v.lower == 3 && v.upper == 3 | none => false)
+#guard (match Kernels.Bounds.evaluate .exponential 1 1 1 0 1 with
+  | some v => v.lower == 0 && v.upper == 1/2 | none => false)
+#guard (match Kernels.Bounds.evaluate .rbf 8 1 1 0 1 with
+  | some v => v.lower > 0 && v.lower < 60653/100000 && v.upper > 60653/100000 && v.upper < 1
+  | none => false)
+#guard (match Kernels.Bounds.evaluate .matern32 16 2 1 3 3 with
+  | some v => v.lower == 2 && v.upper == 2 | none => false)
+#guard (match Kernels.Bounds.evaluate .matern52 16 2 1 0 1 with
+  | some v => 0 < v.lower && v.lower ≤ v.upper | none => false)
+#guard (Kernels.Bounds.evaluate .rbf 0 1 1 0 0).isNone
+#guard (Kernels.Bounds.evaluate .exponential 8 1 0 0 1).isNone
+#guard (Kernels.Bounds.evaluate .matern32 1 1 1 0 1).isNone
+#guard (Kernels.Bounds.evaluate .matern52 8 (-1) 1 0 1).isNone
+#guard Kernels.scale (3 : ℚ) (Kernels.constant (X := ℚ) 2) 1 4 == 6
+#guard Kernels.multiOutput (fun (x : ℚ) (_ : Fin 1) => x) (fun i (_ : Fin 1) => (i : ℚ)) (2,3) (4,5) == 120
+
+-- Constrained precision mode and ordinary kriging with unequal noise variances.
+def intrinsic : GMRF.IntrinsicReference 2 1 1 :=
+  ⟨fun i _ => if i.val == 0 then 1 else -1, one 1, vec2 1 (-1), fun _ _ => 1, one 0⟩
+#guard (match GMRF.intrinsicMode intrinsic with
+  | some z => z.primal 0 == 1/2 && z.primal 1 == -1/2 && z.multiplier 0 == 0
+  | none => false)
+#guard (GMRF.intrinsicMode {intrinsic with weights := one (-1)}).isNone
+#guard (GMRF.intrinsicMode {intrinsic with constraint := fun _ _ => 0}).isNone
+#guard (match Geostatistics.universalOptimal (mat2 2 0 0 1) (vec2 0 0) (fun _ (_ : Fin 1) => 1) (one 1) with
+  | some z => z.primal 0 == 1/3 && z.primal 1 == 2/3 | none => false)
+#guard (match checkedInverse (mat2 2 1 1 2) with
+  | some z => z 0 0 == 2/3 && z 0 1 == -1/3 && z 1 0 == -1/3 && z 1 1 == 2/3 | none => false)
+#guard (checkInverse (mat2 2 1 1 2) (mat2 1 0 0 1)).isNone
+
+-- Matrix-free conjugate gradients and global ordered factors.
+#guard (match Solvers.CG.solve (mv (mat2 4 1 1 3)) (vec2 1 2) vzero 2 with
+  | some z => z 0 == 1/11 && z 1 == 7/11 | none => false)
+#guard (Solvers.CG.solve (mv (mat2 4 1 1 3)) (vec2 1 2) vzero 0).isNone
+#guard (Solvers.CG.solve (mv (scalar (-1))) (one 1) vzero 3).isNone
+#guard (Solvers.CG.solve (mv (mat2 4 1 1 3)) vzero vzero 2).isSome
+#guard (match Approximation.Vecchia.fit (mat2 2 1 1 2) (fun _ _ => true) with
+  | some z => z.residual 0 1 == 0 && z.residual 1 0 == -1/2 && z.variance 0 == 2 && z.variance 1 == 3/2 &&
+      Approximation.Vecchia.factorPrecision z 0 0 == 2/3 && Approximation.Vecchia.factorPrecision z 0 1 == -1/3
+  | none => false)
+#guard (match Approximation.Vecchia.fit (mat2 2 1 1 2) (fun _ _ => false) with
+  | some z => z.residual 1 0 == 0 && Approximation.Vecchia.factorPrecision z 0 1 == 0 && z.variance 1 == 2
+  | none => false)
+#guard (Approximation.Vecchia.fit (mat2 1 2 2 1) (fun _ _ => true)).isNone
+
+-- Affine prediction composition, stationary AR, B-spline recursion.
+#guard (StateSpace.compose (Processes.ar1 2 1 3) (Processes.ar1 3 2 4)).matrix 0 0 == 6 &&
+  (StateSpace.compose (Processes.ar1 2 1 3) (Processes.ar1 3 2 4)).offset 0 == 5 &&
+  (StateSpace.compose (Processes.ar1 2 1 3) (Processes.ar1 3 2 4)).noise 0 0 == 31
+#guard (match Processes.stationaryAR (1/2) 4 8 with
+  | some z => z.offset 0 == 2 && z.noise 0 0 == 6 | none => false)
+#guard (Processes.stationaryAR 2 4 8).isNone
+#guard Processes.incrementCovariance (vec2 2 3) 0 1 == 2 && Processes.incrementCovariance (vec2 2 3) 1 1 == 5
+#guard Splines.bspline (fun i => (i : ℚ)) 0 0 1 == 0
+#guard Splines.bspline (fun i => (i : ℚ)) 1 0 (1/2) == 1/2
+#guard Splines.bspline (fun i => (i : ℚ)) 3 0 2 == 2/3
+#guard Splines.bspline (fun i => ((i-1 : Nat) : ℚ)) 1 0 (1/2) == 1/2
+#guard Splines.bspline (fun i => (i : ℚ)) 3 0 5 == 0
+#guard Splines.normalObjective fitSpec (vec2 1 2) < Splines.normalObjective fitSpec (vec2 0 3)
+
+-- Finite graph assembly, backward mass, and pathwise bridge splitting.
+def graphEdge : Vec (SPDE.Edge 2) 1 := fun _ => ⟨0,1⟩
+#guard SPDE.graphLaplacian graphEdge (one 2) 0 0 == 2 && SPDE.graphLaplacian graphEdge (one 2) 0 1 == -2
+#guard mv (SPDE.graphLaplacian graphEdge (one 2)) (vec2 7 7) 0 == 0
+#guard (match Processes.HMM.smoothMass (vec2 (1/2) (1/2)) (vec2 1 3) with
+  | some p => p 0 == 1/4 && p 1 == 3/4 | none => false)
+#guard (Processes.HMM.smoothMass (vec2 (-1) (-1)) (vec2 (-1) (-1))).isNone
+#guard (Processes.HMM.smoothMass (vec2 0 1) (vec2 1 0)).isNone
+#guard (match SDE.splitIncrement 1 3 (one 8) (one 1) with
+  | some s => s.left 0 == 3 && s.right 0 == 5 && s.bridgeVariance == 3/4 | none => false)
+#guard (SDE.splitIncrement 0 0 (one 1) (one 0)).isNone
+#guard (SDE.splitIncrement (-1) 2 (one 1) (one 0)).isNone
+
+-- Solver policy: unknown bound, too much memory, approximate model rejected.
+def candidateExact : Interop.Candidate := ⟨⟨"dense", .covariance, .exactModel, true, true⟩, 100, some (1/100)⟩
+#guard Interop.eligible ⟨true, 100, some (1/100)⟩ candidateExact
+#guard !(Interop.eligible ⟨true, 99, none⟩ candidateExact)
+#guard !(Interop.eligible ⟨true, 100, some (1/200)⟩ candidateExact)
+#guard !(Interop.eligible ⟨true, 100, some (1/100)⟩ {candidateExact with errorBound := none})
+#guard (Interop.choose ⟨true, 100, some (1/100)⟩ [{candidateExact with bytes := 200}, candidateExact]).isSome
+#guard (Interop.checkedSolve Interop.rankNumerics (mat2 1 1 1 1) (fun _ (_ : Fin 1) => 3)).isSome
 
 end AxiomGPTests

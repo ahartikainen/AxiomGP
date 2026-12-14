@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status_meaning": "planned items are not claimed L0 until a formal specification is compiled",
+  "status_meaning": "planned: no completed scoped claim here; partial_L2: some related scoped references verified, subject remains open; reference_L2: scoped reference and structural obligations implemented, not L3 or native L4",
   "families": [
     {
       "family": "Gaussian foundations",
@@ -8,44 +8,67 @@
         {
           "id": "R01-01",
           "subject": "multivariateGaussian measure bridge and covariance theorem",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GA-001"
+          ]
         },
         {
           "id": "R01-02",
           "subject": "Gaussian disintegration and conditional law",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GA-003",
+            "GA-004"
+          ]
         },
         {
           "id": "R01-03",
           "subject": "Kolmogorov projective consistency",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GA-005"
+          ]
         },
         {
           "id": "R01-04",
           "subject": "degenerate/pseudoinverse Gaussian conditioning",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GA-004",
+            "LA-004"
+          ]
         },
         {
           "id": "R01-05",
           "subject": "intrinsic generalized covariance and improper priors",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PR-002"
+          ]
         },
         {
           "id": "R01-06",
           "subject": "real density/log determinant and gradients",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GP-002"
+          ]
         },
         {
           "id": "R01-07",
           "subject": "conditional simulation law and RNG",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GP-003"
+          ]
         }
       ]
     },
@@ -55,20 +78,29 @@
         {
           "id": "R02-01",
           "subject": "kernel product and scale",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-001"
+          ]
         },
         {
           "id": "R02-02",
           "subject": "Brownian motion PSD on nonnegative time",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PS-004"
+          ]
         },
         {
           "id": "R02-03",
           "subject": "RBF and Matern PSD",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-002"
+          ]
         },
         {
           "id": "R02-04",
@@ -91,8 +123,12 @@
         {
           "id": "R02-07",
           "subject": "anisotropic and operator-valued kernels",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-001",
+            "KE-004"
+          ]
         },
         {
           "id": "R02-08",
@@ -108,26 +144,40 @@
         {
           "id": "R03-01",
           "subject": "Kalman batch equivalence and RTS law",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SS-001",
+            "GA-003"
+          ]
         },
         {
           "id": "R03-02",
           "subject": "direct QR square-root filter and smoother",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SS-002"
+          ]
         },
         {
           "id": "R03-03",
           "subject": "UD/information filter equivalence",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PR-001",
+            "SS-002"
+          ]
         },
         {
           "id": "R03-04",
           "subject": "parallel associative scan",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SS-004"
+          ]
         },
         {
           "id": "R03-05",
@@ -185,8 +235,11 @@
         {
           "id": "R04-01",
           "subject": "B-spline basis recursion",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SP-003"
+          ]
         },
         {
           "id": "R04-02",
@@ -197,8 +250,11 @@
         {
           "id": "R04-03",
           "subject": "IWP arbitrary order and stochastic spline equivalence",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SP-002"
+          ]
         },
         {
           "id": "R04-04",
@@ -209,8 +265,11 @@
         {
           "id": "R04-05",
           "subject": "P-spline null-space and penalized objective",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SP-001"
+          ]
         },
         {
           "id": "R04-06",
@@ -238,38 +297,60 @@
         {
           "id": "R05-01",
           "subject": "Gaussian random field law",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GA-001",
+            "GA-005"
+          ]
         },
         {
           "id": "R05-02",
           "subject": "ordinary/universal constrained BLUP variance",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KR-002"
+          ]
         },
         {
           "id": "R05-03",
           "subject": "co-kriging and block kriging",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-004",
+            "PN-001"
+          ]
         },
         {
           "id": "R05-04",
           "subject": "variogram validity and fitting",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-003"
+          ]
         },
         {
           "id": "R05-05",
           "subject": "intrinsic kriging",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KR-002",
+            "PR-002"
+          ]
         },
         {
           "id": "R05-06",
           "subject": "CAR/ICAR/SAR/BYM2",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PD-002",
+            "PR-002"
+          ]
         },
         {
           "id": "R05-07",
@@ -280,8 +361,11 @@
         {
           "id": "R05-08",
           "subject": "conditional field simulation",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GP-003"
+          ]
         },
         {
           "id": "R05-09",
@@ -315,14 +399,20 @@
         {
           "id": "R06-01",
           "subject": "Cholesky and sparse Cholesky",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "LA-003"
+          ]
         },
         {
           "id": "R06-02",
           "subject": "celerite semiseparable solve",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "ST-001"
+          ]
         },
         {
           "id": "R06-03",
@@ -339,32 +429,47 @@
         {
           "id": "R06-05",
           "subject": "Toeplitz FFT/circulant",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "ST-001"
+          ]
         },
         {
           "id": "R06-06",
           "subject": "Kronecker/missing-grid projection",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "ST-001"
+          ]
         },
         {
           "id": "R06-07",
           "subject": "PCG/Lanczos/logdet",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "LA-007"
+          ]
         },
         {
           "id": "R06-08",
           "subject": "inducing FITC/VFE/SVGP",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "AP-001"
+          ]
         },
         {
           "id": "R06-09",
           "subject": "HSGP/KL and random Fourier features",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "AP-001"
+          ]
         },
         {
           "id": "R06-10",
@@ -375,8 +480,11 @@
         {
           "id": "R06-11",
           "subject": "Vecchia/NNGP complete factors",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "reference_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "AP-003"
+          ]
         },
         {
           "id": "R06-12",
@@ -410,8 +518,11 @@
         {
           "id": "R07-01",
           "subject": "Brownian path measure",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PS-004"
+          ]
         },
         {
           "id": "R07-02",
@@ -422,8 +533,12 @@
         {
           "id": "R07-03",
           "subject": "ARMA/ARIMA/VAR",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PS-002",
+            "PS-004"
+          ]
         },
         {
           "id": "R07-04",
@@ -446,8 +561,12 @@
         {
           "id": "R07-07",
           "subject": "HMM backward and switching state space",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PS-003",
+            "PS-005"
+          ]
         },
         {
           "id": "R07-08",
@@ -475,14 +594,20 @@
         {
           "id": "R08-02",
           "subject": "strong/weak Euler-Maruyama convergence",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SD-001"
+          ]
         },
         {
           "id": "R08-03",
           "subject": "Milstein convergence",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SD-001"
+          ]
         },
         {
           "id": "R08-04",
@@ -493,8 +618,11 @@
         {
           "id": "R08-05",
           "subject": "adaptive Brownian tree and rejection",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SD-002"
+          ]
         },
         {
           "id": "R08-06",
@@ -534,8 +662,11 @@
         {
           "id": "R09-03",
           "subject": "mass and stiffness assembly",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PD-002"
+          ]
         },
         {
           "id": "R09-04",
@@ -581,20 +712,29 @@
         {
           "id": "R10-03",
           "subject": "Laplace, EP, VI and INLA",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "NG-001"
+          ]
         },
         {
           "id": "R10-04",
           "subject": "multi-output/warped/deep GP",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-004"
+          ]
         },
         {
           "id": "R10-05",
           "subject": "structured model provider to AxiomInfer",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-001"
+          ]
         }
       ]
     },
@@ -604,8 +744,11 @@
         {
           "id": "R11-01",
           "subject": "kernel integrals and Bayesian quadrature guarantees",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PN-001"
+          ]
         },
         {
           "id": "R11-02",
@@ -645,14 +788,20 @@
         {
           "id": "R12-01",
           "subject": "AxiomAD differentiation provider",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-001"
+          ]
         },
         {
           "id": "R12-02",
           "subject": "AxiomInfer marginal/conditional oracle",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-001"
+          ]
         },
         {
           "id": "R12-03",
@@ -663,8 +812,11 @@
         {
           "id": "R12-04",
           "subject": "exactness/error certificates and planner",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-002"
+          ]
         },
         {
           "id": "R12-05",

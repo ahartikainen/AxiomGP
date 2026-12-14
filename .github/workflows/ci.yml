@@ -8,28 +8,42 @@ permissions:
 jobs:
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean toolchain
         run: |
-          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
-          sh /tmp/elan-init.sh -y --default-toolchain none
+          set -o pipefail
+          mkdir -p .audit
+          {
+            curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh &&
+            sh /tmp/elan-init.sh -y --default-toolchain none
+          } 2>&1 | tee .audit/install.log
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Toolchain and Mathlib cache
         run: |
-          lean --version
-          lake --version
-          lake exe cache get
+          set -e -o pipefail
+          { lean --version && lake --version && lake exe cache get; } 2>&1 | tee .audit/toolchain.log
       - name: Compile library and executable reference tests
-        run: lake build
+        timeout-minutes: 35
+        run: |
+          set -o pipefail
+          { time lake build; } 2>&1 | tee .audit/build.log
       - name: Audit kernel theorems and reference guards
-        run: python3 scripts/audit.py
+        timeout-minutes: 15
+        run: |
+          set -o pipefail
+          python3 scripts/audit.py 2>&1 | tee .audit/audit.log
+      - name: Package consolidated verification evidence
+        if: always()
+        env:
+          AUDIT_JOB_STATUS: ${{ job.status }}
+        run: |
+          python3 scripts/package_audit.py --out "zip-axiomgp-audit-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.zip"
       - name: Upload consolidated verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: zip-axiomgp-audit-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .audit/
-          include-hidden-files: true
-          if-no-files-found: warn
+          path: zip-axiomgp-audit-${{ github.run_id }}-${{ github.run_attempt }}.zip
+          if-no-files-found: error
