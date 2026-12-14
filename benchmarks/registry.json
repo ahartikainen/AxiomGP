@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "state": "planned adapters only; no external runtime dependencies",
+  "adapter_contract": {
+    "inputs": [
+      "case_id",
+      "model",
+      "representation",
+      "parameters",
+      "observation operator",
+      "coordinate and observation arrays",
+      "noise semantics",
+      "precision",
+      "seed if applicable"
+    ],
+    "outputs": [
+      "mean",
+      "variance",
+      "optional covariance",
+      "log_marginal_likelihood",
+      "timings",
+      "peak_memory_bytes",
+      "status",
+      "warnings",
+      "approximation",
+      "version",
+      "environment"
+    ],
+    "comparison": [
+      "identical model and noise conventions",
+      "float tolerance or exact reference",
+      "construction/factor/solve/prediction time separated",
+      "failed and unsupported cases retained"
+    ]
+  },
+  "adapters": [
+    {
+      "id": "GPy",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "GPyTorch",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "GPflow",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "GPJax",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "tinygp",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "celerite2",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "George",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "scikit-learn",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "GPBoost",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "AbstractGPs.jl",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "GaussianProcesses.jl",
+      "family": "gp",
+      "status": "planned"
+    },
+    {
+      "id": "FilterPy",
+      "family": "filtering",
+      "status": "planned"
+    },
+    {
+      "id": "Dynamax",
+      "family": "filtering",
+      "status": "planned"
+    },
+    {
+      "id": "Stone Soup",
+      "family": "filtering",
+      "status": "planned"
+    },
+    {
+      "id": "statsmodels",
+      "family": "filtering",
+      "status": "planned"
+    },
+    {
+      "id": "KalmanFilters.jl",
+      "family": "filtering",
+      "status": "planned"
+    },
+    {
+      "id": "StateSpaceModels.jl",
+      "family": "filtering",
+      "status": "planned"
+    },
+    {
+      "id": "SciPy",
+      "family": "splines",
+      "status": "planned"
+    },
+    {
+      "id": "mgcv",
+      "family": "splines",
+      "status": "planned"
+    },
+    {
+      "id": "fda",
+      "family": "splines",
+      "status": "planned"
+    },
+    {
+      "id": "BSplineKit.jl",
+      "family": "splines",
+      "status": "planned"
+    },
+    {
+      "id": "GSTools",
+      "family": "fields",
+      "status": "planned"
+    },
+    {
+      "id": "PyKrige",
+      "family": "fields",
+      "status": "planned"
+    },
+    {
+      "id": "gstat",
+      "family": "fields",
+      "status": "planned"
+    },
+    {
+      "id": "R-INLA",
+      "family": "fields",
+      "status": "planned"
+    },
+    {
+      "id": "fmesher",
+      "family": "fields",
+      "status": "planned"
+    },
+    {
+      "id": "RandomFields",
+      "family": "fields",
+      "status": "planned"
+    },
+    {
+      "id": "GeoStats.jl",
+      "family": "fields",
+      "status": "planned"
+    },
+    {
+      "id": "Diffrax",
+      "family": "sde_spde",
+      "status": "planned"
+    },
+    {
+      "id": "StochasticDiffEq.jl",
+      "family": "sde_spde",
+      "status": "planned"
+    },
+    {
+      "id": "PETSc",
+      "family": "sde_spde",
+      "status": "planned"
+    },
+    {
+      "id": "SuiteSparse",
+      "family": "sde_spde",
+      "status": "planned"
+    },
+    {
+      "id": "ProbNum",
+      "family": "probnum",
+      "status": "planned"
+    },
+    {
+      "id": "ProbNumDiffEq.jl",
+      "family": "probnum",
+      "status": "planned"
+    },
+    {
+      "id": "Stan",
+      "family": "general_inference",
+      "status": "planned"
+    },
+    {
+      "id": "AxiomInfer",
+      "family": "general_inference",
+      "status": "planned"
+    }
+  ]
+}

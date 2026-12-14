@@ -1,0 +1,35 @@
+name: Lean CI and proof audit
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean toolchain
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Toolchain and Mathlib cache
+        run: |
+          lean --version
+          lake --version
+          lake exe cache get
+      - name: Compile library and executable reference tests
+        run: lake build
+      - name: Audit kernel theorems and reference guards
+        run: python3 scripts/audit.py
+      - name: Upload consolidated verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zip-axiomgp-audit-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .audit/
+          include-hidden-files: true
+          if-no-files-found: warn

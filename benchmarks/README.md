@@ -1,0 +1,3 @@
+# External benchmarks
+
+`registry.json` is an extensible black-box adapter registry. GPy, GPyTorch, GPflow, GPJax, tinygp, celerite2 and the other libraries are **comparison targets**, not mandatory dependencies or implemented adapters. External code remains isolated from the verification core. Add a new library by registering a unique ID, supported model/likelihood/observation capabilities, pinned version and a fixture-to-native adapter; record unsupported inputs instead of changing the model. Compare exact references where possible, and distinguish solver error from model approximation. No Python/R/Julia algorithm implementations are included in round 0001.

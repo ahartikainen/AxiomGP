@@ -1,0 +1,13 @@
+/.lake/
+/.local-olean/
+/.audit/
+/.toolchain/
+__pycache__/
+*.pyc
+/target/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.trace
+.DS_Store

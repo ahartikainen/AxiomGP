@@ -1,0 +1,162 @@
+import AxiomGP
+
+/-! Exact regression fixtures; these are tests, not proofs of general algorithms. -/
+namespace AxiomGPTests
+open AxiomGP AxiomGP.Linear
+
+def mat2 (a b c d : ℚ) : Mat ℚ 2 2 := fun i j =>
+  if i.val = 0 then if j.val = 0 then a else b else if j.val = 0 then c else d
+
+def vec2 (a b : ℚ) : Vec ℚ 2 := fun i => if i.val = 0 then a else b
+
+def one (a : ℚ) : Vec ℚ 1 := fun _ => a
+
+def scalar (a : ℚ) : Mat ℚ 1 1 := fun _ _ => a
+
+def scalarMoments (m p : ℚ) : Moments ℚ 1 := ⟨one m, scalar p⟩
+def scalarObs (h r : ℚ) : LinearObservation ℚ 1 1 := ⟨scalar h, one 0, scalar r⟩
+
+-- LA001: a zero leading pivot must be swapped, not silently divided by zero.
+#guard (match solveVec (mat2 0 2 1 3) (vec2 4 7) with
+  | some x => x 0 == 1 && x 1 == 2 | none => false)
+-- LA002: singular systems are rejected by this full-rank solver.
+#guard (solveVec (mat2 1 2 2 4) (vec2 1 2)).isNone
+-- LA003: zero-dimensional system is well-defined.
+#guard (solveVec (n := 0) mzero vzero).isSome
+-- LA004: an incorrect candidate is rejected even when supplied externally.
+#guard (checkSolution (scalar 2) (scalar 4) (scalar 1)).isNone
+-- LA005: exact LDL factors.
+#guard (match ldl (mat2 4 2 2 3) with
+  | some f => f.lower 1 0 == 1/2 && f.diagonal 0 == 4 && f.diagonal 1 == 2 | none => false)
+-- LA006: indefinite covariance must not get a positive factor certificate.
+#guard (ldl (mat2 1 2 2 1)).isNone
+-- LA007: nonsymmetric matrix must not be accepted by factor reconstruction.
+#guard (ldl (mat2 2 1 0 2)).isNone
+
+-- GP001: one noisy observation, shared Gaussian/BLUP moment update.
+def gp : GaussianProcesses.Model ℚ ℚ := ⟨fun _ => 0, Kernels.constant 1⟩
+#guard (match GaussianProcesses.predict gp (one 0) (one 1) (scalar 1) (one 4) with
+  | some z => z.posterior.mean 0 == 2 && z.posterior.covariance 0 0 == 1/2 && z.gain 0 0 == 1/2
+  | none => false)
+-- GP002: exact duplicate observations with singular observation covariance.
+#guard (GaussianProcesses.predict gp (vec2 0 0) (one 1) mzero (vec2 4 4)).isNone
+-- GP003: likelihood sufficient statistics; determinant is the LDL diagonal product.
+#guard (match GaussianProcesses.likelihoodStats (scalarMoments 0 2) (one 4) with
+  | some s => s.quadraticForm == 8 && s.determinant == 2 | none => false)
+-- GP004: Matheron update from supplied draws.
+#guard GaussianProcesses.conditionalDraw (scalar (1/2)) (one 1) (one 2) (one 4) 0 == 2
+-- GP005: zero observations yield prior moments.
+#guard (match GaussianProcesses.predict gp (n := 1) (m := 0) vzero (one 1) mzero vzero with
+  | some z => z.posterior.mean 0 == 0 && z.posterior.covariance 0 0 == 1 | none => false)
+
+-- KRI001: simple prediction normal equation.
+#guard (match Geostatistics.simpleWeights (mat2 2 1 1 2) (vec2 1 1) with
+  | some w => w 0 == 1/3 && w 1 == 1/3 | none => false)
+-- KRI002: ordinary kriging enforces unit-sum weights.
+#guard (match Geostatistics.ordinaryWeights (mat2 1 0 0 1) (vec2 0 0) with
+  | some w => w 0 == 1/2 && w 1 == 1/2 | none => false)
+-- KRI003: universal drift reproduces a linear trend at x=2.
+def drift : Mat ℚ 2 2 := fun i j => if j.val = 0 then 1 else i.val
+#guard (match Geostatistics.universalWeights (mat2 1 0 0 1) (vec2 0 0) drift (vec2 1 2) with
+  | some w => w 0 == -1 && w 1 == 2 | none => false)
+-- KRI004: rank-deficient drift is rejected.
+#guard (Geostatistics.universalWeights (mat2 1 0 0 1) (vec2 0 0) (mat2 1 1 1 1) (vec2 1 1)).isNone
+
+-- SS001: one Kalman update.
+def rw : StateSpace.Transition ℚ 1 := Processes.randomWalk 1
+#guard (match StateSpace.filterOne (scalarMoments 0 1) ⟨rw, scalarObs 1 1, some (one 3)⟩ with
+  | some z => z.predicted.covariance 0 0 == 2 && z.filtered.mean 0 == 2 && z.filtered.covariance 0 0 == 2/3
+  | none => false)
+-- SS002: missing observation is prediction only.
+#guard (match StateSpace.filterOne (scalarMoments 2 (2/3)) ⟨rw, scalarObs 1 1, none⟩ with
+  | some z => z.filtered.mean 0 == 2 && z.filtered.covariance 0 0 == 5/3 | none => false)
+-- SS003: full backward correction.
+#guard (match StateSpace.rtsOne (scalarMoments 0 1) (scalarMoments 0 2) (scalarMoments 2 (2/3)) rw with
+  | some z => z.mean 0 == 1 && z.covariance 0 0 == 2/3 | none => false)
+-- SS004: factorized Joseph update.
+#guard (match StateSpace.Factorized.update (scalarMoments 0 2) (scalarObs 1 1) (one 3) with
+  | some z => z.mean 0 == 2 && z.covariance.diagonal 0 == 2/3 | none => false)
+-- SS005: supplied-Jacobian EKF update agrees with linear model in the linear case.
+#guard (match StateSpace.Nonlinear.ekfUpdate (scalarMoments 0 2) id (scalar 1) (scalar 1) (one 3) with
+  | some z => z.posterior.mean 0 == 2 && z.posterior.covariance 0 0 == 2/3 | none => false)
+-- SS006: weighted moments with two equally weighted points.
+def cloud : StateSpace.Nonlinear.WeightedPoints 1 2 := ⟨fun _ j => if j.val = 0 then 1 else 3,
+  vec2 (1/2) (1/2), vec2 (1/2) (1/2)⟩
+#guard StateSpace.Nonlinear.mean cloud 0 == 2 && StateSpace.Nonlinear.covariance cloud 0 0 == 1
+
+-- PR001: precision-space observation update and recovery.
+#guard (match GMRF.observe (n := 1) ⟨scalar 2, one 0⟩ (scalarObs 1 1) (one 3) with
+  | some z => match GMRF.mean z with
+    | some m => z.precision 0 0 == 3 && z.information 0 == 3 && m 0 == 1 | none => false
+  | none => false)
+-- PR002: nonpositive diagonal cannot define a site conditional variance.
+#guard (GMRF.siteConditional (n := 1) ⟨scalar 0, one 1⟩ 0 (one 0)).isNone
+-- PR003: positive precision single-site conditional.
+#guard (GMRF.siteConditional (n := 1) ⟨scalar 2, one 4⟩ 0 (one 0)) == some (2, 1/2)
+
+-- SPL001: first difference penalty.
+#guard Splines.penalty (Splines.firstDifference 1) 0 0 == 1 &&
+  Splines.penalty (Splines.firstDifference 1) 0 1 == -1
+-- SPL002: integrated Wiener covariance for h=2 and q=3.
+#guard Splines.iwp2Cov 2 3 0 0 == 8 && Splines.iwp2Cov 2 3 0 1 == 6 && Splines.iwp2Cov 2 3 1 1 == 6
+-- SPL003: first-difference penalized identity regression.
+def fitSpec : Splines.FitSpec 2 2 1 := ⟨eye, eye, Splines.firstDifference 1, 1, vec2 0 3⟩
+#guard (match Splines.fit fitSpec with | some x => x 0 == 1 && x 1 == 2 | none => false)
+
+-- AP001: inducing decomposition.
+#guard (match Approximation.inducing (scalar 3) (scalar 1) (scalar 2) with
+  | some z => z.lowRank 0 0 == 1/2 && z.residual 0 0 == 5/2 | none => false)
+-- AP002: exact local Vecchia conditional.
+def neighbors : Approximation.Vecchia.Neighborhood 2 1 := ⟨1, fun _ => 0⟩
+#guard (match Approximation.Vecchia.condition (mat2 2 1 1 2) neighbors with
+  | some z => z.weights 0 == 1/2 && z.variance == 3/2 | none => false)
+-- AP003: a target cannot be its own predecessor.
+#guard (Approximation.Vecchia.condition (mat2 2 1 1 2) ⟨1, fun (_ : Fin 1) => 1⟩).isNone
+-- AP004: duplicate predecessors are rejected.
+#guard (Approximation.Vecchia.condition (mat2 2 1 1 2) ⟨1, fun (_ : Fin 2) => 0⟩).isNone
+-- AP005: invalid conditional variance is rejected.
+#guard (Approximation.Vecchia.condition (mat2 1 2 2 1) neighbors).isNone
+
+-- ST001: Toeplitz entry construction.
+#guard Structured.toeplitz (R := ℚ) (n := 3) (fun d => d) 0 2 == 2
+-- ST002: Kronecker entry orientation.
+#guard Structured.kronEntry (mat2 1 2 3 4) (mat2 5 6 7 8) (0, 1) (1, 0) == 14
+-- ST003: semiseparable symmetric dense expansion.
+#guard Structured.semiseparable (vec2 2 3) (fun i (_ : Fin 1) => i.val + 1)
+  (fun j (_ : Fin 1) => j.val + 2 : Mat ℚ 2 1) 1 0 == 3
+
+-- PROC001: finite HMM normalization.
+#guard (match Processes.HMM.normalize (vec2 1 3) with
+  | some p => p 0 == 1/4 && p 1 == 3/4 | none => false)
+-- PROC002: zero or negative mass is rejected.
+#guard (Processes.HMM.normalize (vec2 0 0)).isNone
+#guard (Processes.HMM.normalize (vec2 (-1) 2)).isNone
+-- PROC003: Brownian bridge endpoints.
+#guard Processes.brownianBridge 0 1 2 == 0 && Processes.brownianBridge 2 1 2 == 0
+
+-- SDE001: supplied rational Brownian increments (no RNG).
+def dyn : SDE.Dynamics ℚ 1 1 := ⟨fun _ _ => one 1, fun _ _ => scalar 2⟩
+#guard SDE.eulerMaruyama dyn (one 0) ⟨0, 1/2, one (1/4)⟩ 0 == 1
+-- SDE002: Milstein with constant diffusion.
+#guard SDE.milstein 0 1 2 0 (1/2) (1/4) == 1
+-- SPDE001: shifted 1D operator squared.
+#guard SPDE.discretePrecision 2 1 1 0 0 == 10 && SPDE.discretePrecision 2 1 1 0 1 == -6
+
+-- PN001: supplied integrated-kernel moments use shared conditioning.
+#guard (match ProbabilisticNumerics.integrate ⟨scalarMoments 0 2, 0, 1, one 1⟩ (one 4) with
+  | some z => z.posterior.mean 0 == 2 && z.posterior.covariance 0 0 == 1/2 | none => false)
+-- PN002: finite block linear observation.
+#guard (ProbabilisticNumerics.blockMoments (scalarMoments 3 2) (scalar 2)).mean 0 == 6 &&
+  (ProbabilisticNumerics.blockMoments (scalarMoments 3 2) (scalar 2)).covariance 0 0 == 8
+-- LK001: local Newton direction.
+#guard (match Likelihoods.step (n := 1) ⟨one 1, one 4, scalar 2⟩ with
+  | some x => x 0 == 3 | none => false)
+-- IO001: an adversarial adapter cannot obtain an exact residual certificate.
+def badProvider : Interop.NumericalProvider := ⟨"bad", "0", fun _ _ _ _ => some mzero⟩
+#guard (Interop.checkedSolve badProvider (scalar 2) (scalar 4)).isNone
+-- IO002: an approximate solver is not permitted by a strict exact-model policy.
+#guard !(Interop.permitted true ⟨"approx", .basis, .heuristic, false, false⟩)
+-- IO003: strict policy accepts exact model representation, not an L4 promise.
+#guard Interop.permitted true ⟨"dense", .covariance, .exactModel, true, true⟩
+
+end AxiomGPTests

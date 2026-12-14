@@ -1,0 +1,633 @@
+{
+  "schema": 1,
+  "round": "0001",
+  "scope": "Lean finite algebra/reference obligations; no family-wide L3 or native L4",
+  "algorithms": [
+    {
+      "id": "LA-001",
+      "family": "linear",
+      "scope": "finite algebra and covariance invariants",
+      "level": "L2",
+      "modules": [
+        "Foundations/Linear"
+      ],
+      "definitions": [
+        "Vec",
+        "Mat",
+        "Linear.mv",
+        "Linear.mm",
+        "Linear.IsPSD"
+      ],
+      "theorems": [
+        "AxiomGP.Linear.mm_assoc",
+        "AxiomGP.Linear.mv_mm",
+        "AxiomGP.Linear.transpose_mm",
+        "AxiomGP.Linear.gram_psd",
+        "AxiomGP.Linear.congruence_psd",
+        "AxiomGP.Linear.psd_add",
+        "AxiomGP.Linear.diag_psd"
+      ],
+      "assumptions": "Ordered commutative ring for positivity; dimension-indexed finite matrices.",
+      "next": "Connect generic algebra to optimized native backends."
+    },
+    {
+      "id": "LA-002",
+      "family": "linear",
+      "scope": "successful exact rational solves have zero residual",
+      "level": "L2",
+      "modules": [
+        "Foundations/Solve"
+      ],
+      "definitions": [
+        "Linear.solve",
+        "Linear.solveVec"
+      ],
+      "theorems": [
+        "AxiomGP.Linear.solve_residual",
+        "AxiomGP.Linear.solveVec_residual"
+      ],
+      "assumptions": "Full rank needed for usual uniqueness; candidate verified, singular inputs may fail.",
+      "next": "Completeness, uniqueness, pivot invariants, complexity and floating point."
+    },
+    {
+      "id": "LA-003",
+      "family": "linear",
+      "scope": "positive LDL factor reconstruction",
+      "level": "L2",
+      "modules": [
+        "Foundations/Factorization"
+      ],
+      "definitions": [
+        "Linear.ldl",
+        "Linear.LDL.Valid"
+      ],
+      "theorems": [
+        "AxiomGP.Linear.ldl_sound",
+        "AxiomGP.Linear.ldl_psd"
+      ],
+      "assumptions": "Exact rational entries, positive diagonal required.",
+      "next": "Prove SPD inputs always succeed and diagonal product equals determinant; native square-root implementation."
+    },
+    {
+      "id": "GA-001",
+      "family": "gaussian",
+      "scope": "valid finite real Gaussian parameter objects",
+      "level": "L0",
+      "modules": [
+        "Foundations/Probability"
+      ],
+      "definitions": [
+        "GaussianSpec",
+        "GaussianProcessSpec",
+        "GaussianProcessSpec.finiteMarginal"
+      ],
+      "theorems": [],
+      "assumptions": "No probability measure constructed in this round.",
+      "next": "Mathlib multivariateGaussian bridge, finite marginals, projective consistency and conditional distributions."
+    },
+    {
+      "id": "GA-002",
+      "family": "gaussian",
+      "scope": "linear transformation preserves admissible covariance",
+      "level": "L2",
+      "modules": [
+        "Foundations/Moments"
+      ],
+      "definitions": [
+        "Moments.transform",
+        "JointMoments.linear"
+      ],
+      "theorems": [
+        "AxiomGP.Moments.transform_psd"
+      ],
+      "assumptions": "",
+      "next": "Distribution-law correspondence and independence assumptions."
+    },
+    {
+      "id": "GA-003",
+      "family": "gaussian",
+      "scope": "conditioning gain residual and Joseph PSD",
+      "level": "L2",
+      "modules": [
+        "Foundations/Moments"
+      ],
+      "definitions": [
+        "Conditioning.conditionJoint",
+        "Conditioning.condition",
+        "Conditioning.joseph"
+      ],
+      "theorems": [
+        "AxiomGP.Conditioning.gain_residual",
+        "AxiomGP.Conditioning.conditionJoint_gain",
+        "AxiomGP.Conditioning.joseph_psd"
+      ],
+      "assumptions": "Consistent joint moments and nonsingular innovation covariance expected; not a full validity checker.",
+      "next": "Show posterior covariance validity and Joseph/subtractive equivalence; conditional Gaussian law."
+    },
+    {
+      "id": "KE-001",
+      "family": "kernels",
+      "scope": "feature kernel and sums are valid covariance functions",
+      "level": "L2",
+      "modules": [
+        "Kernels/Core"
+      ],
+      "definitions": [
+        "Kernels.feature",
+        "Kernels.sum",
+        "Kernels.gram"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.feature_valid",
+        "AxiomGP.Kernels.sum_valid"
+      ],
+      "assumptions": "",
+      "next": "Products, nonnegative scaling, Brownian validity, operator-valued kernels."
+    },
+    {
+      "id": "KE-002",
+      "family": "kernels",
+      "scope": "real RBF, exponential, Matern 3/2 and 5/2 specifications",
+      "level": "L0",
+      "modules": [
+        "Kernels/Continuous"
+      ],
+      "definitions": [
+        "Kernels.squaredExponential",
+        "Kernels.exponential",
+        "Kernels.matern32",
+        "Kernels.matern52"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.squaredExponential_diagonal",
+        "AxiomGP.Kernels.exponential_diagonal",
+        "AxiomGP.Kernels.matern32_diagonal",
+        "AxiomGP.Kernels.matern52_diagonal"
+      ],
+      "assumptions": "Real transcendental definitions are noncomputable in this package.",
+      "next": "Prove PSD; rational approximations and rational/real error relation."
+    },
+    {
+      "id": "KE-003",
+      "family": "kernels",
+      "scope": "semivariogram identities",
+      "level": "L2",
+      "modules": [
+        "Kernels/Core"
+      ],
+      "definitions": [
+        "Kernels.semivariogram"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.semivariogram_symm",
+        "AxiomGP.Kernels.semivariogram_stationary"
+      ],
+      "assumptions": "Stationary formula uses equal marginal variances and symmetry.",
+      "next": "Conditional negative definiteness and intrinsic covariance classes."
+    },
+    {
+      "id": "GP-001",
+      "family": "gaussian process",
+      "scope": "dense finite joint-moment prediction",
+      "level": "L2",
+      "modules": [
+        "GaussianProcesses/Dense",
+        "Foundations/Moments"
+      ],
+      "definitions": [
+        "GaussianProcesses.joint",
+        "GaussianProcesses.predict"
+      ],
+      "theorems": [
+        "AxiomGP.GaussianProcesses.observation_psd",
+        "AxiomGP.Conditioning.conditionJoint_gain"
+      ],
+      "assumptions": "",
+      "next": "Gaussian posterior equivalence, degenerate observations and numerical algorithms."
+    },
+    {
+      "id": "GP-002",
+      "family": "gaussian process",
+      "scope": "likelihood sufficient statistics and positive LDL diagonal product",
+      "level": "L2",
+      "modules": [
+        "GaussianProcesses/Likelihood"
+      ],
+      "definitions": [
+        "GaussianProcesses.likelihoodStats",
+        "GaussianProcesses.logDensityExpression"
+      ],
+      "theorems": [
+        "AxiomGP.GaussianProcesses.factor_determinant_positive"
+      ],
+      "assumptions": "",
+      "next": "Product-determinant identity, actual density, derivatives and transcendental approximation."
+    },
+    {
+      "id": "GP-003",
+      "family": "gaussian process",
+      "scope": "pathwise conditional simulation update",
+      "level": "L2",
+      "modules": [
+        "GaussianProcesses/Likelihood"
+      ],
+      "definitions": [
+        "GaussianProcesses.conditionalDraw"
+      ],
+      "theorems": [
+        "AxiomGP.GaussianProcesses.conditionalDraw_zero_innovation"
+      ],
+      "assumptions": "",
+      "next": "Correct joint prior draws, RNG semantics, conditional law theorem."
+    },
+    {
+      "id": "KR-001",
+      "family": "geostatistics",
+      "scope": "optimal linear prediction among linear predictors for known mean",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/BLUP"
+      ],
+      "definitions": [
+        "Geostatistics.predictionError",
+        "Geostatistics.simpleWeights"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.error_difference",
+        "AxiomGP.Geostatistics.blup_optimal",
+        "AxiomGP.Geostatistics.simple_normal"
+      ],
+      "assumptions": "Second-order moments, PSD covariance and solved normal equations; no Gaussian assumption.",
+      "next": "Equivalence to conditional expectation under Gaussian law."
+    },
+    {
+      "id": "KR-002",
+      "family": "geostatistics",
+      "scope": "ordinary and universal drift constraints",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/BLUP"
+      ],
+      "definitions": [
+        "Geostatistics.universalWeights",
+        "Geostatistics.ordinaryWeights"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.universal_drift",
+        "AxiomGP.Geostatistics.ordinary_weights_sum"
+      ],
+      "assumptions": "",
+      "next": "Constrained BLUP optimality, universal prediction variance, intrinsic and generalized covariance."
+    },
+    {
+      "id": "SS-001",
+      "family": "filtering",
+      "scope": "linear prediction, missing data and RTS gain/correction identities",
+      "level": "L2",
+      "modules": [
+        "StateSpace/Linear"
+      ],
+      "definitions": [
+        "StateSpace.predict",
+        "StateSpace.filter",
+        "StateSpace.rtsOne",
+        "StateSpace.smooth"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.predict_psd",
+        "AxiomGP.StateSpace.filter_missing",
+        "AxiomGP.StateSpace.rts_gain_residual",
+        "AxiomGP.StateSpace.smooth_no_correction"
+      ],
+      "assumptions": "",
+      "next": "Full sequential/batch law equivalence, PSD of update, singular cases and parallel scans."
+    },
+    {
+      "id": "SS-002",
+      "family": "filtering",
+      "scope": "factorized Joseph reference update",
+      "level": "L1",
+      "modules": [
+        "StateSpace/Factorized"
+      ],
+      "definitions": [
+        "StateSpace.Factorized.update"
+      ],
+      "theorems": [],
+      "assumptions": "Refactorization is not direct square-root filtering.",
+      "next": "Return-factor soundness theorem, direct UD and QR square-root algorithms."
+    },
+    {
+      "id": "SS-003",
+      "family": "filtering",
+      "scope": "supplied-Jacobian EKF observation and weighted-point covariance",
+      "level": "L2",
+      "modules": [
+        "StateSpace/Nonlinear"
+      ],
+      "definitions": [
+        "StateSpace.Nonlinear.ekfUpdate",
+        "StateSpace.Nonlinear.moments"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Nonlinear.ekf_observation_psd",
+        "AxiomGP.StateSpace.Nonlinear.covariance_psd"
+      ],
+      "assumptions": "Weighted covariance PSD only for nonnegative covariance weights.",
+      "next": "Derivative validity, sigma-point generation, cubature/unscented filters, EnKF and error bounds."
+    },
+    {
+      "id": "PR-001",
+      "family": "precision fields",
+      "scope": "canonical update and mean recovery residual",
+      "level": "L2",
+      "modules": [
+        "GMRF/Information"
+      ],
+      "definitions": [
+        "GMRF.observe",
+        "GMRF.mean",
+        "GMRF.covariance",
+        "GMRF.siteConditional"
+      ],
+      "theorems": [
+        "AxiomGP.GMRF.mean_residual"
+      ],
+      "assumptions": "",
+      "next": "Law equivalence, sparse elimination, determinant, site conditional theorem and constraints."
+    },
+    {
+      "id": "PR-002",
+      "family": "precision fields",
+      "scope": "intrinsic precision constraint specification",
+      "level": "L0",
+      "modules": [
+        "GMRF/Information"
+      ],
+      "definitions": [
+        "GMRF.IntrinsicSpec",
+        "GMRF.feasible"
+      ],
+      "theorems": [],
+      "assumptions": "",
+      "next": "Null-space basis, constrained solve, posterior propriety and improper-prior semantics."
+    },
+    {
+      "id": "SP-001",
+      "family": "splines",
+      "scope": "difference penalty PSD and penalized fit residual",
+      "level": "L2",
+      "modules": [
+        "Splines/Penalties"
+      ],
+      "definitions": [
+        "Splines.firstDifference",
+        "Splines.secondDifference",
+        "Splines.fit"
+      ],
+      "theorems": [
+        "AxiomGP.Splines.penalty_psd",
+        "AxiomGP.Splines.fit_residual"
+      ],
+      "assumptions": "",
+      "next": "Normal equations from loss minimization, null spaces, B-spline recursion, GAM, constraints."
+    },
+    {
+      "id": "SP-002",
+      "family": "splines",
+      "scope": "integrated Wiener order 2 covariance composition and PSD",
+      "level": "L2",
+      "modules": [
+        "Splines/IntegratedWiener"
+      ],
+      "definitions": [
+        "Splines.iwp1",
+        "Splines.iwp2",
+        "Splines.iwp2Cov"
+      ],
+      "theorems": [
+        "AxiomGP.Splines.iwp2_transition_comp",
+        "AxiomGP.Splines.iwp2_cov_comp",
+        "AxiomGP.Splines.iwp2_cov_psd"
+      ],
+      "assumptions": "Nonnegative step and intensity for PSD.",
+      "next": "Derive from continuous Wiener SDE and prove smoothing-spline equivalence."
+    },
+    {
+      "id": "ST-001",
+      "family": "structured",
+      "scope": "Toeplitz, Kronecker and symmetric semiseparable entries",
+      "level": "L2",
+      "modules": [
+        "Structured/Operators"
+      ],
+      "definitions": [
+        "Structured.toeplitz",
+        "Structured.kronEntry",
+        "Structured.semiseparable"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.toeplitz_symm",
+        "AxiomGP.Structured.kron_transpose_entry",
+        "AxiomGP.Structured.semiseparable_symm"
+      ],
+      "assumptions": "",
+      "next": "PSD conditions, fast structured factorizations, FFT and missing-grid operators."
+    },
+    {
+      "id": "AP-001",
+      "family": "approximation",
+      "scope": "finite basis covariance and inducing decomposition identity",
+      "level": "L2",
+      "modules": [
+        "Approximation/LowRank"
+      ],
+      "definitions": [
+        "Approximation.basisCovariance",
+        "Approximation.inducing"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.basis_psd",
+        "AxiomGP.Approximation.inducing_reconstruct"
+      ],
+      "assumptions": "",
+      "next": "Residual PSD, approximation bounds, HSGP, FITC/VFE/SVGP objectives and gradients."
+    },
+    {
+      "id": "AP-002",
+      "family": "approximation",
+      "scope": "Vecchia local conditional checked constraints and precision PSD",
+      "level": "L2",
+      "modules": [
+        "Approximation/Vecchia"
+      ],
+      "definitions": [
+        "Approximation.Vecchia.condition",
+        "Approximation.Vecchia.precision"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.Vecchia.condition_valid",
+        "AxiomGP.Approximation.Vecchia.precision_psd"
+      ],
+      "assumptions": "",
+      "next": "Assemble full ordered factor, conditional-law theorem, KL/error analysis, nearest neighbor and hybrid methods."
+    },
+    {
+      "id": "PS-001",
+      "family": "processes",
+      "scope": "finite Markov propagation preserves mass and nonnegativity",
+      "level": "L2",
+      "modules": [
+        "Processes/Discrete"
+      ],
+      "definitions": [
+        "Processes.MarkovKernel",
+        "Processes.propagate"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.propagate_mass",
+        "AxiomGP.Processes.propagate_nonnegative"
+      ],
+      "assumptions": "",
+      "next": "Continuous-time Markov chains, transition semigroups and simulation."
+    },
+    {
+      "id": "PS-002",
+      "family": "processes",
+      "scope": "AR(1), random-walk dynamics and Brownian bridge endpoints",
+      "level": "L2",
+      "modules": [
+        "Processes/Discrete"
+      ],
+      "definitions": [
+        "Processes.ar1",
+        "Processes.randomWalk",
+        "Processes.brownianBridge"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.bridge_left",
+        "AxiomGP.Processes.bridge_right"
+      ],
+      "assumptions": "Bridge domain 0 <= t,s <= horizon, horizon > 0.",
+      "next": "Stationarity conditions, OU, Brownian construction and long memory."
+    },
+    {
+      "id": "PS-003",
+      "family": "processes",
+      "scope": "HMM normalization and forward mass",
+      "level": "L2",
+      "modules": [
+        "Processes/HMM"
+      ],
+      "definitions": [
+        "Processes.HMM.forwardStep",
+        "Processes.HMM.normalize"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.HMM.normalize_mass",
+        "AxiomGP.Processes.HMM.forward_mass"
+      ],
+      "assumptions": "",
+      "next": "Likelihood nonnegativity preconditions, backward smoothing, Viterbi and CTMC."
+    },
+    {
+      "id": "SD-001",
+      "family": "sde",
+      "scope": "Euler-Maruyama and scalar Milstein pathwise identities",
+      "level": "L2",
+      "modules": [
+        "SDE/Reference"
+      ],
+      "definitions": [
+        "SDE.eulerMaruyama",
+        "SDE.eulerPath",
+        "SDE.milstein"
+      ],
+      "theorems": [
+        "AxiomGP.SDE.euler_zero",
+        "AxiomGP.SDE.milstein_constant_diffusion"
+      ],
+      "assumptions": "",
+      "next": "Brownian driver, exact linear SDE, strong/weak convergence, adaptive noise tree."
+    },
+    {
+      "id": "PD-001",
+      "family": "spde",
+      "scope": "discrete shifted-stencil precision PSD",
+      "level": "L2",
+      "modules": [
+        "SPDE/Discrete"
+      ],
+      "definitions": [
+        "SPDE.negativeLaplacian",
+        "SPDE.discretePrecision"
+      ],
+      "theorems": [
+        "AxiomGP.SPDE.precision_psd",
+        "AxiomGP.SPDE.laplacian_symm",
+        "AxiomGP.SPDE.discrete_precision_psd"
+      ],
+      "assumptions": "",
+      "next": "Continuous weak forms, finite element meshes, Matérn SPDE convergence and fractional operators."
+    },
+    {
+      "id": "NG-001",
+      "family": "non-Gaussian",
+      "scope": "local quadratic Newton direction residual",
+      "level": "L2",
+      "modules": [
+        "Likelihoods/LocalGaussian"
+      ],
+      "definitions": [
+        "Likelihoods.RealLikelihood",
+        "Likelihoods.step"
+      ],
+      "theorems": [
+        "AxiomGP.Likelihoods.step_direction_residual"
+      ],
+      "assumptions": "",
+      "next": "Concrete likelihoods, derivatives, Laplace normalization, EP, VI, INLA, non-Gaussian inference."
+    },
+    {
+      "id": "PN-001",
+      "family": "probabilistic numerics",
+      "scope": "quadrature with supplied kernel integrals and finite block observations",
+      "level": "L2",
+      "modules": [
+        "ProbabilisticNumerics/Quadrature"
+      ],
+      "definitions": [
+        "ProbabilisticNumerics.integrate",
+        "ProbabilisticNumerics.blockMoments"
+      ],
+      "theorems": [
+        "AxiomGP.ProbabilisticNumerics.integral_gain",
+        "AxiomGP.ProbabilisticNumerics.block_psd"
+      ],
+      "assumptions": "",
+      "next": "Integral existence, derivation and approximation bounds; inverse problems and probabilistic ODE/PDE."
+    },
+    {
+      "id": "IO-001",
+      "family": "interop",
+      "scope": "checked external solve and strict model-exactness gate",
+      "level": "L2",
+      "modules": [
+        "Interop/Providers"
+      ],
+      "definitions": [
+        "Interop.NumericalProvider",
+        "Interop.Objective",
+        "Interop.LatentGaussianProvider",
+        "Interop.checkedSolve",
+        "Interop.permitted"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.checkedProvider_residual",
+        "AxiomGP.Interop.strict_only_exact"
+      ],
+      "assumptions": "",
+      "next": "Actual AxiomAD/AxiomInfer adapters, ABI, automatic solver planner and verified error budgets."
+    }
+  ]
+}
