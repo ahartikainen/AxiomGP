@@ -29,6 +29,8 @@ def render():
             lines += [f"### {item['id']} — {item['subject']}", '', f"**Status:** `{item['status']}`. " + ('**Scopes:** ' + ', '.join(s['id'] for s in linked) + '.' if linked else 'No registered reference scope.'), '']
             if item['status'] == 'reference_L2':
                 lines += ['The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.', '']
+            if item.get('completion_note'):
+                lines += ['**Completion boundary:** ' + item['completion_note'], '']
             if linked:
                 for scope in linked:
                     lines.append(f"- **{scope['id']}** — {scope['scope']}. Next: {scope['next']}")

@@ -1,6 +1,6 @@
 # L2 closure register
 
-Round 0027. 146 research subjects: 13 complete scoped reference claims, 131 partial, 2 planned.
+Round 0028. 146 research subjects: 16 complete scoped reference claims, 128 partial, 2 planned.
 
 This is a work register, not a proof audit. L2 means an executable reference and structural invariants under stated assumptions; L3 probability-law/convergence claims and L4 native/IEEE correspondence remain separate. The linked scope descriptions and `next` fields are recorded verbatim as evidence and follow-up obligations. Some follow-up obligations belong to later levels. A partial subject must not be promoted merely because a linked scope is L2. Review the subject-specific remaining algorithm coverage and explicitly justify promotion in the roadmap.
 
@@ -18,13 +18,15 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R01-02 — Gaussian disintegration and conditional law
 
-**Status:** `partial_L2`. **Scopes:** GA-003, GA-004, GA-006, GP-004, GP-005.
+**Status:** `partial_L2`. **Scopes:** GA-003, GA-004, GA-006, GP-004, GP-005, GA-008, GA-009.
 
 - **GA-003** — conditioning gain residual, Joseph PSD and subtractive covariance identity. Next: Conditional probability law and native correspondence.
-- **GA-004** — supported degenerate moment conditioning and gain-choice invariance. Next: Conditional law on support, PSD and completeness under joint PSD, pseudoinverse.
+- **GA-004** — supported degenerate moment conditioning and gain-choice invariance. Next: Conditional law on support, pseudoinverse/minimum norm and support completeness; joint PSD and covariance reduction now covered by GA-008/009.
 - **GA-006** — rectangular linear and affine Gaussian law pushforward and cross covariance. Next: Extend to joint conditional probability kernels and path-space laws.
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
+- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel, completeness of support and pseudoinverse construction.
+- **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
 
 ### R01-03 — Kolmogorov projective consistency
 
@@ -35,12 +37,15 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R01-04 — degenerate/pseudoinverse Gaussian conditioning
 
-**Status:** `partial_L2`. **Scopes:** GA-004, LA-004, GA-006, GP-004.
+**Status:** `partial_L2`. **Scopes:** GA-004, LA-004, GA-006, GP-004, GA-008, GA-009, LA-028.
 
-- **GA-004** — supported degenerate moment conditioning and gain-choice invariance. Next: Conditional law on support, PSD and completeness under joint PSD, pseudoinverse.
+- **GA-004** — supported degenerate moment conditioning and gain-choice invariance. Next: Conditional law on support, pseudoinverse/minimum norm and support completeness; joint PSD and covariance reduction now covered by GA-008/009.
 - **LA-004** — rank-aware rational solve: returned solution satisfies possibly singular system. Next: Completeness, null-space characterization and pseudoinverse.
 - **GA-006** — rectangular linear and affine Gaussian law pushforward and cross covariance. Next: Extend to joint conditional probability kernels and path-space laws.
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
+- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel, completeness of support and pseudoinverse construction.
+- **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
+- **LA-028** — Checked semidefinite LDL with zero pivots and weighted covariance factors. Next: Factorization completeness and native stability.
 
 ### R01-05 — intrinsic generalized covariance and improper priors
 
@@ -56,13 +61,15 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R01-07 — conditional simulation law and RNG
 
-**Status:** `partial_L2`. **Scopes:** GP-003, IO-012, GP-004, GP-005, GE-018.
+**Status:** `partial_L2`. **Scopes:** GP-003, IO-012, GP-004, GP-005, GE-018, SS-030, GE-025.
 
 - **GP-003** — pathwise conditional simulation update. Next: Correct joint prior draws, RNG semantics, conditional law theorem.
 - **IO-012** — deterministic random tape and disjoint counter ranges. Next: RNG law and statistical independence; finite counter width and native replay.
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
-- **GE-018** — Sequential Gaussian site simulation with supplied innovations and checked rational square roots. Next: Joint simulation distribution, external RNG law and approximate local neighborhoods.
+- **GE-018** — Sequential Gaussian site simulation with supplied innovations and checked rational square roots. Next: Joint simulation distribution, RNG law and approximate local neighborhoods; preservation of accepted constraints in GE-025.
+- **SS-030** — Rank-aware filter and backward smoother trace, missing and hard observations, supported FFBS paths. Next: Batch Gaussian probability-law equivalence, distributional FFBS theorem, native RNG and streaming memory optimization.
+- **GE-025** — Sequential Gaussian site simulation retains every accepted exact site constraint. Next: Joint simulation distribution, approximate neighborhoods and external RNG law.
 
 ## Kernels
 
@@ -139,30 +146,35 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R03-01 — Kalman batch equivalence and RTS law
 
-**Status:** `partial_L2`. **Scopes:** SS-001, GA-003, SS-005, GP-004, GP-005, SS-019, SS-029.
+**Status:** `partial_L2`. **Scopes:** SS-001, GA-003, SS-005, GP-004, GP-005, SS-019, SS-029, SS-030.
 
-- **SS-001** — linear prediction, missing data and RTS gain/correction identities. Next: Full sequential/batch law equivalence, PSD of update, singular cases and parallel scans.
+- **SS-001** — linear prediction, missing data and RTS gain/correction identities. Next: Sequential/batch Gaussian law equivalence and parallel scans; rank-aware complete finite trace in SS-030.
 - **GA-003** — conditioning gain residual, Joseph PSD and subtractive covariance identity. Next: Conditional probability law and native correspondence.
 - **SS-005** — partial measurement selection, covariance consistency and successful update PSD. Next: Rank-aware masked updates and dynamic array API.
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
-- **SS-019** — Backward affine conditional moment kernel with Joseph covariance and supplied residual draw. Next: FFBS joint probability law, support checks for backward samples, fixed-lag smoother and streaming.
-- **SS-029** — Fixed-lag smoothing via exact backward window. Next: Fixed-point smoother, incremental window storage and law equivalence.
+- **SS-019** — Backward affine conditional moment kernel with Joseph covariance and supplied residual draw. Next: FFBS joint probability law, RNG and streaming; complete supplied-tape support trace in SS-030 and finite queries in SS-034.
+- **SS-029** — Fixed-lag smoothing via exact backward window. Next: Incremental window storage and law equivalence; finite fixed-lag and fixed-point query agreement in SS-034.
+- **SS-030** — Rank-aware filter and backward smoother trace, missing and hard observations, supported FFBS paths. Next: Batch Gaussian probability-law equivalence, distributional FFBS theorem, native RNG and streaming memory optimization.
 
 ### R03-02 — direct QR square-root filter and smoother
 
-**Status:** `partial_L2`. **Scopes:** SS-002, SS-021.
+**Status:** `partial_L2`. **Scopes:** SS-002, SS-021, LA-028, SS-033.
 
-- **SS-002** — factorized Joseph reference update with reconstructed moments and PSD. Next: Direct QR/UD square-root prediction and filtering/smoothing; floating-point stability.
-- **SS-021** — Rectangular weighted covariance-factor prediction and Joseph update. Next: Direct triangular QR compression and numerical stability.
+- **SS-002** — factorized Joseph reference update with reconstructed moments and PSD. Next: Direct QR prediction and smoothing, direct factor backward pass and floating-point stability; direct weighted UD reference in SS-033.
+- **SS-021** — Rectangular weighted covariance-factor prediction and Joseph update. Next: Direct QR and numerical stability; direct weighted UD compression in SS-033.
+- **LA-028** — Checked semidefinite LDL with zero pivots and weighted covariance factors. Next: Factorization completeness and native stability.
+- **SS-033** — Direct weighted row orthogonalization for rectangular covariance factors and Kalman update. Next: Householder QR reference, direct backward-factor smoothing, completeness and floating-point stability.
 
 ### R03-03 — UD/information filter equivalence
 
-**Status:** `partial_L2`. **Scopes:** PR-001, SS-002, SS-018.
+**Status:** `partial_L2`. **Scopes:** PR-001, SS-002, SS-018, SS-032, SS-033.
 
 - **PR-001** — canonical update and mean recovery residual. Next: Law equivalence, sparse elimination, determinant, site conditional theorem and constraints.
-- **SS-002** — factorized Joseph reference update with reconstructed moments and PSD. Next: Direct QR/UD square-root prediction and filtering/smoothing; floating-point stability.
-- **SS-018** — Checked covariance/precision conversion and information-form measurement update. Next: Sparse information factorization, general information prediction and full Kalman equivalence.
+- **SS-002** — factorized Joseph reference update with reconstructed moments and PSD. Next: Direct QR prediction and smoothing, direct factor backward pass and floating-point stability; direct weighted UD reference in SS-033.
+- **SS-018** — Checked covariance/precision conversion and information-form measurement update. Next: Sparse information factorization, degenerate information and path-law equivalence; full-rank exact update bridge in SS-032.
+- **SS-032** — Exact agreement of accepted covariance-form and information-form measurement updates. Next: Sparse canonical propagation, rank-deficient information representation and path law.
+- **SS-033** — Direct weighted row orthogonalization for rectangular covariance factors and Kalman update. Next: Householder QR reference, direct backward-factor smoothing, completeness and floating-point stability.
 
 ### R03-04 — parallel associative scan
 
@@ -180,26 +192,39 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R03-06 — fixed-lag/fixed-point smoothing
 
-**Status:** `partial_L2`. **Scopes:** SS-019, SS-029.
+**Status:** `reference_L2`. **Scopes:** SS-019, SS-029, SS-030, SS-034.
 
-- **SS-019** — Backward affine conditional moment kernel with Joseph covariance and supplied residual draw. Next: FFBS joint probability law, support checks for backward samples, fixed-lag smoother and streaming.
-- **SS-029** — Fixed-lag smoothing via exact backward window. Next: Fixed-point smoother, incremental window storage and law equivalence.
+The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
+
+**Completion boundary:** Finite exact reference: fixed-point and fixed-lag suffix queries agree with full checked backward smoothing, with length and PSD properties. Bounded-memory streaming and probability-law/native proofs remain separate.
+
+- **SS-019** — Backward affine conditional moment kernel with Joseph covariance and supplied residual draw. Next: FFBS joint probability law, RNG and streaming; complete supplied-tape support trace in SS-030 and finite queries in SS-034.
+- **SS-029** — Fixed-lag smoothing via exact backward window. Next: Incremental window storage and law equivalence; finite fixed-lag and fixed-point query agreement in SS-034.
+- **SS-030** — Rank-aware filter and backward smoother trace, missing and hard observations, supported FFBS paths. Next: Batch Gaussian probability-law equivalence, distributional FFBS theorem, native RNG and streaming memory optimization.
+- **SS-034** — Finite fixed-point and fixed-lag queries equal full backward smoothing. Next: Incremental bounded-memory implementation, stochastic law and native correspondence.
 
 ### R03-07 — sigma-point selection and UKF
 
-**Status:** `partial_L2`. **Scopes:** SS-006, SS-016, SS-026.
+**Status:** `reference_L2`. **Scopes:** SS-006, SS-016, SS-026, SS-031, SS-035.
 
-- **SS-006** — checked symmetric rational sigma-point moment matching and nonlinear propagation PSD. Next: Complete nonlinear filter and smoother, canonical UKF and higher-order integration rules.
-- **SS-016** — Paired weighted point prediction and update with rank-aware gain and Joseph residual covariance. Next: Signed UKF covariance weights, nonlinear approximation accuracy, ensemble-specific sampling laws.
-- **SS-026** — Signed-weight point moments with independent covariance factor check. Next: Full signed UKF/cubature predict-update rules including rank deficiency and quadrature exactness.
+The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
+
+**Completion boundary:** Complete finite checked canonical scaled UKF predict-measure reference, including signed weights, rank-deficient covariance and joint PSD validation. Supplied rational roots are checked; irrational root evaluation, integration accuracy and native correspondence are separate obligations.
+
+- **SS-006** — checked symmetric rational sigma-point moment matching and nonlinear propagation PSD. Next: Higher-order quadrature, approximation accuracy and nonlinear smoothing; canonical scaled UKF in SS-035.
+- **SS-016** — Paired weighted point prediction and update with rank-aware gain and Joseph residual covariance. Next: Nonlinear approximation accuracy and ensemble-specific sampling laws; signed-weight joint checks in SS-031.
+- **SS-026** — Signed-weight point moments with independent covariance factor check. Next: Higher-order cubature exactness and nonlinear accuracy; signed/canonical UKF in SS-031/035.
+- **SS-031** — Signed-weight sigma-point predict and update with independent joint PSD certification. Next: Quadrature accuracy, nonlinear approximation and native evaluation.
+- **SS-035** — Canonical scaled UKF rule and complete checked predict-measure step. Next: Quadrature accuracy, certified irrational root evaluation, native correspondence.
 
 ### R03-08 — cubature/Gauss-Hermite filters
 
-**Status:** `partial_L2`. **Scopes:** SS-006, SS-016, SS-026.
+**Status:** `partial_L2`. **Scopes:** SS-006, SS-016, SS-026, SS-031.
 
-- **SS-006** — checked symmetric rational sigma-point moment matching and nonlinear propagation PSD. Next: Complete nonlinear filter and smoother, canonical UKF and higher-order integration rules.
-- **SS-016** — Paired weighted point prediction and update with rank-aware gain and Joseph residual covariance. Next: Signed UKF covariance weights, nonlinear approximation accuracy, ensemble-specific sampling laws.
-- **SS-026** — Signed-weight point moments with independent covariance factor check. Next: Full signed UKF/cubature predict-update rules including rank deficiency and quadrature exactness.
+- **SS-006** — checked symmetric rational sigma-point moment matching and nonlinear propagation PSD. Next: Higher-order quadrature, approximation accuracy and nonlinear smoothing; canonical scaled UKF in SS-035.
+- **SS-016** — Paired weighted point prediction and update with rank-aware gain and Joseph residual covariance. Next: Nonlinear approximation accuracy and ensemble-specific sampling laws; signed-weight joint checks in SS-031.
+- **SS-026** — Signed-weight point moments with independent covariance factor check. Next: Higher-order cubature exactness and nonlinear accuracy; signed/canonical UKF in SS-031/035.
+- **SS-031** — Signed-weight sigma-point predict and update with independent joint PSD certification. Next: Quadrature accuracy, nonlinear approximation and native evaluation.
 
 ### R03-09 — iterated EKF
 
@@ -211,8 +236,8 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 **Status:** `partial_L2`. **Scopes:** SS-006, SS-016, SS-028.
 
-- **SS-006** — checked symmetric rational sigma-point moment matching and nonlinear propagation PSD. Next: Complete nonlinear filter and smoother, canonical UKF and higher-order integration rules.
-- **SS-016** — Paired weighted point prediction and update with rank-aware gain and Joseph residual covariance. Next: Signed UKF covariance weights, nonlinear approximation accuracy, ensemble-specific sampling laws.
+- **SS-006** — checked symmetric rational sigma-point moment matching and nonlinear propagation PSD. Next: Higher-order quadrature, approximation accuracy and nonlinear smoothing; canonical scaled UKF in SS-035.
+- **SS-016** — Paired weighted point prediction and update with rank-aware gain and Joseph residual covariance. Next: Nonlinear approximation accuracy and ensemble-specific sampling laws; signed-weight joint checks in SS-031.
 - **SS-028** — Checked deterministic ensemble transform with specified target moments. Next: Construct ensemble transforms, localized ensemble filtering and smoothing.
 
 ### R03-11 — robust Student-t/adaptive noise
@@ -223,11 +248,16 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R03-12 — forward-filter backward-sampling
 
-**Status:** `partial_L2`. **Scopes:** GP-004, GP-005, SS-019.
+**Status:** `reference_L2`. **Scopes:** GP-004, GP-005, SS-019, SS-030.
+
+The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
+
+**Completion boundary:** Complete finite linear forward-filter/backward-sampling reference on supplied terminal state and residual tape, with exact support checking and path-length/validity proofs. The joint sampling law and actual RNG are later-level obligations.
 
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
-- **SS-019** — Backward affine conditional moment kernel with Joseph covariance and supplied residual draw. Next: FFBS joint probability law, support checks for backward samples, fixed-lag smoother and streaming.
+- **SS-019** — Backward affine conditional moment kernel with Joseph covariance and supplied residual draw. Next: FFBS joint probability law, RNG and streaming; complete supplied-tape support trace in SS-030 and finite queries in SS-034.
+- **SS-030** — Rank-aware filter and backward smoother trace, missing and hard observations, supported FFBS paths. Next: Batch Gaussian probability-law equivalence, distributional FFBS theorem, native RNG and streaming memory optimization.
 
 ### R03-13 — ensemble transform Kalman methods
 
@@ -360,12 +390,13 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-08 — conditional field simulation
 
-**Status:** `partial_L2`. **Scopes:** GP-003, GP-004, GP-005, GE-018.
+**Status:** `partial_L2`. **Scopes:** GP-003, GP-004, GP-005, GE-018, GE-025.
 
 - **GP-003** — pathwise conditional simulation update. Next: Correct joint prior draws, RNG semantics, conditional law theorem.
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
-- **GE-018** — Sequential Gaussian site simulation with supplied innovations and checked rational square roots. Next: Joint simulation distribution, external RNG law and approximate local neighborhoods.
+- **GE-018** — Sequential Gaussian site simulation with supplied innovations and checked rational square roots. Next: Joint simulation distribution, RNG law and approximate local neighborhoods; preservation of accepted constraints in GE-025.
+- **GE-025** — Sequential Gaussian site simulation retains every accepted exact site constraint. Next: Joint simulation distribution, approximate neighborhoods and external RNG law.
 
 ### R05-09 — multivariate, compositional and transformed fields
 
@@ -394,16 +425,19 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-13 — Matheron pathwise conditioning and efficient conditional draws
 
-**Status:** `partial_L2`. **Scopes:** GP-004, GP-005.
+**Status:** `partial_L2`. **Scopes:** GP-004, GP-005, GA-008, GA-009.
 
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
+- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel, completeness of support and pseudoinverse construction.
+- **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
 
 ### R05-14 — sequential Gaussian and direct sequential simulation
 
-**Status:** `partial_L2`. **Scopes:** GE-018.
+**Status:** `partial_L2`. **Scopes:** GE-018, GE-025.
 
-- **GE-018** — Sequential Gaussian site simulation with supplied innovations and checked rational square roots. Next: Joint simulation distribution, external RNG law and approximate local neighborhoods.
+- **GE-018** — Sequential Gaussian site simulation with supplied innovations and checked rational square roots. Next: Joint simulation distribution, RNG law and approximate local neighborhoods; preservation of accepted constraints in GE-025.
+- **GE-025** — Sequential Gaussian site simulation retains every accepted exact site constraint. Next: Joint simulation distribution, approximate neighborhoods and external RNG law.
 
 ### R05-15 — turning bands simulation
 
@@ -488,11 +522,12 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-01 — Cholesky and sparse Cholesky
 
-**Status:** `partial_L2`. **Scopes:** LA-003, ST-003, ST-004.
+**Status:** `partial_L2`. **Scopes:** LA-003, ST-003, ST-004, LA-028.
 
 - **LA-003** — positive LDL factor reconstruction and determinant identity. Next: Prove acceptance on all SPD inputs; native square-root implementation.
 - **ST-003** — Rank-space semiseparable LDL recurrence with verified factor reconstruction. Next: Prove recurrence acceptance for all SPD inputs and generator triangular recurrence equivalence (ST-004 supplies a residual-checked solve); native complexity and floating-point guarantees.
 - **ST-004** — Semiseparable generator forward/backward substitutions and residual-checked solve. Next: Triangular recurrence correctness for all admissible factors, SPD totality and native performance.
+- **LA-028** — Checked semidefinite LDL with zero pivots and weighted covariance factors. Next: Factorization completeness and native stability.
 
 ### R06-02 — celerite semiseparable solve
 
@@ -726,10 +761,11 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R07-07 — HMM backward and switching state space
 
-**Status:** `partial_L2`. **Scopes:** PS-003, PS-005.
+**Status:** `partial_L2`. **Scopes:** PS-003, PS-005, PS-009.
 
-- **PS-003** — HMM normalization and forward mass. Next: Likelihood nonnegativity preconditions, backward smoothing, Viterbi and CTMC.
+- **PS-003** — HMM normalization and forward mass. Next: Viterbi, switching state-space and path laws; normalized backward smoothing and pair posteriors in PS-009.
 - **PS-005** — HMM backward recursion and normalized smoothing mass. Next: Forward-backward law correspondence; switching state-space.
+- **PS-009** — Finite-state normalized forward/backward trace and pair posterior balance. Next: Switching state-space reference, path law and Viterbi.
 
 ### R07-08 — birth-death and branching
 
@@ -851,7 +887,7 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 **Status:** `partial_L2`. **Scopes:** NG-020, NG-022, SS-025, NG-023.
 
 - **NG-020** — Finite Bayes and bounded Bernoulli probability. Next: Real log likelihoods, Poisson/Student-t, posterior integration.
-- **NG-022** — Finite scalar EP cavity, tilted-moment projection and positive-precision damping. Next: Actual likelihood quadrature, multiple-site scheduling, convergence, evidence and multivariate EP.
+- **NG-022** — Finite scalar EP cavity, tilted-moment projection and positive-precision damping. Next: Automatic likelihood quadrature, evidence, convergence and multivariate EP; bounded multi-site sweeps in NG-024.
 - **SS-025** — Student-t local precision and one checked robust measurement update. Next: Iterated reweighting, adaptive noise recursion and Student-t probability-law correspondence.
 - **NG-023** — Finite truncated Poisson recurrence and censored event mass. Next: Untruncated count law, ordinal likelihood parameterization and inference.
 
@@ -864,11 +900,12 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R10-03 — Laplace, EP, VI and INLA
 
-**Status:** `partial_L2`. **Scopes:** NG-001, NG-021, NG-022.
+**Status:** `partial_L2`. **Scopes:** NG-001, NG-021, NG-022, NG-024.
 
 - **NG-001** — local quadratic Newton direction residual. Next: Concrete likelihoods, derivatives, Laplace normalization, EP, VI, INLA, non-Gaussian inference.
 - **NG-021** — Checked local Laplace quadratic covariance and mean. Next: Mode convergence, normalized Laplace law, EP, VI, INLA.
-- **NG-022** — Finite scalar EP cavity, tilted-moment projection and positive-precision damping. Next: Actual likelihood quadrature, multiple-site scheduling, convergence, evidence and multivariate EP.
+- **NG-022** — Finite scalar EP cavity, tilted-moment projection and positive-precision damping. Next: Automatic likelihood quadrature, evidence, convergence and multivariate EP; bounded multi-site sweeps in NG-024.
+- **NG-024** — Bounded multi-site scalar EP sweeps with exact cavity accounting and positive posterior precision. Next: Automatic tilted likelihood quadrature, evidence, convergence and multivariate EP.
 
 ### R10-04 — multi-output/warped/deep GP
 
@@ -998,11 +1035,13 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R12-08 — provider-independent supported moment conditioning
 
-**Status:** `reference_L2`. **Scopes:** IO-004.
+**Status:** `reference_L2`. **Scopes:** IO-004, GA-008, GA-009.
 
 The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
 
 - **IO-004** — checked linear solves and supported conditioning independent of provider. Next: Probability-law conditioning, numerical tolerances and native adapters.
+- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel, completeness of support and pseudoinverse construction.
+- **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
 
 ### R12-09 — implicit differentiation through numerical solves
 

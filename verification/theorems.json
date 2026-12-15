@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 27,
+  "round": 28,
   "allow_axioms": [
     "propext",
     "Classical.choice",
@@ -364,6 +364,30 @@
       "source": "lean/AxiomGP/Foundations/Inverse.lean"
     },
     {
+      "name": "AxiomGP.Conditioning.selected_cross",
+      "source": "lean/AxiomGP/Foundations/JointCovariance.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.joint_target",
+      "source": "lean/AxiomGP/Foundations/JointCovariance.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.joint_observed",
+      "source": "lean/AxiomGP/Foundations/JointCovariance.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.joint_cross",
+      "source": "lean/AxiomGP/Foundations/JointCovariance.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.supportedJoint_psd",
+      "source": "lean/AxiomGP/Foundations/JointCovariance.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.checkedJoint_sound",
+      "source": "lean/AxiomGP/Foundations/JointCovariance.lean"
+    },
+    {
       "name": "AxiomGP.Linear.transpose_transpose",
       "source": "lean/AxiomGP/Foundations/Linear.lean"
     },
@@ -552,6 +576,26 @@
       "source": "lean/AxiomGP/Foundations/RankSolve.lean"
     },
     {
+      "name": "AxiomGP.Linear.checkPSDLDL_sound",
+      "source": "lean/AxiomGP/Foundations/SemidefiniteLDL.lean"
+    },
+    {
+      "name": "AxiomGP.Linear.ldlPSD_sound",
+      "source": "lean/AxiomGP/Foundations/SemidefiniteLDL.lean"
+    },
+    {
+      "name": "AxiomGP.Linear.ldlPSD_psd",
+      "source": "lean/AxiomGP/Foundations/SemidefiniteLDL.lean"
+    },
+    {
+      "name": "AxiomGP.Linear.positiveLDL_validPSD",
+      "source": "lean/AxiomGP/Foundations/SemidefiniteLDL.lean"
+    },
+    {
+      "name": "AxiomGP.Linear.covarianceFactor_sound",
+      "source": "lean/AxiomGP/Foundations/SemidefiniteLDL.lean"
+    },
+    {
       "name": "AxiomGP.Linear.checkSolution_sound",
       "source": "lean/AxiomGP/Foundations/Solve.lean"
     },
@@ -562,6 +606,30 @@
     {
       "name": "AxiomGP.Linear.solveVec_residual",
       "source": "lean/AxiomGP/Foundations/Solve.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.supported_posterior",
+      "source": "lean/AxiomGP/Foundations/SupportedUpdate.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.linearSupported_joseph",
+      "source": "lean/AxiomGP/Foundations/SupportedUpdate.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.linearSupported_psd",
+      "source": "lean/AxiomGP/Foundations/SupportedUpdate.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.supported_reduction",
+      "source": "lean/AxiomGP/Foundations/SupportedUpdate.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.linearSupported_reduction_psd",
+      "source": "lean/AxiomGP/Foundations/SupportedUpdate.lean"
+    },
+    {
+      "name": "AxiomGP.Conditioning.linearSupported_preserves",
+      "source": "lean/AxiomGP/Foundations/SupportedUpdate.lean"
     },
     {
       "name": "AxiomGP.FiniteGaussian.factorCov_entry",
@@ -842,6 +910,26 @@
     {
       "name": "AxiomGP.Geostatistics.ScaleMixtures.checked_psd",
       "source": "lean/AxiomGP/Geostatistics/ScaleMixtures.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Simulation.fixed_coordinate",
+      "source": "lean/AxiomGP/Geostatistics/SequentialConstraints.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Simulation.siteStep_fixed",
+      "source": "lean/AxiomGP/Geostatistics/SequentialConstraints.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Simulation.siteStep_preserves",
+      "source": "lean/AxiomGP/Geostatistics/SequentialConstraints.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Simulation.sequential_preserves",
+      "source": "lean/AxiomGP/Geostatistics/SequentialConstraints.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Simulation.sequential_all_fixed",
+      "source": "lean/AxiomGP/Geostatistics/SequentialConstraints.lean"
     },
     {
       "name": "AxiomGP.Geostatistics.Simulation.siteValue_sound",
@@ -1520,6 +1608,42 @@
       "source": "lean/AxiomGP/Likelihoods/Counts.lean"
     },
     {
+      "name": "AxiomGP.Likelihoods.EP.multiply_assoc",
+      "source": "lean/AxiomGP/Likelihoods/EPSweeps.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.multiply_comm",
+      "source": "lean/AxiomGP/Likelihoods/EPSweeps.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.multiply_neutral",
+      "source": "lean/AxiomGP/Likelihoods/EPSweeps.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.posterior_cons",
+      "source": "lean/AxiomGP/Likelihoods/EPSweeps.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.cavity_cons",
+      "source": "lean/AxiomGP/Likelihoods/EPSweeps.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.replaceSite_sound",
+      "source": "lean/AxiomGP/Likelihoods/EPSweeps.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.sweep_sound",
+      "source": "lean/AxiomGP/Likelihoods/EPSweeps.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.sweep_length",
+      "source": "lean/AxiomGP/Likelihoods/EPSweeps.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.run_sound",
+      "source": "lean/AxiomGP/Likelihoods/EPSweeps.lean"
+    },
+    {
       "name": "AxiomGP.Likelihoods.EP.multiply_divide",
       "source": "lean/AxiomGP/Likelihoods/ExpectationPropagation.lean"
     },
@@ -1706,6 +1830,42 @@
     {
       "name": "AxiomGP.Processes.HMM.forward_mass",
       "source": "lean/AxiomGP/Processes/HMM.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.HMM.normalize_distribution",
+      "source": "lean/AxiomGP/Processes/HMMTrace.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.HMM.smooth_terminal",
+      "source": "lean/AxiomGP/Processes/HMMTrace.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.HMM.scanFrom_sound",
+      "source": "lean/AxiomGP/Processes/HMMTrace.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.HMM.scan_sound",
+      "source": "lean/AxiomGP/Processes/HMMTrace.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.HMM.pair_row",
+      "source": "lean/AxiomGP/Processes/HMMTrace.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.HMM.pair_column",
+      "source": "lean/AxiomGP/Processes/HMMTrace.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.HMM.pairPosterior_sound",
+      "source": "lean/AxiomGP/Processes/HMMTrace.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.HMM.pairPosterior_row",
+      "source": "lean/AxiomGP/Processes/HMMTrace.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.HMM.pairPosterior_column",
+      "source": "lean/AxiomGP/Processes/HMMTrace.lean"
     },
     {
       "name": "AxiomGP.Processes.TimeSeries.arma_no_history",
@@ -2060,6 +2220,22 @@
       "source": "lean/AxiomGP/StateSpace/BlockScan.lean"
     },
     {
+      "name": "AxiomGP.StateSpace.Nonlinear.unitFactor_moments",
+      "source": "lean/AxiomGP/StateSpace/CanonicalUKF.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Nonlinear.canonicalRule_sound",
+      "source": "lean/AxiomGP/StateSpace/CanonicalUKF.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Nonlinear.canonicalRule_weights",
+      "source": "lean/AxiomGP/StateSpace/CanonicalUKF.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Nonlinear.canonicalStep_sound",
+      "source": "lean/AxiomGP/StateSpace/CanonicalUKF.lean"
+    },
+    {
       "name": "AxiomGP.StateSpace.compose_noise_psd",
       "source": "lean/AxiomGP/StateSpace/Composition.lean"
     },
@@ -2082,6 +2258,30 @@
     {
       "name": "AxiomGP.StateSpace.ContinuousDiscrete.ensembleTransform_sound",
       "source": "lean/AxiomGP/StateSpace/ContinuousDiscrete.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.DirectUD.compress_valid",
+      "source": "lean/AxiomGP/StateSpace/DirectUD.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.DirectUD.valid_covariance",
+      "source": "lean/AxiomGP/StateSpace/DirectUD.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.DirectUD.compress_covariance",
+      "source": "lean/AxiomGP/StateSpace/DirectUD.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.DirectUD.compressFactor_sound",
+      "source": "lean/AxiomGP/StateSpace/DirectUD.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.DirectUD.predictCompressed_sound",
+      "source": "lean/AxiomGP/StateSpace/DirectUD.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.DirectUD.updateCompressed_sound",
+      "source": "lean/AxiomGP/StateSpace/DirectUD.lean"
     },
     {
       "name": "AxiomGP.StateSpace.Factorized.update_sound",
@@ -2134,6 +2334,34 @@
     {
       "name": "AxiomGP.StateSpace.Information.covariance_identity",
       "source": "lean/AxiomGP/StateSpace/Information.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Information.informationGain_residual",
+      "source": "lean/AxiomGP/StateSpace/InformationBridge.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Information.mv_madd",
+      "source": "lean/AxiomGP/StateSpace/InformationBridge.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Information.mv_identity",
+      "source": "lean/AxiomGP/StateSpace/InformationBridge.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Information.informationMean_identity",
+      "source": "lean/AxiomGP/StateSpace/InformationBridge.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Information.predictCanonical_sound",
+      "source": "lean/AxiomGP/StateSpace/InformationBridge.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Information.predictCanonical_decode",
+      "source": "lean/AxiomGP/StateSpace/InformationBridge.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Information.update_agrees",
+      "source": "lean/AxiomGP/StateSpace/InformationBridge.lean"
     },
     {
       "name": "AxiomGP.StateSpace.Nonlinear.linearize_at",
@@ -2390,6 +2618,90 @@
     {
       "name": "AxiomGP.StateSpace.Nonlinear.mapPoints_psd",
       "source": "lean/AxiomGP/StateSpace/SigmaPoints.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Nonlinear.signedSigma_mean",
+      "source": "lean/AxiomGP/StateSpace/SignedUnscented.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Nonlinear.signedSigma_covariance",
+      "source": "lean/AxiomGP/StateSpace/SignedUnscented.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Nonlinear.checkedSignedSigma_sound",
+      "source": "lean/AxiomGP/StateSpace/SignedUnscented.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Nonlinear.signedPredict_sound",
+      "source": "lean/AxiomGP/StateSpace/SignedUnscented.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Nonlinear.signedUpdate_sound",
+      "source": "lean/AxiomGP/StateSpace/SignedUnscented.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.smooth_drop",
+      "source": "lean/AxiomGP/StateSpace/SmoothingQueries.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.fixedPoint_agrees",
+      "source": "lean/AxiomGP/StateSpace/SmoothingQueries.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.fixedPoint_outside",
+      "source": "lean/AxiomGP/StateSpace/SmoothingQueries.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.fixedLag_agrees",
+      "source": "lean/AxiomGP/StateSpace/SmoothingQueries.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.fixedLag_full",
+      "source": "lean/AxiomGP/StateSpace/SmoothingQueries.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.fixedLag_sound",
+      "source": "lean/AxiomGP/StateSpace/SmoothingQueries.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.step_missing",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.step_psd",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.filter_length",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.filter_valid",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.smooth_sound",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.supportedDraw_sound",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.drawEdge_sound",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.sample_length",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.sample_path",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Trace.sampleHistory_sound",
+      "source": "lean/AxiomGP/StateSpace/Trace.lean"
     },
     {
       "name": "AxiomGP.Structured.Blocks.blockApply_dense",

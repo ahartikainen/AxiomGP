@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": "0027",
+  "round": "0028",
   "scope": "Lean reference L2 closure campaign: finite algorithm extensions with structural proofs; all broad family, continuum and native gaps remain explicit.",
   "algorithms": [
     {
@@ -355,7 +355,7 @@
         "AxiomGP.StateSpace.smooth_no_correction"
       ],
       "assumptions": "",
-      "next": "Full sequential/batch law equivalence, PSD of update, singular cases and parallel scans."
+      "next": "Sequential/batch Gaussian law equivalence and parallel scans; rank-aware complete finite trace in SS-030."
     },
     {
       "id": "SS-002",
@@ -373,7 +373,7 @@
         "AxiomGP.StateSpace.Factorized.update_psd"
       ],
       "assumptions": "Refactorization is not direct square-root filtering.",
-      "next": "Direct QR/UD square-root prediction and filtering/smoothing; floating-point stability."
+      "next": "Direct QR prediction and smoothing, direct factor backward pass and floating-point stability; direct weighted UD reference in SS-033."
     },
     {
       "id": "SS-003",
@@ -597,7 +597,7 @@
         "AxiomGP.Processes.HMM.forward_mass"
       ],
       "assumptions": "",
-      "next": "Likelihood nonnegativity preconditions, backward smoothing, Viterbi and CTMC."
+      "next": "Viterbi, switching state-space and path laws; normalized backward smoothing and pair posteriors in PS-009."
     },
     {
       "id": "SD-001",
@@ -798,7 +798,7 @@
         "AxiomGP.Conditioning.supported_covariance_invariant"
       ],
       "assumptions": "Accepted gain and supported innovation; invariant moment formulas.",
-      "next": "Conditional law on support, PSD and completeness under joint PSD, pseudoinverse."
+      "next": "Conditional law on support, pseudoinverse/minimum norm and support completeness; joint PSD and covariance reduction now covered by GA-008/009."
     },
     {
       "id": "GA-005",
@@ -1505,7 +1505,7 @@
         "AxiomGP.StateSpace.Nonlinear.mapPoints_psd"
       ],
       "assumptions": "Weighted factor, nonzero scale and nonnegative accepted weights.",
-      "next": "Complete nonlinear filter and smoother, canonical UKF and higher-order integration rules."
+      "next": "Higher-order quadrature, approximation accuracy and nonlinear smoothing; canonical scaled UKF in SS-035."
     },
     {
       "id": "KE-009",
@@ -1685,7 +1685,7 @@
         "AxiomGP.StateSpace.Nonlinear.centralCorrection_psd"
       ],
       "assumptions": "Nonnegative covariance weights and PSD caller-supplied noise; affine covariance identity uses exact accepted gain.",
-      "next": "Signed UKF covariance weights, nonlinear approximation accuracy, ensemble-specific sampling laws."
+      "next": "Nonlinear approximation accuracy and ensemble-specific sampling laws; signed-weight joint checks in SS-031."
     },
     {
       "id": "SS-017",
@@ -1731,7 +1731,7 @@
         "AxiomGP.StateSpace.Information.covariance_identity"
       ],
       "assumptions": "Full-rank covariance and measurement noise; two-sided inverse checks; PSD hypotheses.",
-      "next": "Sparse information factorization, general information prediction and full Kalman equivalence."
+      "next": "Sparse information factorization, degenerate information and path-law equivalence; full-rank exact update bridge in SS-032."
     },
     {
       "id": "SS-019",
@@ -1752,7 +1752,7 @@
         "AxiomGP.StateSpace.backwardDraw_zero"
       ],
       "assumptions": "Symmetric prior and process noise; consistent gain; PSD assumptions for conditional covariance.",
-      "next": "FFBS joint probability law, support checks for backward samples, fixed-lag smoother and streaming."
+      "next": "FFBS joint probability law, RNG and streaming; complete supplied-tape support trace in SS-030 and finite queries in SS-034."
     },
     {
       "id": "SS-020",
@@ -1799,7 +1799,7 @@
         "AxiomGP.FiniteGaussian.josephFactor_psd"
       ],
       "assumptions": "Nonnegative weights; checked gain supplied by caller; factor is rectangular, may grow.",
-      "next": "Direct triangular QR compression and numerical stability."
+      "next": "Direct QR and numerical stability; direct weighted UD compression in SS-033."
     },
     {
       "id": "GE-016",
@@ -1859,7 +1859,7 @@
         "AxiomGP.Geostatistics.Simulation.sequential_length"
       ],
       "assumptions": "Consistent covariance; supplied standardized draws; roots nonnegative and exactly square to current variance.",
-      "next": "Joint simulation distribution, external RNG law and approximate local neighborhoods."
+      "next": "Joint simulation distribution, RNG law and approximate local neighborhoods; preservation of accepted constraints in GE-025."
     },
     {
       "id": "SP-016",
@@ -2645,7 +2645,7 @@
         "AxiomGP.Likelihoods.EP.damp_positive"
       ],
       "assumptions": "Supplied nonnegative tilted quadrature masses; positive cavity and projected variances, signed site precision allowed.",
-      "next": "Actual likelihood quadrature, multiple-site scheduling, convergence, evidence and multivariate EP."
+      "next": "Automatic likelihood quadrature, evidence, convergence and multivariate EP; bounded multi-site sweeps in NG-024."
     },
     {
       "id": "PN-022",
@@ -2808,7 +2808,7 @@
         "AxiomGP.StateSpace.Robust.signedMoments_psd"
       ],
       "assumptions": "Supplied signed weights; checked positive LDL of covariance, can reject singular valid cases.",
-      "next": "Full signed UKF/cubature predict-update rules including rank deficiency and quadrature exactness."
+      "next": "Higher-order cubature exactness and nonlinear accuracy; signed/canonical UKF in SS-031/035."
     },
     {
       "id": "SS-027",
@@ -2864,7 +2864,7 @@
         "AxiomGP.StateSpace.FixedLag.run_full"
       ],
       "assumptions": "Finite supplied smoothing edges and terminal moments; successful backward recursion.",
-      "next": "Fixed-point smoother, incremental window storage and law equivalence."
+      "next": "Incremental window storage and law equivalence; finite fixed-lag and fixed-point query agreement in SS-034."
     },
     {
       "id": "ST-004",
@@ -3495,6 +3495,292 @@
       ],
       "assumptions": "Exact rational complete dyadic signal tree and unnormalized Haar lifting.",
       "next": "General finite wavelet families, boundary extension and coefficient-thresholding approximation guarantees."
+    },
+    {
+      "id": "GA-008",
+      "family": "gaussian",
+      "scope": "Rank-aware linear conditioning with covariance reduction and exact observation preservation",
+      "level": "L2",
+      "modules": [
+        "Foundations/SupportedUpdate"
+      ],
+      "definitions": [
+        "Conditioning.linearSupported"
+      ],
+      "theorems": [
+        "AxiomGP.Conditioning.supported_posterior",
+        "AxiomGP.Conditioning.linearSupported_joseph",
+        "AxiomGP.Conditioning.linearSupported_psd",
+        "AxiomGP.Conditioning.supported_reduction",
+        "AxiomGP.Conditioning.linearSupported_reduction_psd",
+        "AxiomGP.Conditioning.linearSupported_preserves"
+      ],
+      "assumptions": "Exact rational finite covariance, compatible observations and supported gains.",
+      "next": "Conditional probability kernel, completeness of support and pseudoinverse construction."
+    },
+    {
+      "id": "LA-028",
+      "family": "linear",
+      "scope": "Checked semidefinite LDL with zero pivots and weighted covariance factors",
+      "level": "L2",
+      "modules": [
+        "Foundations/SemidefiniteLDL"
+      ],
+      "definitions": [
+        "Linear.ldlPSD",
+        "Linear.covarianceFactor"
+      ],
+      "theorems": [
+        "AxiomGP.Linear.checkPSDLDL_sound",
+        "AxiomGP.Linear.ldlPSD_sound",
+        "AxiomGP.Linear.ldlPSD_psd",
+        "AxiomGP.Linear.positiveLDL_validPSD",
+        "AxiomGP.Linear.covarianceFactor_sound"
+      ],
+      "assumptions": "Rational symmetric input; returned factor independently reconstructs input and has nonnegative pivots.",
+      "next": "Factorization completeness and native stability."
+    },
+    {
+      "id": "GA-009",
+      "family": "gaussian",
+      "scope": "Joint covariance certification and supported conditional residual PSD",
+      "level": "L2",
+      "modules": [
+        "Foundations/JointCovariance"
+      ],
+      "definitions": [
+        "Conditioning.jointCovariance",
+        "Conditioning.checkedJoint"
+      ],
+      "theorems": [
+        "AxiomGP.Conditioning.selected_cross",
+        "AxiomGP.Conditioning.joint_target",
+        "AxiomGP.Conditioning.joint_observed",
+        "AxiomGP.Conditioning.joint_cross",
+        "AxiomGP.Conditioning.supportedJoint_psd",
+        "AxiomGP.Conditioning.checkedJoint_sound"
+      ],
+      "assumptions": "Finite rational symmetric PSD joint blocks and compatible gain.",
+      "next": "Conditional probability law and native correspondence."
+    },
+    {
+      "id": "SS-030",
+      "family": "state-space",
+      "scope": "Rank-aware filter and backward smoother trace, missing and hard observations, supported FFBS paths",
+      "level": "L2",
+      "modules": [
+        "StateSpace/Trace"
+      ],
+      "definitions": [
+        "StateSpace.Trace.filter",
+        "StateSpace.Trace.smooth",
+        "StateSpace.Trace.sampleHistory"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Trace.step_missing",
+        "AxiomGP.StateSpace.Trace.step_psd",
+        "AxiomGP.StateSpace.Trace.filter_length",
+        "AxiomGP.StateSpace.Trace.filter_valid",
+        "AxiomGP.StateSpace.Trace.smooth_sound",
+        "AxiomGP.StateSpace.Trace.supportedDraw_sound",
+        "AxiomGP.StateSpace.Trace.drawEdge_sound",
+        "AxiomGP.StateSpace.Trace.sample_length",
+        "AxiomGP.StateSpace.Trace.sample_path",
+        "AxiomGP.StateSpace.Trace.sampleHistory_sound"
+      ],
+      "assumptions": "Exact rational finite linear transitions and PSD covariances; supplied terminal state and residual tape must pass support checks.",
+      "next": "Batch Gaussian probability-law equivalence, distributional FFBS theorem, native RNG and streaming memory optimization."
+    },
+    {
+      "id": "SS-031",
+      "family": "state-space",
+      "scope": "Signed-weight sigma-point predict and update with independent joint PSD certification",
+      "level": "L2",
+      "modules": [
+        "StateSpace/SignedUnscented"
+      ],
+      "definitions": [
+        "StateSpace.Nonlinear.signedSigma",
+        "StateSpace.Nonlinear.signedPredict",
+        "StateSpace.Nonlinear.signedUpdate"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Nonlinear.signedSigma_mean",
+        "AxiomGP.StateSpace.Nonlinear.signedSigma_covariance",
+        "AxiomGP.StateSpace.Nonlinear.checkedSignedSigma_sound",
+        "AxiomGP.StateSpace.Nonlinear.signedPredict_sound",
+        "AxiomGP.StateSpace.Nonlinear.signedUpdate_sound"
+      ],
+      "assumptions": "Finite rational weights and supplied points; reject indefinite propagated moments and unsupported innovations.",
+      "next": "Quadrature accuracy, nonlinear approximation and native evaluation."
+    },
+    {
+      "id": "SS-032",
+      "family": "state-space",
+      "scope": "Exact agreement of accepted covariance-form and information-form measurement updates",
+      "level": "L2",
+      "modules": [
+        "StateSpace/InformationBridge"
+      ],
+      "definitions": [
+        "StateSpace.Information.informationGain",
+        "StateSpace.Information.predictCanonical"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Information.informationGain_residual",
+        "AxiomGP.StateSpace.Information.mv_madd",
+        "AxiomGP.StateSpace.Information.mv_identity",
+        "AxiomGP.StateSpace.Information.informationMean_identity",
+        "AxiomGP.StateSpace.Information.predictCanonical_sound",
+        "AxiomGP.StateSpace.Information.predictCanonical_decode",
+        "AxiomGP.StateSpace.Information.update_agrees"
+      ],
+      "assumptions": "Full-rank information conversion, PSD input and measurement noise; checked inverses and compatible updates.",
+      "next": "Sparse canonical propagation, rank-deficient information representation and path law."
+    },
+    {
+      "id": "SS-033",
+      "family": "state-space",
+      "scope": "Direct weighted row orthogonalization for rectangular covariance factors and Kalman update",
+      "level": "L2",
+      "modules": [
+        "StateSpace/DirectUD"
+      ],
+      "definitions": [
+        "StateSpace.DirectUD.compress",
+        "StateSpace.DirectUD.compressFactor",
+        "StateSpace.DirectUD.predictCompressed",
+        "StateSpace.DirectUD.updateCompressed"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.DirectUD.compress_valid",
+        "AxiomGP.StateSpace.DirectUD.valid_covariance",
+        "AxiomGP.StateSpace.DirectUD.compress_covariance",
+        "AxiomGP.StateSpace.DirectUD.compressFactor_sound",
+        "AxiomGP.StateSpace.DirectUD.predictCompressed_sound",
+        "AxiomGP.StateSpace.DirectUD.updateCompressed_sound"
+      ],
+      "assumptions": "Nonnegative rational weights; checked orthogonal rows, factor reconstruction and unit lower factor; singular factors admitted.",
+      "next": "Householder QR reference, direct backward-factor smoothing, completeness and floating-point stability."
+    },
+    {
+      "id": "GE-025",
+      "family": "geostatistics",
+      "scope": "Sequential Gaussian site simulation retains every accepted exact site constraint",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/SequentialConstraints"
+      ],
+      "definitions": [
+        "Geostatistics.Simulation.Fixed",
+        "Geostatistics.Simulation.selector"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Simulation.fixed_coordinate",
+        "AxiomGP.Geostatistics.Simulation.siteStep_fixed",
+        "AxiomGP.Geostatistics.Simulation.siteStep_preserves",
+        "AxiomGP.Geostatistics.Simulation.sequential_preserves",
+        "AxiomGP.Geostatistics.Simulation.sequential_all_fixed"
+      ],
+      "assumptions": "Finite rational site observations, compatible conditional means, PSD and supplied checked roots and innovations.",
+      "next": "Joint simulation distribution, approximate neighborhoods and external RNG law."
+    },
+    {
+      "id": "PS-009",
+      "family": "processes",
+      "scope": "Finite-state normalized forward/backward trace and pair posterior balance",
+      "level": "L2",
+      "modules": [
+        "Processes/HMMTrace"
+      ],
+      "definitions": [
+        "Processes.HMM.scan",
+        "Processes.HMM.pairPosterior"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.HMM.normalize_distribution",
+        "AxiomGP.Processes.HMM.smooth_terminal",
+        "AxiomGP.Processes.HMM.scanFrom_sound",
+        "AxiomGP.Processes.HMM.scan_sound",
+        "AxiomGP.Processes.HMM.pair_row",
+        "AxiomGP.Processes.HMM.pair_column",
+        "AxiomGP.Processes.HMM.pairPosterior_sound",
+        "AxiomGP.Processes.HMM.pairPosterior_row",
+        "AxiomGP.Processes.HMM.pairPosterior_column"
+      ],
+      "assumptions": "Nonnegative finite-state transitions and likelihoods, normalized initial distribution and nonzero evidence.",
+      "next": "Switching state-space reference, path law and Viterbi."
+    },
+    {
+      "id": "NG-024",
+      "family": "likelihoods",
+      "scope": "Bounded multi-site scalar EP sweeps with exact cavity accounting and positive posterior precision",
+      "level": "L2",
+      "modules": [
+        "Likelihoods/EPSweeps"
+      ],
+      "definitions": [
+        "Likelihoods.EP.replaceSite",
+        "Likelihoods.EP.sweep",
+        "Likelihoods.EP.run"
+      ],
+      "theorems": [
+        "AxiomGP.Likelihoods.EP.multiply_assoc",
+        "AxiomGP.Likelihoods.EP.multiply_comm",
+        "AxiomGP.Likelihoods.EP.multiply_neutral",
+        "AxiomGP.Likelihoods.EP.posterior_cons",
+        "AxiomGP.Likelihoods.EP.cavity_cons",
+        "AxiomGP.Likelihoods.EP.replaceSite_sound",
+        "AxiomGP.Likelihoods.EP.sweep_sound",
+        "AxiomGP.Likelihoods.EP.sweep_length",
+        "AxiomGP.Likelihoods.EP.run_sound"
+      ],
+      "assumptions": "Finite scalar rational canonical terms, supplied cavity-dependent quadrature weights and admissible damping.",
+      "next": "Automatic tilted likelihood quadrature, evidence, convergence and multivariate EP."
+    },
+    {
+      "id": "SS-034",
+      "family": "state-space",
+      "scope": "Finite fixed-point and fixed-lag queries equal full backward smoothing",
+      "level": "L2",
+      "modules": [
+        "StateSpace/SmoothingQueries"
+      ],
+      "definitions": [
+        "StateSpace.Trace.fixedPoint",
+        "StateSpace.Trace.fixedLag"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Trace.smooth_drop",
+        "AxiomGP.StateSpace.Trace.fixedPoint_agrees",
+        "AxiomGP.StateSpace.Trace.fixedPoint_outside",
+        "AxiomGP.StateSpace.Trace.fixedLag_agrees",
+        "AxiomGP.StateSpace.Trace.fixedLag_full",
+        "AxiomGP.StateSpace.Trace.fixedLag_sound"
+      ],
+      "assumptions": "Finite accepted filtering history and valid terminal moments; exact backward query reference.",
+      "next": "Incremental bounded-memory implementation, stochastic law and native correspondence."
+    },
+    {
+      "id": "SS-035",
+      "family": "state-space",
+      "scope": "Canonical scaled UKF rule and complete checked predict-measure step",
+      "level": "L2",
+      "modules": [
+        "StateSpace/CanonicalUKF"
+      ],
+      "definitions": [
+        "StateSpace.Nonlinear.canonicalRule",
+        "StateSpace.Nonlinear.canonicalStep"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Nonlinear.unitFactor_moments",
+        "AxiomGP.StateSpace.Nonlinear.canonicalRule_sound",
+        "AxiomGP.StateSpace.Nonlinear.canonicalRule_weights",
+        "AxiomGP.StateSpace.Nonlinear.canonicalStep_sound"
+      ],
+      "assumptions": "Nonzero rank, admissible alpha beta kappa and supplied exact rational square roots; propagated joint moments checked PSD.",
+      "next": "Quadrature accuracy, certified irrational root evaluation, native correspondence."
     }
   ]
 }

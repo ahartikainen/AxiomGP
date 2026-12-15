@@ -118,3 +118,15 @@ import AxiomGP.Interop.Lifecycle
 import AxiomGP.Kernels.RationalSpectrum
 import AxiomGP.Processes.FokkerPlanck
 import AxiomGP.Splines.MultilevelHaar
+import AxiomGP.Foundations.SupportedUpdate
+import AxiomGP.Foundations.SemidefiniteLDL
+import AxiomGP.Foundations.JointCovariance
+import AxiomGP.StateSpace.Trace
+import AxiomGP.StateSpace.SignedUnscented
+import AxiomGP.StateSpace.InformationBridge
+import AxiomGP.StateSpace.DirectUD
+import AxiomGP.Geostatistics.SequentialConstraints
+import AxiomGP.Processes.HMMTrace
+import AxiomGP.Likelihoods.EPSweeps
+import AxiomGP.StateSpace.SmoothingQueries
+import AxiomGP.StateSpace.CanonicalUKF

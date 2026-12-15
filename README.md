@@ -5,13 +5,13 @@ A Lean-first scientific computing project for Gaussian processes, stochastic pro
 <!-- AXIOMGP-PROGRESS:BEGIN -->
 ## Library progress
 
-**Round 0027** — 146 research subjects, 165 scoped verification entries, 610 registered theorems.
+**Round 0028** — 146 research subjects, 177 scoped verification entries, 688 registered theorems.
 
 [![AxiomGP full-library progress](docs/progress.svg)](docs/progress.html)
 
-**Scope levels:** L0: 0 · L1: 0 · L2: 165 · L3: 0 · L4: 0.
+**Scope levels:** L0: 0 · L1: 0 · L2: 177 · L3: 0 · L4: 0.
 
-**Research subjects:** 13 complete reference claims · 131 partial · 2 planned.
+**Research subjects:** 16 complete reference claims · 128 partial · 2 planned.
 
 **Other delivery targets:** 36 benchmark adapters and 4 native/language targets (not proof levels).
 
