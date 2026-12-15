@@ -112,3 +112,9 @@ import AxiomGP.StateSpace.FixedLag
 import AxiomGP.StateSpace.Robust
 import AxiomGP.Structured.Blocks
 import AxiomGP.Structured.FactorSolves
+import AxiomGP.Geostatistics.Disjunctive
+import AxiomGP.Geostatistics.RankKriging
+import AxiomGP.Interop.Lifecycle
+import AxiomGP.Kernels.RationalSpectrum
+import AxiomGP.Processes.FokkerPlanck
+import AxiomGP.Splines.MultilevelHaar

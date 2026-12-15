@@ -1,10 +1,10 @@
 # L2 closure register
 
-Round 0026. 146 research subjects: 12 complete scoped reference claims, 128 partial, 6 planned.
+Round 0027. 146 research subjects: 13 complete scoped reference claims, 131 partial, 2 planned.
 
 This is a work register, not a proof audit. L2 means an executable reference and structural invariants under stated assumptions; L3 probability-law/convergence claims and L4 native/IEEE correspondence remain separate. The linked scope descriptions and `next` fields are recorded verbatim as evidence and follow-up obligations. Some follow-up obligations belong to later levels. A partial subject must not be promoted merely because a linked scope is L2. Review the subject-specific remaining algorithm coverage and explicitly justify promotion in the roadmap.
 
-The three native/language delivery subjects in the roadmap are intentionally not treated as already implemented at L2. They remain visible alongside the mathematical subjects.
+Native extraction/IEEE correspondence and language bindings/benchmarks remain planned delivery obligations. The versioned handle lifecycle now has a pure Lean reference; native ABI execution and serialization correspondence remain open. These subjects stay visible alongside mathematical subjects.
 
 ## Gaussian foundations
 
@@ -296,9 +296,10 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R04-08 — wavelets and multiscale bases
 
-**Status:** `partial_L2`. **Scopes:** SP-019.
+**Status:** `partial_L2`. **Scopes:** SP-019, SP-021.
 
 - **SP-019** — Exact Haar pair transform and one-level inverse. Next: Recursive multilevel transform, boundary extension and wavelet regression.
+- **SP-021** — Arbitrary finite dyadic Haar decomposition and exact reconstruction. Next: General finite wavelet families, boundary extension and coefficient-thresholding approximation guarantees.
 
 ## Fields/geostatistics
 
@@ -312,9 +313,12 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-02 — ordinary/universal constrained BLUP variance
 
-**Status:** `partial_L2`. **Scopes:** KR-002.
+**Status:** `reference_L2`. **Scopes:** KR-002, KR-003.
+
+The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
 
 - **KR-002** — ordinary/universal drift constraints and constrained BLUP optimality for successful KKT solves. Next: Full-rank and singular acceptance, variance formula, law equivalence and intrinsic kriging.
+- **KR-003** — Rank-aware ordinary/universal constrained BLUP and kriging variance. Next: Solver completeness and native numeric tolerance/error; intrinsic generalized covariance and statistical estimation assumptions.
 
 ### R05-03 — co-kriging and block kriging
 
@@ -333,10 +337,11 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-05 — intrinsic kriging
 
-**Status:** `partial_L2`. **Scopes:** KR-002, PR-002.
+**Status:** `partial_L2`. **Scopes:** KR-002, PR-002, KR-003.
 
 - **KR-002** — ordinary/universal drift constraints and constrained BLUP optimality for successful KKT solves. Next: Full-rank and singular acceptance, variance formula, law equivalence and intrinsic kriging.
 - **PR-002** — intrinsic precision constraint specification and checked constrained quadratic mode. Next: Null-space rank/propriety conditions, intrinsic laws and generalized covariance.
+- **KR-003** — Rank-aware ordinary/universal constrained BLUP and kriging variance. Next: Solver completeness and native numeric tolerance/error; intrinsic generalized covariance and statistical estimation assumptions.
 
 ### R05-06 — CAR/ICAR/SAR/BYM2
 
@@ -443,9 +448,9 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-21 — disjunctive kriging
 
-**Status:** `planned`. No registered reference scope.
+**Status:** `partial_L2`. **Scopes:** GE-024.
 
-Implement disjunctive kriging using an orthogonal score basis, conditional coefficient prediction and exact reconstruction of the target function; prove finite predictor identities.
+- **GE-024** — Finite orthonormal-score disjunctive kriging, rank-aware per-mode normal equations and target reconstruction. Next: Continuous Hermite score construction, covariance estimation, truncation error and full nonlinear conditional probability law.
 
 ### R05-22 — multiple-point statistics
 
@@ -507,9 +512,9 @@ Implement disjunctive kriging using an orthogonal score basis, conditional coeff
 
 ### R06-04 — rational Matern spectral approximation
 
-**Status:** `planned`. No registered reference scope.
+**Status:** `partial_L2`. **Scopes:** KE-021.
 
-Implement a positive rational spectral approximation of the Matern family; prove denominator admissibility, nonnegative spectral density and the finite covariance construction.
+- **KE-021** — Positive rational half-integer Matern spectral weights and finite quadrature covariance. Next: Normalization and Fourier transform correspondence; certified phase/quadrature error, non-half-integer rational spectral approximants and multidimensional extension.
 
 ### R06-05 — Toeplitz FFT/circulant
 
@@ -787,9 +792,9 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R08-08 — Fokker-Planck and sensitivities
 
-**Status:** `planned`. No registered reference scope.
+**Status:** `partial_L2`. **Scopes:** SD-025.
 
-Implement conservative finite-volume Fokker-Planck and tangent sensitivity steps; prove mass conservation, positivity under explicit step restrictions and the discrete sensitivity identity.
+- **SD-025** — Conservative finite Fokker-Planck evolution and exact discrete parameter tangent. Next: Construct fluxes from drift/diffusion and mesh geometry, boundary conditions, convergence and continuous sensitivity/adjoint law.
 
 ## SPDE
 
@@ -954,10 +959,11 @@ Implement conservative finite-volume Fokker-Planck and tangent sensitivity steps
 
 ### R12-03 — cross-language model IR and C ABI
 
-**Status:** `partial_L2`. **Scopes:** IO-011, IO-014.
+**Status:** `partial_L2`. **Scopes:** IO-011, IO-014, IO-024.
 
 - **IO-011** — logical array layout and read-only bounds. Next: Native size overflow, alignment, mutable aliasing, ownership, serialization and ABI.
 - **IO-014** — version, capability, evidence metadata and qualified provider selection. Next: Authenticating and replaying evidence, cross-repository conformance, native ABI and measured memory.
+- **IO-024** — Versioned generational single-slot model lifecycle and ownership checks. Next: Multi-slot table, authenticated caller, wire encoding/decoding, concurrent ownership, finite counter overflow and native ABI correspondence.
 
 ### R12-04 — exactness/error certificates and planner
 
@@ -1064,6 +1070,6 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R12-18 — native ABI lifecycle, status, ownership and serialized model versioning
 
-**Status:** `planned`. No registered reference scope.
+**Status:** `partial_L2`. **Scopes:** IO-024.
 
-Specify executable handle lifecycle, status, ownership and serialized model-version transitions; prove invalid transitions are rejected and ownership invariants preserved. Native ABI correspondence is later-stage.
+- **IO-024** — Versioned generational single-slot model lifecycle and ownership checks. Next: Multi-slot table, authenticated caller, wire encoding/decoding, concurrent ownership, finite counter overflow and native ABI correspondence.

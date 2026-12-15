@@ -406,7 +406,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "SP-019"
+            "SP-019",
+            "SP-021"
           ]
         }
       ]
@@ -428,10 +429,11 @@
         {
           "id": "R05-02",
           "subject": "ordinary/universal constrained BLUP variance",
-          "status": "partial_L2",
+          "status": "reference_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "KR-002"
+            "KR-002",
+            "KR-003"
           ]
         },
         {
@@ -462,7 +464,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "KR-002",
-            "PR-002"
+            "PR-002",
+            "KR-003"
           ]
         },
         {
@@ -616,8 +619,11 @@
         {
           "id": "R05-21",
           "subject": "disjunctive kriging",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GE-024"
+          ]
         },
         {
           "id": "R05-22",
@@ -707,8 +713,11 @@
         {
           "id": "R06-04",
           "subject": "rational Matern spectral approximation",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-021"
+          ]
         },
         {
           "id": "R06-05",
@@ -1107,8 +1116,11 @@
         {
           "id": "R08-08",
           "subject": "Fokker-Planck and sensitivities",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SD-025"
+          ]
         }
       ]
     },
@@ -1356,7 +1368,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "IO-011",
-            "IO-014"
+            "IO-014",
+            "IO-024"
           ]
         },
         {
@@ -1491,8 +1504,11 @@
         {
           "id": "R12-18",
           "subject": "native ABI lifecycle, status, ownership and serialized model versioning",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-024"
+          ]
         }
       ]
     }

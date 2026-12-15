@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": "0026",
+  "round": "0027",
   "scope": "Lean reference L2 closure campaign: finite algorithm extensions with structural proofs; all broad family, continuum and native gaps remain explicit.",
   "algorithms": [
     {
@@ -3343,6 +3343,158 @@
       ],
       "assumptions": "Finite supplied ownership map and byte sizes/capacity; no native scheduling.",
       "next": "Generate feasible balanced plans, execution correspondence and real allocation overhead."
+    },
+    {
+      "id": "GE-024",
+      "family": "geostatistics",
+      "scope": "Finite orthonormal-score disjunctive kriging, rank-aware per-mode normal equations and target reconstruction",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/Disjunctive"
+      ],
+      "definitions": [
+        "Geostatistics.Disjunctive.fit",
+        "Geostatistics.Disjunctive.weights",
+        "Geostatistics.Disjunctive.scorePrediction",
+        "Geostatistics.Disjunctive.reconstruct",
+        "Geostatistics.Disjunctive.predict"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Disjunctive.fit_exact",
+        "AxiomGP.Geostatistics.Disjunctive.weights_normal",
+        "AxiomGP.Geostatistics.Disjunctive.weights_optimal",
+        "AxiomGP.Geostatistics.Disjunctive.reconstruct_at_node",
+        "AxiomGP.Geostatistics.Disjunctive.predict_sound"
+      ],
+      "assumptions": "Finite supplied normalized masses and orthonormal score basis; supplied centered observations, score means and per-mode covariances; PSD for per-mode optimality; inconsistent systems rejected.",
+      "next": "Continuous Hermite score construction, covariance estimation, truncation error and full nonlinear conditional probability law."
+    },
+    {
+      "id": "KR-003",
+      "family": "geostatistics",
+      "scope": "Rank-aware ordinary/universal constrained BLUP and kriging variance",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/RankKriging"
+      ],
+      "definitions": [
+        "Geostatistics.solveRankKKT",
+        "Geostatistics.universalRankAware",
+        "Geostatistics.ordinaryRankAware",
+        "Geostatistics.targetCovariance"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.solveRankKKT_valid",
+        "AxiomGP.Geostatistics.rankAware_optimal",
+        "AxiomGP.Geostatistics.rankAware_variance",
+        "AxiomGP.Geostatistics.predictionError_quadratic",
+        "AxiomGP.Geostatistics.predictionError_nonnegative",
+        "AxiomGP.Geostatistics.ordinaryRankAware_sum"
+      ],
+      "assumptions": "Exact rational supplied covariance and drift, PSD observation covariance for optimality; joint PSD for nonnegative error. Compatible singular systems are checked; no minimum-norm or unconditional solver completeness claim.",
+      "next": "Solver completeness and native numeric tolerance/error; intrinsic generalized covariance and statistical estimation assumptions."
+    },
+    {
+      "id": "KE-021",
+      "family": "kernels",
+      "scope": "Positive rational half-integer Matern spectral weights and finite quadrature covariance",
+      "level": "L2",
+      "modules": [
+        "Kernels/RationalSpectrum"
+      ],
+      "definitions": [
+        "Kernels.RationalSpectrum.denominator",
+        "Kernels.RationalSpectrum.density",
+        "Kernels.RationalSpectrum.weights",
+        "Kernels.RationalSpectrum.covariance",
+        "Kernels.RationalSpectrum.build"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.RationalSpectrum.denominator_positive",
+        "AxiomGP.Kernels.RationalSpectrum.density_nonnegative",
+        "AxiomGP.Kernels.RationalSpectrum.density_even",
+        "AxiomGP.Kernels.RationalSpectrum.weights_nonnegative",
+        "AxiomGP.Kernels.RationalSpectrum.covariance_psd",
+        "AxiomGP.Kernels.RationalSpectrum.build_psd"
+      ],
+      "assumptions": "Positive rate, nonnegative amplitude and quadrature weights, supplied paired rational phase features. Integer spectral exponent order+1 in one dimension.",
+      "next": "Normalization and Fourier transform correspondence; certified phase/quadrature error, non-half-integer rational spectral approximants and multidimensional extension."
+    },
+    {
+      "id": "SD-025",
+      "family": "sde",
+      "scope": "Conservative finite Fokker-Planck evolution and exact discrete parameter tangent",
+      "level": "L2",
+      "modules": [
+        "Processes/FokkerPlanck"
+      ],
+      "definitions": [
+        "Processes.FokkerPlanck.checkGenerator",
+        "Processes.FokkerPlanck.step",
+        "Processes.FokkerPlanck.tangent",
+        "Processes.FokkerPlanck.stepTangent",
+        "Processes.FokkerPlanck.evolve"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.FokkerPlanck.step_sound",
+        "AxiomGP.Processes.FokkerPlanck.flux_zero_mass",
+        "AxiomGP.Processes.FokkerPlanck.rawStep_mass",
+        "AxiomGP.Processes.FokkerPlanck.tangent_mass",
+        "AxiomGP.Processes.FokkerPlanck.perturbation",
+        "AxiomGP.Processes.FokkerPlanck.checkGenerator_sound",
+        "AxiomGP.Processes.FokkerPlanck.stepTangent_sound",
+        "AxiomGP.Processes.FokkerPlanck.evolve_sound"
+      ],
+      "assumptions": "Finite cell masses; supplied conservative row generator, nonnegative off-diagonal rates and explicit Euler CFL condition; derivative generator has zero row sums; fixed time step for tangent.",
+      "next": "Construct fluxes from drift/diffusion and mesh geometry, boundary conditions, convergence and continuous sensitivity/adjoint law."
+    },
+    {
+      "id": "IO-024",
+      "family": "interoperability",
+      "scope": "Versioned generational single-slot model lifecycle and ownership checks",
+      "level": "L2",
+      "modules": [
+        "Interop/Lifecycle"
+      ],
+      "definitions": [
+        "Interop.Lifecycle.emptySlot",
+        "Interop.Lifecycle.allocate",
+        "Interop.Lifecycle.inspect",
+        "Interop.Lifecycle.release"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.Lifecycle.allocate_sound",
+        "AxiomGP.Interop.Lifecycle.allocate_inspect",
+        "AxiomGP.Interop.Lifecycle.inspect_sound",
+        "AxiomGP.Interop.Lifecycle.release_sound",
+        "AxiomGP.Interop.Lifecycle.release_stale",
+        "AxiomGP.Interop.Lifecycle.reallocate_stale"
+      ],
+      "assumptions": "Unbounded Nat slot generations; pure sequential state transitions; supplied caller identity and schema; model envelope with finite payload.",
+      "next": "Multi-slot table, authenticated caller, wire encoding/decoding, concurrent ownership, finite counter overflow and native ABI correspondence."
+    },
+    {
+      "id": "SP-021",
+      "family": "splines",
+      "scope": "Arbitrary finite dyadic Haar decomposition and exact reconstruction",
+      "level": "L2",
+      "modules": [
+        "Splines/MultilevelHaar"
+      ],
+      "definitions": [
+        "Splines.MultilevelHaar.Signal",
+        "Splines.MultilevelHaar.Detail",
+        "Splines.MultilevelHaar.analyze",
+        "Splines.MultilevelHaar.synthesize",
+        "Splines.MultilevelHaar.mean"
+      ],
+      "theorems": [
+        "AxiomGP.Splines.MultilevelHaar.synthesize_analyze",
+        "AxiomGP.Splines.MultilevelHaar.analyze_synthesize",
+        "AxiomGP.Splines.MultilevelHaar.approximation_mean"
+      ],
+      "assumptions": "Exact rational complete dyadic signal tree and unnormalized Haar lifting.",
+      "next": "General finite wavelet families, boundary extension and coefficient-thresholding approximation guarantees."
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 26,
+  "round": 27,
   "allow_axioms": [
     "propext",
     "Classical.choice",
@@ -724,6 +724,26 @@
       "source": "lean/AxiomGP/Geostatistics/ConstrainedFields.lean"
     },
     {
+      "name": "AxiomGP.Geostatistics.Disjunctive.fit_exact",
+      "source": "lean/AxiomGP/Geostatistics/Disjunctive.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Disjunctive.weights_normal",
+      "source": "lean/AxiomGP/Geostatistics/Disjunctive.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Disjunctive.weights_optimal",
+      "source": "lean/AxiomGP/Geostatistics/Disjunctive.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Disjunctive.reconstruct_at_node",
+      "source": "lean/AxiomGP/Geostatistics/Disjunctive.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Disjunctive.predict_sound",
+      "source": "lean/AxiomGP/Geostatistics/Disjunctive.lean"
+    },
+    {
       "name": "AxiomGP.Geostatistics.Empirical.conditional_simplex",
       "source": "lean/AxiomGP/Geostatistics/Empirical.lean"
     },
@@ -774,6 +794,30 @@
     {
       "name": "AxiomGP.Geostatistics.Hermite.kernelInterpolate_constraints",
       "source": "lean/AxiomGP/Geostatistics/HermiteFeatures.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.solveRankKKT_valid",
+      "source": "lean/AxiomGP/Geostatistics/RankKriging.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.rankAware_optimal",
+      "source": "lean/AxiomGP/Geostatistics/RankKriging.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.rankAware_variance",
+      "source": "lean/AxiomGP/Geostatistics/RankKriging.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.predictionError_quadratic",
+      "source": "lean/AxiomGP/Geostatistics/RankKriging.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.predictionError_nonnegative",
+      "source": "lean/AxiomGP/Geostatistics/RankKriging.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.ordinaryRankAware_sum",
+      "source": "lean/AxiomGP/Geostatistics/RankKriging.lean"
     },
     {
       "name": "AxiomGP.Geostatistics.RankTransforms.bin_exists",
@@ -946,6 +990,30 @@
     {
       "name": "AxiomGP.Interop.checkSameMatrix_sound",
       "source": "lean/AxiomGP/Interop/Layout.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.Lifecycle.allocate_sound",
+      "source": "lean/AxiomGP/Interop/Lifecycle.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.Lifecycle.allocate_inspect",
+      "source": "lean/AxiomGP/Interop/Lifecycle.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.Lifecycle.inspect_sound",
+      "source": "lean/AxiomGP/Interop/Lifecycle.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.Lifecycle.release_sound",
+      "source": "lean/AxiomGP/Interop/Lifecycle.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.Lifecycle.release_stale",
+      "source": "lean/AxiomGP/Interop/Lifecycle.lean"
+    },
+    {
+      "name": "AxiomGP.Interop.Lifecycle.reallocate_stale",
+      "source": "lean/AxiomGP/Interop/Lifecycle.lean"
     },
     {
       "name": "AxiomGP.Interop.smooth_add_derivative",
@@ -1368,6 +1436,30 @@
       "source": "lean/AxiomGP/Kernels/Positive.lean"
     },
     {
+      "name": "AxiomGP.Kernels.RationalSpectrum.denominator_positive",
+      "source": "lean/AxiomGP/Kernels/RationalSpectrum.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.RationalSpectrum.density_nonnegative",
+      "source": "lean/AxiomGP/Kernels/RationalSpectrum.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.RationalSpectrum.density_even",
+      "source": "lean/AxiomGP/Kernels/RationalSpectrum.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.RationalSpectrum.weights_nonnegative",
+      "source": "lean/AxiomGP/Kernels/RationalSpectrum.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.RationalSpectrum.covariance_psd",
+      "source": "lean/AxiomGP/Kernels/RationalSpectrum.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.RationalSpectrum.build_psd",
+      "source": "lean/AxiomGP/Kernels/RationalSpectrum.lean"
+    },
+    {
       "name": "AxiomGP.Kernels.checkedRationalQuadratic_sound",
       "source": "lean/AxiomGP/Kernels/ReferenceBridge.lean"
     },
@@ -1566,6 +1658,38 @@
     {
       "name": "AxiomGP.Processes.FiniteDynamics.hawkes_aboveBaseline",
       "source": "lean/AxiomGP/Processes/FiniteDynamics.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.FokkerPlanck.step_sound",
+      "source": "lean/AxiomGP/Processes/FokkerPlanck.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.FokkerPlanck.flux_zero_mass",
+      "source": "lean/AxiomGP/Processes/FokkerPlanck.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.FokkerPlanck.rawStep_mass",
+      "source": "lean/AxiomGP/Processes/FokkerPlanck.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.FokkerPlanck.tangent_mass",
+      "source": "lean/AxiomGP/Processes/FokkerPlanck.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.FokkerPlanck.perturbation",
+      "source": "lean/AxiomGP/Processes/FokkerPlanck.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.FokkerPlanck.checkGenerator_sound",
+      "source": "lean/AxiomGP/Processes/FokkerPlanck.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.FokkerPlanck.stepTangent_sound",
+      "source": "lean/AxiomGP/Processes/FokkerPlanck.lean"
+    },
+    {
+      "name": "AxiomGP.Processes.FokkerPlanck.evolve_sound",
+      "source": "lean/AxiomGP/Processes/FokkerPlanck.lean"
     },
     {
       "name": "AxiomGP.Processes.incrementCovariance_psd",
@@ -1834,6 +1958,18 @@
     {
       "name": "AxiomGP.Splines.iwp2_cov_psd",
       "source": "lean/AxiomGP/Splines/IntegratedWiener.lean"
+    },
+    {
+      "name": "AxiomGP.Splines.MultilevelHaar.synthesize_analyze",
+      "source": "lean/AxiomGP/Splines/MultilevelHaar.lean"
+    },
+    {
+      "name": "AxiomGP.Splines.MultilevelHaar.analyze_synthesize",
+      "source": "lean/AxiomGP/Splines/MultilevelHaar.lean"
+    },
+    {
+      "name": "AxiomGP.Splines.MultilevelHaar.approximation_mean",
+      "source": "lean/AxiomGP/Splines/MultilevelHaar.lean"
     },
     {
       "name": "AxiomGP.Splines.normal_psd",

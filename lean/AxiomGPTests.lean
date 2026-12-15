@@ -3,3 +3,5 @@ import AxiomGPTests.Campaign0015
 import AxiomGPTests.Campaign0025
 import AxiomGPTests.Campaign0025Matern
 import AxiomGPTests.Campaign0026
+
+import AxiomGPTests.Campaign0027
