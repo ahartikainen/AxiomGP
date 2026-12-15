@@ -13,3 +13,5 @@ import AxiomGP.Kernels.ReferenceBridge
 import AxiomGP.StateSpace.MaternTransitions
 import AxiomGP.Kernels.SpatialModels
 import AxiomGP.StateSpace.MaternNoise
+import AxiomGP.Kernels.Spectral
+import AxiomGP.StateSpace.MaternBounds

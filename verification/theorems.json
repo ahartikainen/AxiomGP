@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "round": 15,
+  "round": 25,
   "allow_axioms": [
     "propext",
     "Classical.choice",
@@ -42,6 +42,30 @@
     {
       "name": "AxiomGP.Approximation.StructuredUpdates.tracePenalty_nonnegative",
       "source": "lean/AxiomGP/Approximation/StructuredUpdates.lean"
+    },
+    {
+      "name": "AxiomGP.Approximation.Variational.predicted_psd",
+      "source": "lean/AxiomGP/Approximation/Variational.lean"
+    },
+    {
+      "name": "AxiomGP.Approximation.Variational.expectedResidual_decomposition",
+      "source": "lean/AxiomGP/Approximation/Variational.lean"
+    },
+    {
+      "name": "AxiomGP.Approximation.Variational.expectedResidual_nonnegative",
+      "source": "lean/AxiomGP/Approximation/Variational.lean"
+    },
+    {
+      "name": "AxiomGP.Approximation.Variational.statistics_positive",
+      "source": "lean/AxiomGP/Approximation/Variational.lean"
+    },
+    {
+      "name": "AxiomGP.Approximation.Variational.meanPrecision_psd",
+      "source": "lean/AxiomGP/Approximation/Variational.lean"
+    },
+    {
+      "name": "AxiomGP.Approximation.Variational.optimumMean_normal",
+      "source": "lean/AxiomGP/Approximation/Variational.lean"
     },
     {
       "name": "AxiomGP.Approximation.Vecchia.condition_valid",
@@ -544,6 +568,26 @@
       "source": "lean/AxiomGP/GMRF/Information.lean"
     },
     {
+      "name": "AxiomGP.GMRF.SelectedInverse.offDiagonal_symm",
+      "source": "lean/AxiomGP/GMRF/SelectedInverse.lean"
+    },
+    {
+      "name": "AxiomGP.GMRF.SelectedInverse.step_diagonal",
+      "source": "lean/AxiomGP/GMRF/SelectedInverse.lean"
+    },
+    {
+      "name": "AxiomGP.GMRF.SelectedInverse.step_offDiagonal",
+      "source": "lean/AxiomGP/GMRF/SelectedInverse.lean"
+    },
+    {
+      "name": "AxiomGP.GMRF.SelectedInverse.inverse_sound",
+      "source": "lean/AxiomGP/GMRF/SelectedInverse.lean"
+    },
+    {
+      "name": "AxiomGP.GMRF.SelectedInverse.marginalVariances_sound",
+      "source": "lean/AxiomGP/GMRF/SelectedInverse.lean"
+    },
+    {
       "name": "AxiomGP.GMRF.Spatial.properGraph_psd",
       "source": "lean/AxiomGP/GMRF/SpatialPrecision.lean"
     },
@@ -602,6 +646,30 @@
     {
       "name": "AxiomGP.Geostatistics.ordinary_weights_sum",
       "source": "lean/AxiomGP/Geostatistics/BLUP.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Categorical.cdf_zero",
+      "source": "lean/AxiomGP/Geostatistics/CategoricalSimulation.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Categorical.cdf_total",
+      "source": "lean/AxiomGP/Geostatistics/CategoricalSimulation.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Categorical.cdf_mono",
+      "source": "lean/AxiomGP/Geostatistics/CategoricalSimulation.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Categorical.choose_sound",
+      "source": "lean/AxiomGP/Geostatistics/CategoricalSimulation.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Categorical.pluri_range",
+      "source": "lean/AxiomGP/Geostatistics/CategoricalSimulation.lean"
+    },
+    {
+      "name": "AxiomGP.Geostatistics.Categorical.simulate_length",
+      "source": "lean/AxiomGP/Geostatistics/CategoricalSimulation.lean"
     },
     {
       "name": "AxiomGP.Geostatistics.universalOptimal_drift",
@@ -1188,6 +1256,30 @@
       "source": "lean/AxiomGP/Kernels/SpatialModels.lean"
     },
     {
+      "name": "AxiomGP.Kernels.pairedFeature_valid",
+      "source": "lean/AxiomGP/Kernels/Spectral.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.cosineMode_valid",
+      "source": "lean/AxiomGP/Kernels/Spectral.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.cosineMode_value",
+      "source": "lean/AxiomGP/Kernels/Spectral.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.spectralMixture_valid",
+      "source": "lean/AxiomGP/Kernels/Spectral.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.directionalMixture_valid",
+      "source": "lean/AxiomGP/Kernels/Spectral.lean"
+    },
+    {
+      "name": "AxiomGP.Kernels.taper_valid",
+      "source": "lean/AxiomGP/Kernels/Spectral.lean"
+    },
+    {
       "name": "AxiomGP.Kernels.quadratic_outer",
       "source": "lean/AxiomGP/Kernels/Variogram.lean"
     },
@@ -1198,6 +1290,26 @@
     {
       "name": "AxiomGP.Kernels.semivariogram_cnd",
       "source": "lean/AxiomGP/Kernels/Variogram.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.multiply_divide",
+      "source": "lean/AxiomGP/Likelihoods/ExpectationPropagation.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.cavity_sound",
+      "source": "lean/AxiomGP/Likelihoods/ExpectationPropagation.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.meanVariance_nonnegative",
+      "source": "lean/AxiomGP/Likelihoods/ExpectationPropagation.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.project_sound",
+      "source": "lean/AxiomGP/Likelihoods/ExpectationPropagation.lean"
+    },
+    {
+      "name": "AxiomGP.Likelihoods.EP.damp_positive",
+      "source": "lean/AxiomGP/Likelihoods/ExpectationPropagation.lean"
     },
     {
       "name": "AxiomGP.Likelihoods.FiniteBayes.bernoulli_nonnegative",
@@ -1218,6 +1330,10 @@
     {
       "name": "AxiomGP.Likelihoods.step_direction_residual",
       "source": "lean/AxiomGP/Likelihoods/LocalGaussian.lean"
+    },
+    {
+      "name": "AxiomGP.ProbabilisticNumerics.Collocation.solve_constraints",
+      "source": "lean/AxiomGP/ProbabilisticNumerics/Collocation.lean"
     },
     {
       "name": "AxiomGP.ProbabilisticNumerics.Design.reduction_nonnegative",
@@ -1312,6 +1428,18 @@
       "source": "lean/AxiomGP/Processes/HMM.lean"
     },
     {
+      "name": "AxiomGP.SDE.Adaptive.errorSquared_nonnegative",
+      "source": "lean/AxiomGP/SDE/Adaptive.lean"
+    },
+    {
+      "name": "AxiomGP.SDE.Adaptive.trial_sound",
+      "source": "lean/AxiomGP/SDE/Adaptive.lean"
+    },
+    {
+      "name": "AxiomGP.SDE.Adaptive.constant_split",
+      "source": "lean/AxiomGP/SDE/Adaptive.lean"
+    },
+    {
       "name": "AxiomGP.SDE.implicitEuler_residual",
       "source": "lean/AxiomGP/SDE/Implicit.lean"
     },
@@ -1362,6 +1490,30 @@
     {
       "name": "AxiomGP.SPDE.discrete_precision_psd",
       "source": "lean/AxiomGP/SPDE/Discrete.lean"
+    },
+    {
+      "name": "AxiomGP.SPDE.Shifted.shifted_psd",
+      "source": "lean/AxiomGP/SPDE/ShiftedSolves.lean"
+    },
+    {
+      "name": "AxiomGP.SPDE.Shifted.term_psd",
+      "source": "lean/AxiomGP/SPDE/ShiftedSolves.lean"
+    },
+    {
+      "name": "AxiomGP.SPDE.Shifted.mixture_psd",
+      "source": "lean/AxiomGP/SPDE/ShiftedSolves.lean"
+    },
+    {
+      "name": "AxiomGP.SPDE.Shifted.coarse_psd",
+      "source": "lean/AxiomGP/SPDE/ShiftedSolves.lean"
+    },
+    {
+      "name": "AxiomGP.SPDE.Shifted.coarse_residual",
+      "source": "lean/AxiomGP/SPDE/ShiftedSolves.lean"
+    },
+    {
+      "name": "AxiomGP.SPDE.Shifted.coarse_minimum",
+      "source": "lean/AxiomGP/SPDE/ShiftedSolves.lean"
     },
     {
       "name": "AxiomGP.Solvers.CG.squaredNorm_nonneg",
@@ -1496,6 +1648,30 @@
       "source": "lean/AxiomGP/StateSpace/BackwardKernel.lean"
     },
     {
+      "name": "AxiomGP.StateSpace.BlockScan.pair_energy",
+      "source": "lean/AxiomGP/StateSpace/BlockScan.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.BlockScan.middle_minimum",
+      "source": "lean/AxiomGP/StateSpace/BlockScan.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.BlockScan.reduce_sound",
+      "source": "lean/AxiomGP/StateSpace/BlockScan.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.BlockScan.reduced_minimum",
+      "source": "lean/AxiomGP/StateSpace/BlockScan.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.BlockScan.reduction_assoc",
+      "source": "lean/AxiomGP/StateSpace/BlockScan.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.BlockScan.reduce_isReduction",
+      "source": "lean/AxiomGP/StateSpace/BlockScan.lean"
+    },
+    {
       "name": "AxiomGP.StateSpace.compose_noise_psd",
       "source": "lean/AxiomGP/StateSpace/Composition.lean"
     },
@@ -1586,6 +1762,50 @@
     {
       "name": "AxiomGP.StateSpace.filterSelected_psd",
       "source": "lean/AxiomGP/StateSpace/Masked.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.cast_mm",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.cast_transpose",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.affine_sound",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.evaluate_sound",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.poly32_bridge",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.cov32_bridge",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.poly52_bridge",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.cov52_bridge",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.evaluate32_sound",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.evaluate52_sound",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
+    },
+    {
+      "name": "AxiomGP.StateSpace.Stationary.Bounds.evaluateOU_sound",
+      "source": "lean/AxiomGP/StateSpace/MaternBounds.lean"
     },
     {
       "name": "AxiomGP.StateSpace.Stationary.energy32_deriv",
@@ -1762,6 +1982,26 @@
     {
       "name": "AxiomGP.Structured.Probing.estimate_exact",
       "source": "lean/AxiomGP/Structured/Probing.lean"
+    },
+    {
+      "name": "AxiomGP.Structured.leftSummary_action",
+      "source": "lean/AxiomGP/Structured/Semiseparable.lean"
+    },
+    {
+      "name": "AxiomGP.Structured.rightSummary_action",
+      "source": "lean/AxiomGP/Structured/Semiseparable.lean"
+    },
+    {
+      "name": "AxiomGP.Structured.semiApply_dense",
+      "source": "lean/AxiomGP/Structured/Semiseparable.lean"
+    },
+    {
+      "name": "AxiomGP.Structured.semiSolve_residual",
+      "source": "lean/AxiomGP/Structured/Semiseparable.lean"
+    },
+    {
+      "name": "AxiomGP.Structured.semiLDL_sound",
+      "source": "lean/AxiomGP/Structured/Semiseparable.lean"
     }
   ]
 }

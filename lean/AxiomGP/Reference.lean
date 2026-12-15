@@ -83,3 +83,12 @@ import AxiomGP.ProbabilisticNumerics.Design
 import AxiomGP.Solvers.Preconditioned
 import AxiomGP.Interop.CheckedDispatch
 import AxiomGP.Interop.Selection
+import AxiomGP.Approximation.Variational
+import AxiomGP.Structured.Semiseparable
+import AxiomGP.GMRF.SelectedInverse
+import AxiomGP.StateSpace.BlockScan
+import AxiomGP.Geostatistics.CategoricalSimulation
+import AxiomGP.SDE.Adaptive
+import AxiomGP.SPDE.ShiftedSolves
+import AxiomGP.Likelihoods.ExpectationPropagation
+import AxiomGP.ProbabilisticNumerics.Collocation

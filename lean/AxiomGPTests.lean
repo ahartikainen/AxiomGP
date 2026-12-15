@@ -1,2 +1,4 @@
 import AxiomGPTests.Reference
 import AxiomGPTests.Campaign0015
+import AxiomGPTests.Campaign0025
+import AxiomGPTests.Campaign0025Matern

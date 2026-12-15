@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "round": "0015",
-  "scope": "Lean reference campaign 0009-0015: structured GP updates, spatial precisions, finite process dynamics, pathwise SDEs, local Bayesian approximation, probabilistic design and provider planning. Scoped structural claims only; no native or family-wide certification.",
+  "round": "0025",
+  "scope": "Lean reference campaign 0016-0025: variational statistics, structured covariance and inverse recurrences, vector energy elimination, certified transition intervals, field simulation, adaptive pathwise steps, shifted spatial operators, EP and collocation. Scoped structural claims only; no native or family-wide certification.",
   "algorithms": [
     {
       "id": "LA-001",
@@ -1913,15 +1913,19 @@
     {
       "id": "SS-022",
       "family": "state-space",
-      "scope": "Exact real OU and dimensionless half-integer Matern transition identities",
-      "level": "L0",
+      "scope": "Exact real OU and dimensionless Mat\u00e9rn 3/2 and 5/2 transitions with certified rational entrywise enclosures",
+      "level": "L2",
       "modules": [
-        "StateSpace/MaternTransitions"
+        "StateSpace/MaternTransitions",
+        "StateSpace/MaternBounds"
       ],
       "definitions": [
         "StateSpace.Stationary.ou",
         "StateSpace.Stationary.m32",
-        "StateSpace.Stationary.m52"
+        "StateSpace.Stationary.m52",
+        "StateSpace.Stationary.Bounds.evaluateOU",
+        "StateSpace.Stationary.Bounds.evaluate32",
+        "StateSpace.Stationary.Bounds.evaluate52"
       ],
       "theorems": [
         "AxiomGP.StateSpace.Stationary.stationary_covariance",
@@ -1935,10 +1939,21 @@
         "AxiomGP.StateSpace.Stationary.m52_matrix_comp",
         "AxiomGP.StateSpace.Stationary.m52_semigroup",
         "AxiomGP.StateSpace.Stationary.m52_prior_psd",
-        "AxiomGP.StateSpace.Stationary.m52_kernel"
+        "AxiomGP.StateSpace.Stationary.m52_kernel",
+        "AxiomGP.StateSpace.Stationary.Bounds.cast_mm",
+        "AxiomGP.StateSpace.Stationary.Bounds.cast_transpose",
+        "AxiomGP.StateSpace.Stationary.Bounds.affine_sound",
+        "AxiomGP.StateSpace.Stationary.Bounds.evaluate_sound",
+        "AxiomGP.StateSpace.Stationary.Bounds.poly32_bridge",
+        "AxiomGP.StateSpace.Stationary.Bounds.cov32_bridge",
+        "AxiomGP.StateSpace.Stationary.Bounds.poly52_bridge",
+        "AxiomGP.StateSpace.Stationary.Bounds.cov52_bridge",
+        "AxiomGP.StateSpace.Stationary.Bounds.evaluate32_sound",
+        "AxiomGP.StateSpace.Stationary.Bounds.evaluate52_sound",
+        "AxiomGP.StateSpace.Stationary.Bounds.evaluateOU_sound"
       ],
-      "assumptions": "Real-valued specifications, not executable rational solvers. Nonnegative variance/time for OU noise PSD.",
-      "next": "Executable interval-to-transition evaluator and native state-space solver. Real process-noise PSD is now established separately in SS-023."
+      "assumptions": "Real stationary transition formulas; nonnegative rational variance and dimensionless time h with 2h \u2264 steps and positive enclosure step count. Entrywise bounds are not PSD certificates for selected midpoints.",
+      "next": "General physical-time conversion, tighter interval error tolerance and PSD-preserving native transition evaluation."
     },
     {
       "id": "GP-023",
@@ -2343,6 +2358,312 @@
       ],
       "assumptions": "Real exact dimensionless transition; nonnegative time and variance.",
       "next": "Executable transition enclosures, floating-point correspondence and full conditional laws."
+    },
+    {
+      "id": "GP-026",
+      "family": "GP approximation",
+      "scope": "Gaussian sparse variational residual and complete finite objective statistics",
+      "level": "L2",
+      "modules": [
+        "Approximation/Variational"
+      ],
+      "definitions": [
+        "Approximation.Variational.predicted",
+        "Approximation.Variational.expectedResidual",
+        "Approximation.Variational.statistics",
+        "Approximation.Variational.elbo"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.Variational.predicted_psd",
+        "AxiomGP.Approximation.Variational.expectedResidual_decomposition",
+        "AxiomGP.Approximation.Variational.expectedResidual_nonnegative",
+        "AxiomGP.Approximation.Variational.statistics_positive"
+      ],
+      "assumptions": "Centered inducing prior, supplied linear projection and residual covariance, SPD inducing and variational covariances, positive scalar observation noise. Expected-residual positivity assumes PSD residual.",
+      "next": "Prove the probability-law ELBO integration theorem, certified log evaluation, and variational covariance optimum/gradients."
+    },
+    {
+      "id": "GP-027",
+      "family": "GP approximation",
+      "scope": "Checked Gaussian variational mean normal equations",
+      "level": "L2",
+      "modules": [
+        "Approximation/Variational"
+      ],
+      "definitions": [
+        "Approximation.Variational.meanPrecision",
+        "Approximation.Variational.meanRhs",
+        "Approximation.Variational.optimumMean"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.Variational.meanPrecision_psd",
+        "AxiomGP.Approximation.Variational.optimumMean_normal"
+      ],
+      "assumptions": "Positive observation noise; checked prior inverse and exact linear solve. PSD precision assumes PSD prior precision.",
+      "next": "Full optimizer theorem and general likelihood/online updates."
+    },
+    {
+      "id": "ST-002",
+      "family": "structured",
+      "scope": "Semiseparable prefix/suffix operator action and residual-checked solve",
+      "level": "L2",
+      "modules": [
+        "Structured/Semiseparable"
+      ],
+      "definitions": [
+        "Structured.leftSummary",
+        "Structured.rightSummary",
+        "Structured.semiApply",
+        "Structured.semiSolve"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.leftSummary_action",
+        "AxiomGP.Structured.rightSummary_action",
+        "AxiomGP.Structured.semiApply_dense",
+        "AxiomGP.Structured.semiSolve_residual"
+      ],
+      "assumptions": "Symmetric finite generator representation with exact rational entries. Solve may fail for singular matrix.",
+      "next": "Native prefix scans, fast triangular solve, and complexity guarantees."
+    },
+    {
+      "id": "ST-003",
+      "family": "structured",
+      "scope": "Rank-space semiseparable LDL recurrence with verified factor reconstruction",
+      "level": "L2",
+      "modules": [
+        "Structured/Semiseparable"
+      ],
+      "definitions": [
+        "Structured.semiFactorStep",
+        "Structured.semiFactorRaw",
+        "Structured.semiLDL"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.semiLDL_sound"
+      ],
+      "assumptions": "Positive pivots; every accepted factor independently checked against full covariance.",
+      "next": "Prove recurrence acceptance for all SPD inputs, fast stable factor solve and native complexity."
+    },
+    {
+      "id": "KE-016",
+      "family": "kernel",
+      "scope": "Supplied paired spectral features, exact real cosine mode, finite nonnegative spectral mixture",
+      "level": "L2",
+      "modules": [
+        "Kernels/Spectral"
+      ],
+      "definitions": [
+        "Kernels.pairedFeature",
+        "Kernels.cosineMode",
+        "Kernels.spectralMixture"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.pairedFeature_valid",
+        "AxiomGP.Kernels.cosineMode_valid",
+        "AxiomGP.Kernels.cosineMode_value",
+        "AxiomGP.Kernels.spectralMixture_valid"
+      ],
+      "assumptions": "Finite supplied phase functions; nonnegative mixture weights; real trigonometric specification and rational supplied-feature reference.",
+      "next": "Certified trigonometric evaluation and approximation bounds for spectral quadrature/RFF."
+    },
+    {
+      "id": "KE-017",
+      "family": "kernel",
+      "scope": "Directional kernel mixture and covariance Schur taper validity",
+      "level": "L2",
+      "modules": [
+        "Kernels/Spectral"
+      ],
+      "definitions": [
+        "Kernels.directionalMixture",
+        "Kernels.taper"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.directionalMixture_valid",
+        "AxiomGP.Kernels.taper_valid"
+      ],
+      "assumptions": "Each constituent kernel valid and nonnegative weights. Real PSD proof; generic computable taper.",
+      "next": "Turning bands sampling law, taper sparsity, cutoff and approximation error."
+    },
+    {
+      "id": "GF-022",
+      "family": "spatial",
+      "scope": "Descending Takahashi-style LDL inverse recurrence and checked marginal variances",
+      "level": "L2",
+      "modules": [
+        "GMRF/SelectedInverse"
+      ],
+      "definitions": [
+        "GMRF.SelectedInverse.step",
+        "GMRF.SelectedInverse.raw",
+        "GMRF.SelectedInverse.inverse",
+        "GMRF.SelectedInverse.marginalVariances"
+      ],
+      "theorems": [
+        "AxiomGP.GMRF.SelectedInverse.offDiagonal_symm",
+        "AxiomGP.GMRF.SelectedInverse.step_diagonal",
+        "AxiomGP.GMRF.SelectedInverse.step_offDiagonal",
+        "AxiomGP.GMRF.SelectedInverse.inverse_sound",
+        "AxiomGP.GMRF.SelectedInverse.marginalVariances_sound"
+      ],
+      "assumptions": "Positive checked LDL factor, independently checked two-sided inverse. Full dense recurrence, not selective sparse execution.",
+      "next": "Prove recurrence completeness and sparse elimination dependency closure; native selected inversion."
+    },
+    {
+      "id": "SS-024",
+      "family": "state-space",
+      "scope": "Vector quadratic segment elimination, optimality and semantic associativity",
+      "level": "L2",
+      "modules": [
+        "StateSpace/BlockScan"
+      ],
+      "definitions": [
+        "StateSpace.BlockScan.energy",
+        "StateSpace.BlockScan.middle",
+        "StateSpace.BlockScan.reduce",
+        "StateSpace.BlockScan.value",
+        "StateSpace.BlockScan.Reduction"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.BlockScan.pair_energy",
+        "AxiomGP.StateSpace.BlockScan.middle_minimum",
+        "AxiomGP.StateSpace.BlockScan.reduce_sound",
+        "AxiomGP.StateSpace.BlockScan.reduced_minimum",
+        "AxiomGP.StateSpace.BlockScan.reduction_assoc",
+        "AxiomGP.StateSpace.BlockScan.reduce_isReduction"
+      ],
+      "assumptions": "PSD elimination pivot and successful exact solve/inverse; associativity assumes each pair reduction attains its minimum.",
+      "next": "Compressed canonical block coefficients, log normalizers, parallel filter/smoother execution and probability-law equivalence."
+    },
+    {
+      "id": "GE-019",
+      "family": "geostatistics",
+      "scope": "Finite categorical inverse-CDF selection, plurigaussian threshold map and sequential conditional simulation",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/CategoricalSimulation"
+      ],
+      "definitions": [
+        "Geostatistics.Categorical.cdf",
+        "Geostatistics.Categorical.choose",
+        "Geostatistics.Categorical.pluri",
+        "Geostatistics.Categorical.simulate"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Categorical.cdf_zero",
+        "AxiomGP.Geostatistics.Categorical.cdf_total",
+        "AxiomGP.Geostatistics.Categorical.cdf_mono",
+        "AxiomGP.Geostatistics.Categorical.choose_sound",
+        "AxiomGP.Geostatistics.Categorical.pluri_range",
+        "AxiomGP.Geostatistics.Categorical.simulate_length"
+      ],
+      "assumptions": "Supplied normalized nonnegative finite conditional masses, uniforms in [0,1), and threshold/table inputs. Successful draws satisfy the selected CDF bin.",
+      "next": "Prove sampling distribution, normalized mass coverage, conditional indicator kriging provider and Gaussian latent field law."
+    },
+    {
+      "id": "SD-022",
+      "family": "sde",
+      "scope": "Path-preserving step-doubling trial with retained Brownian subincrements",
+      "level": "L2",
+      "modules": [
+        "SDE/Adaptive"
+      ],
+      "definitions": [
+        "SDE.Adaptive.trial",
+        "SDE.Adaptive.errorSquared",
+        "SDE.Adaptive.constantDynamics"
+      ],
+      "theorems": [
+        "AxiomGP.SDE.Adaptive.errorSquared_nonnegative",
+        "AxiomGP.SDE.Adaptive.trial_sound",
+        "AxiomGP.SDE.Adaptive.constant_split"
+      ],
+      "assumptions": "Caller supplies bridge innovation; positive time step, nonnegative tolerance; accepted trial uses squared local discrepancy.",
+      "next": "Recursive adaptive tree, stochastic bridge law and strong/weak convergence/error control."
+    },
+    {
+      "id": "PD-003",
+      "family": "spde",
+      "scope": "Positive shifted-resolvent mixture for finite fractional operator approximations",
+      "level": "L2",
+      "modules": [
+        "SPDE/ShiftedSolves"
+      ],
+      "definitions": [
+        "SPDE.Shifted.shifted",
+        "SPDE.Shifted.term",
+        "SPDE.Shifted.mixture"
+      ],
+      "theorems": [
+        "AxiomGP.SPDE.Shifted.shifted_psd",
+        "AxiomGP.SPDE.Shifted.term_psd",
+        "AxiomGP.SPDE.Shifted.mixture_psd"
+      ],
+      "assumptions": "PSD input operator; positive shifts and nonnegative weights; checked inverses.",
+      "next": "Fractional-power quadrature error and continuum SPDE discretization convergence."
+    },
+    {
+      "id": "PD-004",
+      "family": "spde",
+      "scope": "Galerkin coarse-grid matrix PSD and checked coarse residual/optimality",
+      "level": "L2",
+      "modules": [
+        "SPDE/ShiftedSolves"
+      ],
+      "definitions": [
+        "SPDE.Shifted.coarse",
+        "SPDE.Shifted.coarseSolve"
+      ],
+      "theorems": [
+        "AxiomGP.SPDE.Shifted.coarse_psd",
+        "AxiomGP.SPDE.Shifted.coarse_residual",
+        "AxiomGP.SPDE.Shifted.coarse_minimum"
+      ],
+      "assumptions": "PSD fine operator and supplied coarse basis; exact checked solve.",
+      "next": "Smoother and multigrid cycles, convergence and mesh approximation errors."
+    },
+    {
+      "id": "NG-022",
+      "family": "likelihoods",
+      "scope": "Finite scalar EP cavity, tilted-moment projection and positive-precision damping",
+      "level": "L2",
+      "modules": [
+        "Likelihoods/ExpectationPropagation"
+      ],
+      "definitions": [
+        "Likelihoods.EP.cavity",
+        "Likelihoods.EP.meanVariance",
+        "Likelihoods.EP.project",
+        "Likelihoods.EP.newSite",
+        "Likelihoods.EP.damp"
+      ],
+      "theorems": [
+        "AxiomGP.Likelihoods.EP.multiply_divide",
+        "AxiomGP.Likelihoods.EP.cavity_sound",
+        "AxiomGP.Likelihoods.EP.meanVariance_nonnegative",
+        "AxiomGP.Likelihoods.EP.project_sound",
+        "AxiomGP.Likelihoods.EP.damp_positive"
+      ],
+      "assumptions": "Supplied nonnegative tilted quadrature masses; positive cavity and projected variances, signed site precision allowed.",
+      "next": "Actual likelihood quadrature, multiple-site scheduling, convergence, evidence and multivariate EP."
+    },
+    {
+      "id": "PN-022",
+      "family": "probabilistic numerics",
+      "scope": "Noise-free finite Gaussian collocation with supported observations and observed-direction zero variance",
+      "level": "L2",
+      "modules": [
+        "ProbabilisticNumerics/Collocation"
+      ],
+      "definitions": [
+        "ProbabilisticNumerics.Collocation.exactObservation",
+        "ProbabilisticNumerics.Collocation.solve"
+      ],
+      "theorems": [
+        "AxiomGP.ProbabilisticNumerics.Collocation.solve_constraints"
+      ],
+      "assumptions": "PSD prior and supported linear constraints; singular observation covariance handled by rank-consistent solves.",
+      "next": "ODE/PDE-specific bases/operators, probability-law semantics and continuum error."
     }
   ]
 }

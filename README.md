@@ -5,13 +5,13 @@ A Lean-first scientific computing project for Gaussian processes, stochastic pro
 <!-- AXIOMGP-PROGRESS:BEGIN -->
 ## Library progress
 
-**Round 0015** — 146 research subjects, 110 scoped verification entries, 439 registered theorems.
+**Round 0025** — 146 research subjects, 124 scoped verification entries, 499 registered theorems.
 
 [![AxiomGP full-library progress](docs/progress.svg)](docs/progress.html)
 
-**Scope levels:** L0: 1 · L1: 0 · L2: 109 · L3: 0 · L4: 0.
+**Scope levels:** L0: 0 · L1: 0 · L2: 124 · L3: 0 · L4: 0.
 
-**Research subjects:** 11 complete reference claims · 97 partial · 38 planned.
+**Research subjects:** 12 complete reference claims · 101 partial · 33 planned.
 
 **Other delivery targets:** 36 benchmark adapters and 4 native/language targets (not proof levels).
 
@@ -63,4 +63,4 @@ def model : GaussianProcesses.Model ℚ ℚ :=
 - `benchmarks/registry.json`: extensible external black-box targets including GPy, GPyTorch and GPflow; see the benchmark delivery statuses in the dashboard.
 - `rust/`, `bindings/python/`, `bindings/r/`, `bindings/julia/`: native and language delivery boundaries.
 
-Read [Rounds 0009–0015](docs/round-0009-0015.md), [Rounds 0006–0008](docs/round-0006-0008.md), [Round 0005](docs/round-0005.md), [Round 0004](docs/round-0004.md), [interoperability](docs/interoperability.md), [architecture](docs/architecture.md), [verification policy](docs/verification.md), and [research registry](research/README.md). AxiomAD, AxiomInfer and AxiomGeo adapters are optional future integrations, not dependencies of the Lean build. License choice is pending repository-owner selection.
+Read [Rounds 0016–0025](docs/round-0016-0025.md), [Rounds 0009–0015](docs/round-0009-0015.md), [Rounds 0006–0008](docs/round-0006-0008.md), [Round 0005](docs/round-0005.md), [Round 0004](docs/round-0004.md), [interoperability](docs/interoperability.md), [architecture](docs/architecture.md), [verification policy](docs/verification.md), and [research registry](research/README.md). AxiomAD, AxiomInfer and AxiomGeo adapters are optional future integrations, not dependencies of the Lean build. License choice is pending repository-owner selection.
