@@ -1,6 +1,6 @@
 # L2 closure register
 
-Round 0029. 146 research subjects: 18 complete scoped reference claims, 126 partial, 2 planned.
+Round 0030. 146 research subjects: 20 complete scoped reference claims, 124 partial, 2 planned.
 
 This is a work register, not a proof audit. L2 means an executable reference and structural invariants under stated assumptions; L3 probability-law/convergence claims and L4 native/IEEE correspondence remain separate. The linked scope descriptions and `next` fields are recorded verbatim as evidence and follow-up obligations. Some follow-up obligations belong to later levels. A partial subject must not be promoted merely because a linked scope is L2. Review the subject-specific remaining algorithm coverage and explicitly justify promotion in the roadmap.
 
@@ -18,7 +18,7 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R01-02 — Gaussian disintegration and conditional law
 
-**Status:** `partial_L2`. **Scopes:** GA-003, GA-004, GA-006, GP-004, GP-005, GA-008, GA-009, GA-010.
+**Status:** `partial_L2`. **Scopes:** GA-003, GA-004, GA-006, GP-004, GP-005, GA-008, GA-009, GA-010, KE-024, GE-029.
 
 - **GA-003** — conditioning gain residual, Joseph PSD and subtractive covariance identity. Next: Conditional probability law and native correspondence.
 - **GA-004** — supported degenerate moment conditioning and gain-choice invariance. Next: Conditional law on support and rank-solver totality; canonical pseudoinverse support and minimum-norm witness now covered by GA-010, joint PSD and covariance reduction by GA-008/009.
@@ -28,13 +28,16 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 - **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel and rank-solver completeness; pseudoinverse construction and conditional support equivalence now covered by GA-010.
 - **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
 - **GA-010** — Canonical supported degenerate conditioning with Moore-Penrose inverse. Next: Conditional measure and support/disintegration law; rank-solver totality and floating-point stability.
+- **KE-024** — Posterior kernel valid on arbitrary finite query sets. Next: Rank-aware global posterior kernel, conditional probability law, numerical evaluation.
+- **GE-029** — Supported pathwise hard-observation simulation preserving prior affine constraints. Next: Conditional law for supplied random Gaussian draws, noisy observations and structured sampling performance.
 
 ### R01-03 — Kolmogorov projective consistency
 
-**Status:** `partial_L2`. **Scopes:** GA-005, GA-007.
+**Status:** `partial_L2`. **Scopes:** GA-005, GA-007, KE-024.
 
 - **GA-005** — finite moment marginal selection, PSD and composition. Next: Consistency of measure pushforwards and process existence.
 - **GA-007** — actual finite Gaussian marginal law consistency under arbitrary index selection. Next: Construct projective measure families and prove process existence.
+- **KE-024** — Posterior kernel valid on arbitrary finite query sets. Next: Rank-aware global posterior kernel, conditional probability law, numerical evaluation.
 
 ### R01-04 — degenerate/pseudoinverse Gaussian conditioning
 
@@ -56,9 +59,10 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R01-05 — intrinsic generalized covariance and improper priors
 
-**Status:** `partial_L2`. **Scopes:** PR-002.
+**Status:** `partial_L2`. **Scopes:** PR-002, GE-026.
 
 - **PR-002** — intrinsic precision constraint specification and checked constrained quadratic mode. Next: Null-space rank/propriety conditions, intrinsic laws and generalized covariance.
+- **GE-026** — Finite ordinary intrinsic kriging directly on CND semivariograms. Next: Higher-order intrinsic random functions/generalized drift, CND certification, totality and continuum law.
 
 ### R01-06 — real density/log determinant and gradients
 
@@ -69,7 +73,7 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R01-07 — conditional simulation law and RNG
 
-**Status:** `partial_L2`. **Scopes:** GP-003, IO-012, GP-004, GP-005, GE-018, SS-030, GE-025.
+**Status:** `partial_L2`. **Scopes:** GP-003, IO-012, GP-004, GP-005, GE-018, SS-030, GE-025, GE-029, GE-030.
 
 - **GP-003** — pathwise conditional simulation update. Next: Correct joint prior draws, RNG semantics, conditional law theorem.
 - **IO-012** — deterministic random tape and disjoint counter ranges. Next: RNG law and statistical independence; finite counter width and native replay.
@@ -78,6 +82,8 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 - **GE-018** — Sequential Gaussian site simulation with supplied innovations and checked rational square roots. Next: Joint simulation distribution, RNG law and approximate local neighborhoods; preservation of accepted constraints in GE-025.
 - **SS-030** — Rank-aware filter and backward smoother trace, missing and hard observations, supported FFBS paths. Next: Batch Gaussian probability-law equivalence, distributional FFBS theorem, native RNG and streaming memory optimization.
 - **GE-025** — Sequential Gaussian site simulation retains every accepted exact site constraint. Next: Joint simulation distribution, approximate neighborhoods and external RNG law.
+- **GE-029** — Supported pathwise hard-observation simulation preserving prior affine constraints. Next: Conditional law for supplied random Gaussian draws, noisy observations and structured sampling performance.
+- **GE-030** — Exact finite categorical field-bank conditioning and inverse-CDF draws. Next: Field-bank construction, training-image generalization, sequential neighborhoods and stochastic RNG law.
 
 ## Kernels
 
@@ -124,7 +130,7 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R02-06 — spectral mixture and nonstationary kernels
 
-**Status:** `partial_L2`. **Scopes:** KE-007, KE-005, KE-009, KE-013, KE-014, KE-015, KE-016.
+**Status:** `partial_L2`. **Scopes:** KE-007, KE-005, KE-009, KE-013, KE-014, KE-015, KE-016, KE-022.
 
 - **KE-007** — cosine, periodic RBF and spectral component PSD. Next: Certified trigonometric reference evaluation, spectral fitting and rational quadratic kernels.
 - **KE-005** — rank-one envelopes, convergent kernel series, entrywise exponential and RBF PSD. Next: Native kernel matrix rounding, Matern PSD, other kernel families.
@@ -133,22 +139,25 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 - **KE-014** — Nonstationary change-point covariance from gated independent kernels. Next: Specific smooth gating functions, fitting and differentiation.
 - **KE-015** — Finite nonnegative spectral/additive mixtures, coordinate-wise products and separable kernels. Next: Structured solver detection, general anisotropic spectral mixtures and native assembly.
 - **KE-016** — Supplied paired spectral features, exact real cosine mode, finite nonnegative spectral mixture. Next: Certified trigonometric evaluation and approximation bounds for spectral quadrature/RFF.
+- **KE-022** — Input-dependent multi-output covariance with independent latent kernels. Next: General cross-latent covariance and operator-valued/differentiated kernels; native evaluations.
 
 ### R02-07 — anisotropic and operator-valued kernels
 
-**Status:** `partial_L2`. **Scopes:** KE-001, KE-004, KE-005, KE-015.
+**Status:** `partial_L2`. **Scopes:** KE-001, KE-004, KE-005, KE-015, KE-022.
 
 - **KE-001** — valid feature kernels, sums, scaling, pullback and real products. Next: Validity of specific stationary and spectral kernel families.
 - **KE-004** — finite-feature multi-output kernel validity. Next: General operator-valued kernels and multi-output likelihood.
 - **KE-005** — rank-one envelopes, convergent kernel series, entrywise exponential and RBF PSD. Next: Native kernel matrix rounding, Matern PSD, other kernel families.
 - **KE-015** — Finite nonnegative spectral/additive mixtures, coordinate-wise products and separable kernels. Next: Structured solver detection, general anisotropic spectral mixtures and native assembly.
+- **KE-022** — Input-dependent multi-output covariance with independent latent kernels. Next: General cross-latent covariance and operator-valued/differentiated kernels; native evaluations.
 
 ### R02-08 — derivative and integrated observation kernels
 
-**Status:** `partial_L2`. **Scopes:** KE-008, GE-017.
+**Status:** `partial_L2`. **Scopes:** KE-008, GE-017, KE-023.
 
 - **KE-008** — finite linear observation Gram PSD, composition and cross covariance symmetry. Next: Continuous derivatives and integrals with approximation error.
 - **GE-017** — Finite Hermite feature interpolation and generalized kernel side constraints. Next: Analytic derivative kernels including radial RBF mixed derivatives, conditional positive definiteness.
+- **KE-023** — Normalized finite block quadrature and entrywise covariance error bounds. Next: Continuous quadrature and geometry discretization error; native integration.
 
 ## State-space/filtering
 
@@ -351,7 +360,7 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-02 — ordinary/universal constrained BLUP variance
 
-**Status:** `reference_L2`. **Scopes:** KR-002, KR-003, LA-030, GA-010.
+**Status:** `reference_L2`. **Scopes:** KR-002, KR-003, LA-030, GA-010, GE-027.
 
 The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
 
@@ -359,29 +368,44 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 - **KR-003** — Rank-aware ordinary/universal constrained BLUP and kriging variance. Next: Solver completeness and native numeric tolerance/error; intrinsic generalized covariance and statistical estimation assumptions.
 - **LA-030** — Checked rectangular Moore-Penrose inverse and minimum-norm least squares. Next: Prove rank-solver totality for consistent systems; stable rank-revealing numerical factorization.
 - **GA-010** — Canonical supported degenerate conditioning with Moore-Penrose inverse. Next: Conditional measure and support/disintegration law; rank-solver totality and floating-point stability.
+- **GE-027** — Finite multi-target co-kriging with general drift and Loewner-optimal error covariance. Next: Acceptance for compatible systems, uncertain drift design, continuous support integration and native accuracy.
 
 ### R05-03 — co-kriging and block kriging
 
-**Status:** `partial_L2`. **Scopes:** KE-004, PN-001, IO-010, KE-008.
+**Status:** `reference_L2`. **Scopes:** KE-004, PN-001, IO-010, KE-008, GE-027, KE-023, KE-022.
+
+The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
+
+**Completion boundary:** Finite exact reference only: multi-output latent covariance, normalized finite block operators with entrywise error propagation, joint multi-target kriging with arbitrary supplied drift and Loewner-optimal error covariance for successful checked solves. Continuous block integration, solver totality, joint field laws and native numerical accuracy remain separate.
 
 - **KE-004** — finite-feature multi-output kernel validity. Next: General operator-valued kernels and multi-output likelihood.
 - **PN-001** — quadrature with supplied kernel integrals and finite block observations. Next: Integral existence, derivation and approximation bounds; inverse problems and probabilistic ODE/PDE.
 - **IO-010** — finite normalized observation weights, composition and covariance. Next: Continuous change-of-support integration and quadrature error.
 - **KE-008** — finite linear observation Gram PSD, composition and cross covariance symmetry. Next: Continuous derivatives and integrals with approximation error.
+- **GE-027** — Finite multi-target co-kriging with general drift and Loewner-optimal error covariance. Next: Acceptance for compatible systems, uncertain drift design, continuous support integration and native accuracy.
+- **KE-023** — Normalized finite block quadrature and entrywise covariance error bounds. Next: Continuous quadrature and geometry discretization error; native integration.
+- **KE-022** — Input-dependent multi-output covariance with independent latent kernels. Next: General cross-latent covariance and operator-valued/differentiated kernels; native evaluations.
 
 ### R05-04 — variogram validity and fitting
 
-**Status:** `partial_L2`. **Scopes:** KE-003.
+**Status:** `partial_L2`. **Scopes:** KE-003, GE-028, GE-026.
 
 - **KE-003** — semivariogram identities and conditional negative definiteness for covariance-derived variograms. Next: General intrinsic variograms and estimation.
+- **GE-028** — Finite empirical semivariogram bins and globally optimal nonnegative sill for a supplied shape. Next: Joint range/shape and anisotropy optimization, robust fitting, statistical accuracy.
+- **GE-026** — Finite ordinary intrinsic kriging directly on CND semivariograms. Next: Higher-order intrinsic random functions/generalized drift, CND certification, totality and continuum law.
 
 ### R05-05 — intrinsic kriging
 
-**Status:** `partial_L2`. **Scopes:** KR-002, PR-002, KR-003.
+**Status:** `reference_L2`. **Scopes:** KR-002, PR-002, KR-003, GE-026.
+
+The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
+
+**Completion boundary:** Finite ordinary intrinsic kriging reference: direct CND semivariogram KKT solve with sum-one constraint, optimality on zero-sum contrasts and joint-CND nonnegative error. Higher-order generalized intrinsic drift, intrinsic process construction, totality and native stability remain open.
 
 - **KR-002** — ordinary/universal drift constraints and constrained BLUP optimality for successful KKT solves. Next: Full-rank and singular acceptance, variance formula, law equivalence and intrinsic kriging.
 - **PR-002** — intrinsic precision constraint specification and checked constrained quadratic mode. Next: Null-space rank/propriety conditions, intrinsic laws and generalized covariance.
 - **KR-003** — Rank-aware ordinary/universal constrained BLUP and kriging variance. Next: Solver completeness and native numeric tolerance/error; intrinsic generalized covariance and statistical estimation assumptions.
+- **GE-026** — Finite ordinary intrinsic kriging directly on CND semivariograms. Next: Higher-order intrinsic random functions/generalized drift, CND certification, totality and continuum law.
 
 ### R05-06 — CAR/ICAR/SAR/BYM2
 
@@ -393,26 +417,31 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-07 — anisotropic and nonstationary fields
 
-**Status:** `partial_L2`. **Scopes:** KE-005, KE-007.
+**Status:** `partial_L2`. **Scopes:** KE-005, KE-007, KE-022.
 
 - **KE-005** — rank-one envelopes, convergent kernel series, entrywise exponential and RBF PSD. Next: Native kernel matrix rounding, Matern PSD, other kernel families.
 - **KE-007** — cosine, periodic RBF and spectral component PSD. Next: Certified trigonometric reference evaluation, spectral fitting and rational quadratic kernels.
+- **KE-022** — Input-dependent multi-output covariance with independent latent kernels. Next: General cross-latent covariance and operator-valued/differentiated kernels; native evaluations.
 
 ### R05-08 — conditional field simulation
 
-**Status:** `partial_L2`. **Scopes:** GP-003, GP-004, GP-005, GE-018, GE-025.
+**Status:** `partial_L2`. **Scopes:** GP-003, GP-004, GP-005, GE-018, GE-025, GE-029, GE-030.
 
 - **GP-003** — pathwise conditional simulation update. Next: Correct joint prior draws, RNG semantics, conditional law theorem.
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
 - **GE-018** — Sequential Gaussian site simulation with supplied innovations and checked rational square roots. Next: Joint simulation distribution, RNG law and approximate local neighborhoods; preservation of accepted constraints in GE-025.
 - **GE-025** — Sequential Gaussian site simulation retains every accepted exact site constraint. Next: Joint simulation distribution, approximate neighborhoods and external RNG law.
+- **GE-029** — Supported pathwise hard-observation simulation preserving prior affine constraints. Next: Conditional law for supplied random Gaussian draws, noisy observations and structured sampling performance.
+- **GE-030** — Exact finite categorical field-bank conditioning and inverse-CDF draws. Next: Field-bank construction, training-image generalization, sequential neighborhoods and stochastic RNG law.
 
 ### R05-09 — multivariate, compositional and transformed fields
 
-**Status:** `partial_L2`. **Scopes:** GF-020.
+**Status:** `partial_L2`. **Scopes:** GF-020, KE-022, GE-027.
 
 - **GF-020** — Finite categorical threshold counts and compositional normalization. Next: Plurigaussian, indicator simulation, log-ratio and posterior laws.
+- **KE-022** — Input-dependent multi-output covariance with independent latent kernels. Next: General cross-latent covariance and operator-valued/differentiated kernels; native evaluations.
+- **GE-027** — Finite multi-target co-kriging with general drift and Loewner-optimal error covariance. Next: Acceptance for compatible systems, uncertain drift design, continuous support integration and native accuracy.
 
 ### R05-10 — manifold and graph fields
 
@@ -435,20 +464,22 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-13 — Matheron pathwise conditioning and efficient conditional draws
 
-**Status:** `partial_L2`. **Scopes:** GP-004, GP-005, GA-008, GA-009, GA-010.
+**Status:** `partial_L2`. **Scopes:** GP-004, GP-005, GA-008, GA-009, GA-010, GE-029.
 
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
 - **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel and rank-solver completeness; pseudoinverse construction and conditional support equivalence now covered by GA-010.
 - **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
 - **GA-010** — Canonical supported degenerate conditioning with Moore-Penrose inverse. Next: Conditional measure and support/disintegration law; rank-solver totality and floating-point stability.
+- **GE-029** — Supported pathwise hard-observation simulation preserving prior affine constraints. Next: Conditional law for supplied random Gaussian draws, noisy observations and structured sampling performance.
 
 ### R05-14 — sequential Gaussian and direct sequential simulation
 
-**Status:** `partial_L2`. **Scopes:** GE-018, GE-025.
+**Status:** `partial_L2`. **Scopes:** GE-018, GE-025, GE-029.
 
 - **GE-018** — Sequential Gaussian site simulation with supplied innovations and checked rational square roots. Next: Joint simulation distribution, RNG law and approximate local neighborhoods; preservation of accepted constraints in GE-025.
 - **GE-025** — Sequential Gaussian site simulation retains every accepted exact site constraint. Next: Joint simulation distribution, approximate neighborhoods and external RNG law.
+- **GE-029** — Supported pathwise hard-observation simulation preserving prior affine constraints. Next: Conditional law for supplied random Gaussian draws, noisy observations and structured sampling performance.
 
 ### R05-15 — turning bands simulation
 
@@ -458,20 +489,22 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-16 — truncated and plurigaussian categorical fields
 
-**Status:** `partial_L2`. **Scopes:** GF-020, GE-019, GE-022.
+**Status:** `partial_L2`. **Scopes:** GF-020, GE-019, GE-022, GE-030.
 
 - **GF-020** — Finite categorical threshold counts and compositional normalization. Next: Plurigaussian, indicator simulation, log-ratio and posterior laws.
 - **GE-019** — Finite categorical inverse-CDF selection, plurigaussian threshold map and sequential conditional simulation. Next: Normalized finite CDF totality supplied by GE-022; sampling distribution, indicator kriging provider and Gaussian latent field law remain.
 - **GE-022** — Total normalized finite inverse-CDF selection. Next: Uniform RNG correspondence and conditional categorical field law.
+- **GE-030** — Exact finite categorical field-bank conditioning and inverse-CDF draws. Next: Field-bank construction, training-image generalization, sequential neighborhoods and stochastic RNG law.
 
 ### R05-17 — sequential indicator simulation
 
-**Status:** `partial_L2`. **Scopes:** GF-020, GE-019, GE-020, GE-022.
+**Status:** `partial_L2`. **Scopes:** GF-020, GE-019, GE-020, GE-022, GE-030.
 
 - **GF-020** — Finite categorical threshold counts and compositional normalization. Next: Plurigaussian, indicator simulation, log-ratio and posterior laws.
 - **GE-019** — Finite categorical inverse-CDF selection, plurigaussian threshold map and sequential conditional simulation. Next: Normalized finite CDF totality supplied by GE-022; sampling distribution, indicator kriging provider and Gaussian latent field law remain.
 - **GE-020** — Finite training-pattern conditional masses and supported categorical draws. Next: Neighborhood extraction, training-image traversal, pattern backoff and full simulation law.
 - **GE-022** — Total normalized finite inverse-CDF selection. Next: Uniform RNG correspondence and conditional categorical field law.
+- **GE-030** — Exact finite categorical field-bank conditioning and inverse-CDF draws. Next: Field-bank construction, training-image generalization, sequential neighborhoods and stochastic RNG law.
 
 ### R05-18 — Gaussian anamorphosis and normal-score transform
 
@@ -481,9 +514,10 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-19 — change-of-support and block integration error
 
-**Status:** `partial_L2`. **Scopes:** KE-008.
+**Status:** `partial_L2`. **Scopes:** KE-008, KE-023.
 
 - **KE-008** — finite linear observation Gram PSD, composition and cross covariance symmetry. Next: Continuous derivatives and integrals with approximation error.
+- **KE-023** — Normalized finite block quadrature and entrywise covariance error bounds. Next: Continuous quadrature and geometry discretization error; native integration.
 
 ### R05-20 — barrier and discontinuous spatial covariance
 
@@ -499,10 +533,11 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-22 — multiple-point statistics
 
-**Status:** `partial_L2`. **Scopes:** GE-020, GE-022.
+**Status:** `partial_L2`. **Scopes:** GE-020, GE-022, GE-030.
 
 - **GE-020** — Finite training-pattern conditional masses and supported categorical draws. Next: Neighborhood extraction, training-image traversal, pattern backoff and full simulation law.
 - **GE-022** — Total normalized finite inverse-CDF selection. Next: Uniform RNG correspondence and conditional categorical field law.
+- **GE-030** — Exact finite categorical field-bank conditioning and inverse-CDF draws. Next: Field-bank construction, training-image generalization, sequential neighborhoods and stochastic RNG law.
 
 ### R05-23 — extreme-value random fields
 
@@ -518,9 +553,10 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-25 — dual co-kriging and Hermite radial basis interpolation
 
-**Status:** `partial_L2`. **Scopes:** GE-017.
+**Status:** `partial_L2`. **Scopes:** GE-017, GE-027.
 
 - **GE-017** — Finite Hermite feature interpolation and generalized kernel side constraints. Next: Analytic derivative kernels including radial RBF mixed derivatives, conditional positive definiteness.
+- **GE-027** — Finite multi-target co-kriging with general drift and Loewner-optimal error covariance. Next: Acceptance for compatible systems, uncertain drift design, continuous support integration and native accuracy.
 
 ### R05-26 — metric-graph Matern and manifold domains
 
@@ -590,7 +626,7 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-08 — inducing FITC/VFE/SVGP
 
-**Status:** `partial_L2`. **Scopes:** AP-001, GP-024, GP-026, GP-027, GP-032, GP-033.
+**Status:** `partial_L2`. **Scopes:** AP-001, GP-024, GP-026, GP-027, GP-032, GP-033, GP-034.
 
 - **AP-001** — finite basis covariance and inducing decomposition identity. Next: Residual PSD, approximation bounds, HSGP, FITC/VFE/SVGP objectives and gradients.
 - **GP-024** — FITC residual diagonal and Gaussian VFE trace component. Next: Full VFE/SVGP objective, residual PSD from inducing law, variational gradients.
@@ -598,6 +634,7 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 - **GP-027** — Checked Gaussian variational mean normal equations. Next: GP-032/033 supply finite canonical posterior mean/covariance optimum and additive statistics; link objectives, general likelihood and stochastic online updates.
 - **GP-032** — Additive Gaussian linear-site sufficient statistics and exact posterior mean optimization. Next: Probabilistic inducing-site bridge, stochastic minibatch and general-likelihood objectives, native precision evaluation.
 - **GP-033** — Finite Gaussian mean and covariance objective optimum via trace-logdet gap. Next: Derive probability-law ELBO integration and connect existing ELBO statistics, prove certificate completeness and gradients; certified log evaluation.
+- **GP-034** — Rank-aware inducing decomposition with singular inducing blocks and FITC. Next: Global acceptance of rank solve, VFE/ELBO probability law and approximation/conditioning bounds.
 
 ### R06-09 — HSGP/KL and random Fourier features
 
@@ -614,17 +651,20 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-11 — Vecchia/NNGP complete factors
 
-**Status:** `reference_L2`. **Scopes:** AP-003.
+**Status:** `reference_L2`. **Scopes:** AP-003, GP-035.
 
 The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
 
-- **AP-003** — complete ordered Vecchia factor with masked predecessors and PSD precision. Next: Normalized law, approximation error and sparse computational representation.
+- **AP-003** — complete ordered Vecchia factor with masked predecessors and PSD precision. Next: GP-035 now proves full-predecessor diagonalization and exact reconstruction for accepted factors; prove acceptance/totality, truncation error and native sparse complexity.
+- **GP-035** — Full predecessor factor diagonalizes original covariance and reconstructs it exactly. Next: Prove factor/inverse acceptance for all admissible SPD inputs, truncation errors, sparse native implementation.
 
 ### R06-12 — hybrid Vecchia inducing
 
-**Status:** `partial_L2`. **Scopes:** GP-029.
+**Status:** `partial_L2`. **Scopes:** GP-029, GP-034, GP-035.
 
 - **GP-029** — Low-rank inducing covariance plus Vecchia residual. Next: Hybrid training and posterior factorized solve.
+- **GP-034** — Rank-aware inducing decomposition with singular inducing blocks and FITC. Next: Global acceptance of rank solve, VFE/ELBO probability law and approximation/conditioning bounds.
+- **GP-035** — Full predecessor factor diagonalizes original covariance and reconstructs it exactly. Next: Prove factor/inverse acceptance for all admissible SPD inputs, truncation errors, sparse native implementation.
 
 ### R06-13 — tapering
 
@@ -716,11 +756,13 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-24 — online variational conditioning
 
-**Status:** `partial_L2`. **Scopes:** GP-028, GP-032, GP-033.
+**Status:** `partial_L2`. **Scopes:** GP-028, GP-032, GP-033, GP-034, KE-024.
 
 - **GP-028** — Fixed-feature canonical Gaussian batch assimilation. Next: Online feature adaptation, forgetting, variational objective and non-Gaussian updates.
 - **GP-032** — Additive Gaussian linear-site sufficient statistics and exact posterior mean optimization. Next: Probabilistic inducing-site bridge, stochastic minibatch and general-likelihood objectives, native precision evaluation.
 - **GP-033** — Finite Gaussian mean and covariance objective optimum via trace-logdet gap. Next: Derive probability-law ELBO integration and connect existing ELBO statistics, prove certificate completeness and gradients; certified log evaluation.
+- **GP-034** — Rank-aware inducing decomposition with singular inducing blocks and FITC. Next: Global acceptance of rank solve, VFE/ELBO probability law and approximation/conditioning bounds.
+- **KE-024** — Posterior kernel valid on arbitrary finite query sets. Next: Rank-aware global posterior kernel, conditional probability law, numerical evaluation.
 
 ### R06-25 — LatticeKrig and fixed-rank multiresolution models
 
@@ -730,10 +772,12 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-26 — constrained Gaussian processes and truncated conditioning
 
-**Status:** `partial_L2`. **Scopes:** GE-016, KE-020.
+**Status:** `partial_L2`. **Scopes:** GE-016, KE-020, GE-029, KE-024.
 
 - **GE-016** — Inequality-constrained finite field mode with checked KKT certificate. Next: Active-set solver completeness, truncated Gaussian conditioning and nonlinear constraints.
 - **KE-020** — Finite null-space physics-constrained covariance. Next: Construct basis for differential operators and prove continuum constraint/approximation.
+- **GE-029** — Supported pathwise hard-observation simulation preserving prior affine constraints. Next: Conditional law for supplied random Gaussian draws, noisy observations and structured sampling performance.
+- **KE-024** — Posterior kernel valid on arbitrary finite query sets. Next: Rank-aware global posterior kernel, conditional probability law, numerical evaluation.
 
 ### R06-27 — changepoint GP kernels
 
@@ -745,9 +789,10 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-28 — multi-fidelity and uncertain-input GP models
 
-**Status:** `partial_L2`. **Scopes:** KE-019.
+**Status:** `partial_L2`. **Scopes:** KE-019, KE-022.
 
 - **KE-019** — Two-fidelity independent discrepancy covariance kernel. Next: Multiple fidelities, uncertain-input integration and inference.
+- **KE-022** — Input-dependent multi-output covariance with independent latent kernels. Next: General cross-latent covariance and operator-valued/differentiated kernels; native evaluations.
 
 ## Stochastic processes
 
@@ -947,9 +992,10 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R10-04 — multi-output/warped/deep GP
 
-**Status:** `partial_L2`. **Scopes:** KE-004.
+**Status:** `partial_L2`. **Scopes:** KE-004, KE-022.
 
 - **KE-004** — finite-feature multi-output kernel validity. Next: General operator-valued kernels and multi-output likelihood.
+- **KE-022** — Input-dependent multi-output covariance with independent latent kernels. Next: General cross-latent covariance and operator-valued/differentiated kernels; native evaluations.
 
 ### R10-05 — structured model provider to AxiomInfer
 

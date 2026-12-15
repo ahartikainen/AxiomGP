@@ -142,3 +142,13 @@ import AxiomGP.Solvers.Lanczos
 import AxiomGP.Structured.PivotedFactor
 import AxiomGP.Structured.SparseLDL
 import AxiomGP.Structured.TraceSplit
+import AxiomGP.Approximation.SupportedInducing
+import AxiomGP.Approximation.VecchiaExact
+import AxiomGP.Geostatistics.FieldBank
+import AxiomGP.Geostatistics.HardDraw
+import AxiomGP.Geostatistics.Intrinsic
+import AxiomGP.Geostatistics.JointKriging
+import AxiomGP.Geostatistics.VariogramFit
+import AxiomGP.Kernels.BlockSupport
+import AxiomGP.Kernels.Coregionalization
+import AxiomGP.Kernels.Posterior

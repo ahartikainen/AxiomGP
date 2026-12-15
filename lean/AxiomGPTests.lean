@@ -8,3 +8,13 @@ import AxiomGPTests.Campaign0027
 import AxiomGPTests.Campaign0028
 import AxiomGPTests.Campaign0029
 import AxiomGPTests.Campaign0029Variational
+import AxiomGPTests.Campaign0030BlockSupport
+import AxiomGPTests.Campaign0030Coregionalization
+import AxiomGPTests.Campaign0030FieldBank
+import AxiomGPTests.Campaign0030HardDraw
+import AxiomGPTests.Campaign0030Inducing
+import AxiomGPTests.Campaign0030Intrinsic
+import AxiomGPTests.Campaign0030Joint
+import AxiomGPTests.Campaign0030Posterior
+import AxiomGPTests.Campaign0030Variogram
+import AxiomGPTests.Campaign0030Vecchia

@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "round": "0029",
-  "scope": "Lean finite reference L2 closure: structured linear solves, selected sparse inversion and Gaussian variational objectives; broader algorithm completeness and native guarantees remain explicit.",
+  "round": "0030",
+  "scope": "Lean finite reference L2 closure: multi-output and posterior kernels, block support, rank-aware inducing and exact Vecchia factors, intrinsic and joint kriging, and conditional field simulation. Continuous laws, approximation accuracy and native guarantees remain explicit.",
   "algorithms": [
     {
       "id": "LA-001",
@@ -892,7 +892,7 @@
         "AxiomGP.Approximation.Vecchia.fit_precision_psd"
       ],
       "assumptions": "Accepted rows with strictly positive conditional variance.",
-      "next": "Normalized law, approximation error and sparse computational representation."
+      "next": "GP-035 now proves full-predecessor diagonalization and exact reconstruction for accepted factors; prove acceptance/totality, truncation error and native sparse complexity."
     },
     {
       "id": "PS-004",
@@ -4101,6 +4101,253 @@
       ],
       "assumptions": "PSD input and successful finite budget/trace stopping checks.",
       "next": "Prove full-rank completion and spectral/trace convergence; structured preconditioner construction and native complexity."
+    },
+    {
+      "id": "KE-022",
+      "family": "kernel",
+      "scope": "Input-dependent multi-output covariance with independent latent kernels",
+      "level": "L2",
+      "modules": [
+        "Kernels/Coregionalization"
+      ],
+      "definitions": [
+        "Kernels.Coregionalization.model",
+        "Kernels.Coregionalization.weighted"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.Coregionalization.weighted_valid",
+        "AxiomGP.Kernels.Coregionalization.latentSum_valid",
+        "AxiomGP.Kernels.Coregionalization.model_valid",
+        "AxiomGP.Kernels.Coregionalization.model_diagonal",
+        "AxiomGP.Kernels.Coregionalization.model_zeroLoading",
+        "AxiomGP.Kernels.Coregionalization.model_commonKernel"
+      ],
+      "assumptions": "Valid constituent kernels; arbitrary finite signed loadings and input warp.",
+      "next": "General cross-latent covariance and operator-valued/differentiated kernels; native evaluations."
+    },
+    {
+      "id": "KE-023",
+      "family": "kernel",
+      "scope": "Normalized finite block quadrature and entrywise covariance error bounds",
+      "level": "L2",
+      "modules": [
+        "Kernels/BlockSupport"
+      ],
+      "definitions": [
+        "Kernels.BlockSupport.checkedBlock",
+        "Kernels.BlockSupport.average",
+        "Kernels.BlockSupport.cross"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.BlockSupport.average_constant",
+        "AxiomGP.Kernels.BlockSupport.average_bounds",
+        "AxiomGP.Kernels.BlockSupport.cross_bounds",
+        "AxiomGP.Kernels.BlockSupport.cross_sub",
+        "AxiomGP.Kernels.BlockSupport.cross_error",
+        "AxiomGP.Kernels.BlockSupport.blockGram_entry",
+        "AxiomGP.Kernels.BlockSupport.blockGram_error",
+        "AxiomGP.Kernels.BlockSupport.checkedBlock_psd"
+      ],
+      "assumptions": "Nonnegative normalized quadrature weights and PSD input for output PSD; supplied pointwise covariance error for error bound.",
+      "next": "Continuous quadrature and geometry discretization error; native integration."
+    },
+    {
+      "id": "KE-024",
+      "family": "kernel",
+      "scope": "Posterior kernel valid on arbitrary finite query sets",
+      "level": "L2",
+      "modules": [
+        "Kernels/Posterior"
+      ],
+      "definitions": [
+        "Kernels.Posterior.prepare",
+        "Kernels.Posterior.covariance"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.Posterior.gain_matrix",
+        "AxiomGP.Kernels.Posterior.prepare_sound",
+        "AxiomGP.Kernels.Posterior.joint_psd",
+        "AxiomGP.Kernels.Posterior.covariance_gram",
+        "AxiomGP.Kernels.Posterior.covariance_valid",
+        "AxiomGP.Kernels.Posterior.prepare_valid",
+        "AxiomGP.Kernels.Posterior.prepare_interpolates"
+      ],
+      "assumptions": "Valid prior kernel, PSD observation noise and accepted two-sided innovation inverse.",
+      "next": "Rank-aware global posterior kernel, conditional probability law, numerical evaluation."
+    },
+    {
+      "id": "GP-034",
+      "family": "GP approximation",
+      "scope": "Rank-aware inducing decomposition with singular inducing blocks and FITC",
+      "level": "L2",
+      "modules": [
+        "Approximation/SupportedInducing"
+      ],
+      "definitions": [
+        "Approximation.SupportedInducing.split",
+        "Approximation.SupportedInducing.fitc"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.SupportedInducing.split_sound",
+        "AxiomGP.Approximation.SupportedInducing.fitc_psd",
+        "AxiomGP.Approximation.SupportedInducing.fitc_marginal",
+        "AxiomGP.Approximation.SupportedInducing.fitc_cross",
+        "AxiomGP.Approximation.SupportedInducing.residual_trace_nonnegative"
+      ],
+      "assumptions": "Certified joint PSD and accepted compatible solve; nonnegative observation noise for FITC PSD.",
+      "next": "Global acceptance of rank solve, VFE/ELBO probability law and approximation/conditioning bounds."
+    },
+    {
+      "id": "GP-035",
+      "family": "GP approximation",
+      "scope": "Full predecessor factor diagonalizes original covariance and reconstructs it exactly",
+      "level": "L2",
+      "modules": [
+        "Approximation/VecchiaExact"
+      ],
+      "definitions": [
+        "Approximation.Vecchia.fit",
+        "Approximation.Vecchia.fullMask",
+        "Approximation.Vecchia.covariance"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.Vecchia.fitRow_variance",
+        "AxiomGP.Approximation.Vecchia.fit_representation",
+        "AxiomGP.Approximation.Vecchia.full_inactive",
+        "AxiomGP.Approximation.Vecchia.full_row_equation",
+        "AxiomGP.Approximation.Vecchia.full_row_cross",
+        "AxiomGP.Approximation.Vecchia.full_residual",
+        "AxiomGP.Approximation.Vecchia.full_lower_zero",
+        "AxiomGP.Approximation.Vecchia.full_diagonal",
+        "AxiomGP.Approximation.Vecchia.full_factor_diagonalizes",
+        "AxiomGP.Approximation.Vecchia.covariance_sound",
+        "AxiomGP.Approximation.Vecchia.covariance_full_exact"
+      ],
+      "assumptions": "Successful fit with positive conditional variances, symmetric covariance; accepted inverse of residual operator.",
+      "next": "Prove factor/inverse acceptance for all admissible SPD inputs, truncation errors, sparse native implementation."
+    },
+    {
+      "id": "GE-026",
+      "family": "geostatistics",
+      "scope": "Finite ordinary intrinsic kriging directly on CND semivariograms",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/Intrinsic"
+      ],
+      "definitions": [
+        "Geostatistics.Intrinsic.fit",
+        "Geostatistics.Intrinsic.error",
+        "Geostatistics.Intrinsic.CND"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Intrinsic.objective_eq",
+        "AxiomGP.Geostatistics.Intrinsic.fit_sum",
+        "AxiomGP.Geostatistics.Intrinsic.fit_optimal",
+        "AxiomGP.Geostatistics.Intrinsic.error_nonnegative",
+        "AxiomGP.Geostatistics.Intrinsic.covariance_cnd"
+      ],
+      "assumptions": "Accepted rank-aware KKT solve, CND for optimality; joint CND for nonnegative error.",
+      "next": "Higher-order intrinsic random functions/generalized drift, CND certification, totality and continuum law."
+    },
+    {
+      "id": "GE-027",
+      "family": "geostatistics",
+      "scope": "Finite multi-target co-kriging with general drift and Loewner-optimal error covariance",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/JointKriging"
+      ],
+      "definitions": [
+        "Geostatistics.JointKriging.fit",
+        "Geostatistics.JointKriging.predict",
+        "Geostatistics.JointKriging.errorCov"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.JointKriging.fit_rows",
+        "AxiomGP.Geostatistics.JointKriging.fit_drift",
+        "AxiomGP.Geostatistics.JointKriging.fit_normal",
+        "AxiomGP.Geostatistics.JointKriging.reproduce_drift",
+        "AxiomGP.Geostatistics.JointKriging.errorCov_residual",
+        "AxiomGP.Geostatistics.JointKriging.errorCov_psd",
+        "AxiomGP.Geostatistics.JointKriging.errorCov_minimum"
+      ],
+      "assumptions": "Accepted row KKT solves; joint PSD for nonnegative covariance; competing predictors reproduce target drift.",
+      "next": "Acceptance for compatible systems, uncertain drift design, continuous support integration and native accuracy."
+    },
+    {
+      "id": "GE-028",
+      "family": "geostatistics",
+      "scope": "Finite empirical semivariogram bins and globally optimal nonnegative sill for a supplied shape",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/VariogramFit"
+      ],
+      "definitions": [
+        "Geostatistics.VariogramFit.bin",
+        "Geostatistics.VariogramFit.fit",
+        "Geostatistics.VariogramFit.loss"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.VariogramFit.pairValue_nonnegative",
+        "AxiomGP.Geostatistics.VariogramFit.pairValue_symm",
+        "AxiomGP.Geostatistics.VariogramFit.bin_nonnegative",
+        "AxiomGP.Geostatistics.VariogramFit.loss_expansion",
+        "AxiomGP.Geostatistics.VariogramFit.fit_sound",
+        "AxiomGP.Geostatistics.VariogramFit.fit_optimal",
+        "AxiomGP.Geostatistics.VariogramFit.scaled_cnd"
+      ],
+      "assumptions": "Nonnegative weights and positive weighted shape norm; CND shape for validity under scaling.",
+      "next": "Joint range/shape and anisotropy optimization, robust fitting, statistical accuracy."
+    },
+    {
+      "id": "GE-029",
+      "family": "geostatistics",
+      "scope": "Supported pathwise hard-observation simulation preserving prior affine constraints",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/HardDraw"
+      ],
+      "definitions": [
+        "Geostatistics.HardDraw.sample",
+        "Geostatistics.HardDraw.operator"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.HardDraw.sample_residual",
+        "AxiomGP.Geostatistics.HardDraw.sample_satisfies",
+        "AxiomGP.Geostatistics.HardDraw.sample_retains",
+        "AxiomGP.Geostatistics.HardDraw.sample_in_posterior_support"
+      ],
+      "assumptions": "Accepted supported Gaussian conditioning and supplied prior draw in affine covariance support; consistent observations.",
+      "next": "Conditional law for supplied random Gaussian draws, noisy observations and structured sampling performance."
+    },
+    {
+      "id": "GE-030",
+      "family": "geostatistics",
+      "scope": "Exact finite categorical field-bank conditioning and inverse-CDF draws",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/FieldBank"
+      ],
+      "definitions": [
+        "Geostatistics.FieldBank.condition",
+        "Geostatistics.FieldBank.evidence",
+        "Geostatistics.FieldBank.draw"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.FieldBank.condition_positive",
+        "AxiomGP.Geostatistics.FieldBank.condition_mass",
+        "AxiomGP.Geostatistics.FieldBank.condition_formula",
+        "AxiomGP.Geostatistics.FieldBank.condition_support",
+        "AxiomGP.Geostatistics.FieldBank.indicator_intersection",
+        "AxiomGP.Geostatistics.FieldBank.evidence_intersection",
+        "AxiomGP.Geostatistics.FieldBank.condition_compose",
+        "AxiomGP.Geostatistics.FieldBank.cdf_increment",
+        "AxiomGP.Geostatistics.FieldBank.choose_positive",
+        "AxiomGP.Geostatistics.FieldBank.draw_hard",
+        "AxiomGP.Geostatistics.FieldBank.draw_total"
+      ],
+      "assumptions": "Normalized nonnegative field-bank prior, positive evidence, supplied uniform in [0,1).",
+      "next": "Field-bank construction, training-image generalization, sequential neighborhoods and stochastic RNG law."
     }
   ]
 }
