@@ -36,7 +36,7 @@ def main():
         for rel in ['benchmarks/registry.json', 'verification/delivery.json']:
             if (ROOT / rel).is_file():
                 z.write(ROOT / rel, 'manifests/' + rel)
-        for rel in ['docs/progress.svg', 'docs/progress.html']:
+        for rel in ['docs/progress.svg', 'docs/progress.html', 'docs/l2-closure.md']:
             if (ROOT / rel).is_file():
                 z.write(ROOT / rel, 'progress/' + Path(rel).name)
     print(a.out)

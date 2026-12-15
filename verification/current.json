@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "round": "0025",
-  "scope": "Lean reference campaign 0016-0025: variational statistics, structured covariance and inverse recurrences, vector energy elimination, certified transition intervals, field simulation, adaptive pathwise steps, shifted spatial operators, EP and collocation. Scoped structural claims only; no native or family-wide certification.",
+  "round": "0026",
+  "scope": "Lean reference L2 closure campaign: finite algorithm extensions with structural proofs; all broad family, continuum and native gaps remain explicit.",
   "algorithms": [
     {
       "id": "LA-001",
@@ -637,7 +637,7 @@
         "AxiomGP.SPDE.discrete_precision_psd"
       ],
       "assumptions": "",
-      "next": "Continuous weak forms, finite element meshes, Mat\u00e9rn SPDE convergence and fractional operators."
+      "next": "Continuous weak forms, finite element meshes, Matérn SPDE convergence and fractional operators."
     },
     {
       "id": "NG-001",
@@ -1913,7 +1913,7 @@
     {
       "id": "SS-022",
       "family": "state-space",
-      "scope": "Exact real OU and dimensionless Mat\u00e9rn 3/2 and 5/2 transitions with certified rational entrywise enclosures",
+      "scope": "Exact real OU and dimensionless Matérn 3/2 and 5/2 transitions with certified rational entrywise enclosures",
       "level": "L2",
       "modules": [
         "StateSpace/MaternTransitions",
@@ -1952,7 +1952,7 @@
         "AxiomGP.StateSpace.Stationary.Bounds.evaluate52_sound",
         "AxiomGP.StateSpace.Stationary.Bounds.evaluateOU_sound"
       ],
-      "assumptions": "Real stationary transition formulas; nonnegative rational variance and dimensionless time h with 2h \u2264 steps and positive enclosure step count. Entrywise bounds are not PSD certificates for selected midpoints.",
+      "assumptions": "Real stationary transition formulas; nonnegative rational variance and dimensionless time h with 2h ≤ steps and positive enclosure step count. Entrywise bounds are not PSD certificates for selected midpoints.",
       "next": "General physical-time conversion, tighter interval error tolerance and PSD-preserving native transition evaluation."
     },
     {
@@ -1997,7 +1997,7 @@
     {
       "id": "GP-025",
       "family": "GP approximation",
-      "scope": "Checked low-rank inverse update (Woodbury for A+UU\u1d40)",
+      "scope": "Checked low-rank inverse update (Woodbury for A+UUᵀ)",
       "level": "L2",
       "modules": [
         "Approximation/StructuredUpdates"
@@ -2423,7 +2423,7 @@
         "AxiomGP.Structured.semiSolve_residual"
       ],
       "assumptions": "Symmetric finite generator representation with exact rational entries. Solve may fail for singular matrix.",
-      "next": "Native prefix scans, fast triangular solve, and complexity guarantees."
+      "next": "Native prefix scans, generator solve completeness and complexity guarantees; see ST-004 for residual-checked substitution."
     },
     {
       "id": "ST-003",
@@ -2442,7 +2442,7 @@
         "AxiomGP.Structured.semiLDL_sound"
       ],
       "assumptions": "Positive pivots; every accepted factor independently checked against full covariance.",
-      "next": "Prove recurrence acceptance for all SPD inputs, fast stable factor solve and native complexity."
+      "next": "Prove recurrence acceptance for all SPD inputs and generator triangular recurrence equivalence (ST-004 supplies a residual-checked solve); native complexity and floating-point guarantees."
     },
     {
       "id": "KE-016",
@@ -2558,7 +2558,7 @@
         "AxiomGP.Geostatistics.Categorical.simulate_length"
       ],
       "assumptions": "Supplied normalized nonnegative finite conditional masses, uniforms in [0,1), and threshold/table inputs. Successful draws satisfy the selected CDF bin.",
-      "next": "Prove sampling distribution, normalized mass coverage, conditional indicator kriging provider and Gaussian latent field law."
+      "next": "Normalized finite CDF totality supplied by GE-022; sampling distribution, indicator kriging provider and Gaussian latent field law remain."
     },
     {
       "id": "SD-022",
@@ -2579,7 +2579,7 @@
         "AxiomGP.SDE.Adaptive.constant_split"
       ],
       "assumptions": "Caller supplies bridge innovation; positive time step, nonnegative tolerance; accepted trial uses squared local discrepancy.",
-      "next": "Recursive adaptive tree, stochastic bridge law and strong/weak convergence/error control."
+      "next": "Recursive reference supplied by SD-023; stochastic bridge law and strong/weak convergence/error control remain."
     },
     {
       "id": "PD-003",
@@ -2664,6 +2664,685 @@
       ],
       "assumptions": "PSD prior and supported linear constraints; singular observation covariance handled by rank-consistent solves.",
       "next": "ODE/PDE-specific bases/operators, probability-law semantics and continuum error."
+    },
+    {
+      "id": "GE-020",
+      "family": "geostatistics",
+      "scope": "Finite training-pattern conditional masses and supported categorical draws",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/Empirical"
+      ],
+      "definitions": [
+        "Geostatistics.Empirical.conditional",
+        "Geostatistics.Empirical.sample"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Empirical.conditional_simplex",
+        "AxiomGP.Geostatistics.Empirical.sample_supported"
+      ],
+      "assumptions": "Finite categorical pattern bank; matching patterns must have positive count; supplied uniform.",
+      "next": "Neighborhood extraction, training-image traversal, pattern backoff and full simulation law."
+    },
+    {
+      "id": "GE-021",
+      "family": "geostatistics",
+      "scope": "Finite excursion sets, maximum CDF and bounded categorical expectations",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/Empirical"
+      ],
+      "definitions": [
+        "Geostatistics.Empirical.excursion",
+        "Geostatistics.Empirical.eventMass",
+        "Geostatistics.Empirical.maximumCDF",
+        "Geostatistics.Empirical.categoricalExpectation"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Empirical.excursion_membership",
+        "AxiomGP.Geostatistics.Empirical.excursion_antitone",
+        "AxiomGP.Geostatistics.Empirical.eventMass_bounds",
+        "AxiomGP.Geostatistics.Empirical.maximumCDF_bounds",
+        "AxiomGP.Geostatistics.Empirical.categoricalExpectation_bounds"
+      ],
+      "assumptions": "Finite supplied scenarios with nonnegative normalized mass; bounded category values.",
+      "next": "Max-stable and random-closed-set constructions, field laws and disjunctive kriging predictor."
+    },
+    {
+      "id": "SP-018",
+      "family": "splines",
+      "scope": "Tensor-product partition and additive design action",
+      "level": "L2",
+      "modules": [
+        "Splines/TensorWavelet"
+      ],
+      "definitions": [
+        "Splines.TensorWavelet.tensor",
+        "Splines.TensorWavelet.additiveDesign"
+      ],
+      "theorems": [
+        "AxiomGP.Splines.TensorWavelet.tensor_mass",
+        "AxiomGP.Splines.TensorWavelet.tensor_partition",
+        "AxiomGP.Splines.TensorWavelet.tensor_nonnegative",
+        "AxiomGP.Splines.TensorWavelet.additiveDesign_apply"
+      ],
+      "assumptions": "Finite normalized nonnegative basis vectors; supplied finite design matrices.",
+      "next": "Tensor spline evaluation on grids, penalized additive fitting and random-effects GAMM."
+    },
+    {
+      "id": "SP-019",
+      "family": "splines",
+      "scope": "Exact Haar pair transform and one-level inverse",
+      "level": "L2",
+      "modules": [
+        "Splines/TensorWavelet"
+      ],
+      "definitions": [
+        "Splines.TensorWavelet.haar",
+        "Splines.TensorWavelet.haarLevel",
+        "Splines.TensorWavelet.unhaarLevel"
+      ],
+      "theorems": [
+        "AxiomGP.Splines.TensorWavelet.haar_inverse",
+        "AxiomGP.Splines.TensorWavelet.unhaar_inverse",
+        "AxiomGP.Splines.TensorWavelet.haar_energy",
+        "AxiomGP.Splines.TensorWavelet.haarLevel_inverse"
+      ],
+      "assumptions": "Rational pairs; one level and supplied pair arrangement.",
+      "next": "Recursive multilevel transform, boundary extension and wavelet regression."
+    },
+    {
+      "id": "SP-020",
+      "family": "splines",
+      "scope": "Finite thin-plate derivative penalty and checked penalized optimum",
+      "level": "L2",
+      "modules": [
+        "Splines/Curvature"
+      ],
+      "definitions": [
+        "Splines.Curvature.bending",
+        "Splines.Curvature.system",
+        "Splines.Curvature.fit"
+      ],
+      "theorems": [
+        "AxiomGP.Splines.Curvature.bending_psd",
+        "AxiomGP.Splines.Curvature.system_psd",
+        "AxiomGP.Splines.Curvature.fit_optimal"
+      ],
+      "assumptions": "Supplied finite derivative designs, PSD weights, nonnegative penalty; exact checked solve.",
+      "next": "Thin-plate radial basis, affine null space, constraints and adaptive knot placement."
+    },
+    {
+      "id": "SS-025",
+      "family": "state-space",
+      "scope": "Student-t local precision and one checked robust measurement update",
+      "level": "L2",
+      "modules": [
+        "StateSpace/Robust"
+      ],
+      "definitions": [
+        "StateSpace.Robust.studentPrecision",
+        "StateSpace.Robust.studentNoise",
+        "StateSpace.Robust.studentUpdate"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Robust.studentPrecision_positive",
+        "AxiomGP.StateSpace.Robust.studentNoise_psd",
+        "AxiomGP.StateSpace.Robust.studentUpdate_psd"
+      ],
+      "assumptions": "Positive degrees of freedom and scale, scalar observation; PSD prior for posterior PSD.",
+      "next": "Iterated reweighting, adaptive noise recursion and Student-t probability-law correspondence."
+    },
+    {
+      "id": "SS-026",
+      "family": "state-space",
+      "scope": "Signed-weight point moments with independent covariance factor check",
+      "level": "L2",
+      "modules": [
+        "StateSpace/Robust"
+      ],
+      "definitions": [
+        "StateSpace.Robust.signedMoments"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Robust.signedMoments_psd"
+      ],
+      "assumptions": "Supplied signed weights; checked positive LDL of covariance, can reject singular valid cases.",
+      "next": "Full signed UKF/cubature predict-update rules including rank deficiency and quadrature exactness."
+    },
+    {
+      "id": "SS-027",
+      "family": "state-space",
+      "scope": "Euler Kalman-Bucy moment step with covariance certificate",
+      "level": "L2",
+      "modules": [
+        "StateSpace/ContinuousDiscrete"
+      ],
+      "definitions": [
+        "StateSpace.ContinuousDiscrete.riccati",
+        "StateSpace.ContinuousDiscrete.step"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.ContinuousDiscrete.driftCovariance_symm",
+        "AxiomGP.StateSpace.ContinuousDiscrete.step_psd"
+      ],
+      "assumptions": "Finite rational coefficients, positive admissible time and checked inverse/covariance; symmetry assumes symmetric input.",
+      "next": "Continuous-discrete propagation, Riccati flow, measurement update and error bounds."
+    },
+    {
+      "id": "SS-028",
+      "family": "state-space",
+      "scope": "Checked deterministic ensemble transform with specified target moments",
+      "level": "L2",
+      "modules": [
+        "StateSpace/ContinuousDiscrete"
+      ],
+      "definitions": [
+        "StateSpace.ContinuousDiscrete.ensembleTransform"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.ContinuousDiscrete.ensembleTransform_sound"
+      ],
+      "assumptions": "Supplied transform and target moments; candidate checked, no transform construction theorem.",
+      "next": "Construct ensemble transforms, localized ensemble filtering and smoothing."
+    },
+    {
+      "id": "SS-029",
+      "family": "state-space",
+      "scope": "Fixed-lag smoothing via exact backward window",
+      "level": "L2",
+      "modules": [
+        "StateSpace/FixedLag"
+      ],
+      "definitions": [
+        "StateSpace.FixedLag.lastEdges",
+        "StateSpace.FixedLag.run"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.FixedLag.smooth_length",
+        "AxiomGP.StateSpace.FixedLag.run_length",
+        "AxiomGP.StateSpace.FixedLag.run_full"
+      ],
+      "assumptions": "Finite supplied smoothing edges and terminal moments; successful backward recursion.",
+      "next": "Fixed-point smoother, incremental window storage and law equivalence."
+    },
+    {
+      "id": "ST-004",
+      "family": "structured",
+      "scope": "Semiseparable generator forward/backward substitutions and residual-checked solve",
+      "level": "L2",
+      "modules": [
+        "Structured/FactorSolves"
+      ],
+      "definitions": [
+        "Structured.forwardGen",
+        "Structured.backwardGen",
+        "Structured.generatorSolve"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.generatorSolve_residual"
+      ],
+      "assumptions": "Positive pivots; rational symmetric generators; independent final residual check.",
+      "next": "Triangular recurrence correctness for all admissible factors, SPD totality and native performance."
+    },
+    {
+      "id": "ST-005",
+      "family": "structured",
+      "scope": "Two-block low-rank off-diagonal operator action",
+      "level": "L2",
+      "modules": [
+        "Structured/Blocks"
+      ],
+      "definitions": [
+        "Structured.Blocks.blockMatrix",
+        "Structured.Blocks.blockApply"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.Blocks.blockApply_dense"
+      ],
+      "assumptions": "Supplied finite exact low-rank factors.",
+      "next": "Recursive hierarchy, low-rank compression, H2 transfers, multipole approximation and error bounds."
+    },
+    {
+      "id": "ST-006",
+      "family": "structured",
+      "scope": "Exact finite circular convolution and circulant action",
+      "level": "L2",
+      "modules": [
+        "Structured/Blocks"
+      ],
+      "definitions": [
+        "Structured.Blocks.circulant",
+        "Structured.Blocks.circularConvolution"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.Blocks.circularConvolution_dense"
+      ],
+      "assumptions": "Finite rational circular grid.",
+      "next": "FFT transform, Toeplitz embedding, spectral positivity and native fast execution."
+    },
+    {
+      "id": "ST-007",
+      "family": "structured",
+      "scope": "Complex-shift real-block exact solve and residual",
+      "level": "L2",
+      "modules": [
+        "Structured/Blocks"
+      ],
+      "definitions": [
+        "Structured.Blocks.shiftedReal",
+        "Structured.Blocks.shiftMatrix",
+        "Structured.Blocks.shiftedSolve"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.Blocks.shiftedSolve_residual"
+      ],
+      "assumptions": "Rational real and imaginary shifts; successful exact block solve.",
+      "next": "Contour nodes, weights, matrix-function approximation and sampling law."
+    },
+    {
+      "id": "PS-006",
+      "family": "processes",
+      "scope": "ARMA single-step and finite fractional differencing coefficients",
+      "level": "L2",
+      "modules": [
+        "Processes/TimeSeries"
+      ],
+      "definitions": [
+        "Processes.TimeSeries.arma",
+        "Processes.TimeSeries.fractionalCoeff",
+        "Processes.TimeSeries.fractionalFilter"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.TimeSeries.arma_no_history",
+        "AxiomGP.Processes.TimeSeries.fractionalCoeff_zero",
+        "AxiomGP.Processes.TimeSeries.fractionalCoeff_recurrence"
+      ],
+      "assumptions": "Supplied histories and rational coefficients; finite truncation.",
+      "next": "Recursive ARIMA/VAR and fractional Brownian kernel, stationarity and infinite series convergence."
+    },
+    {
+      "id": "PS-007",
+      "family": "processes",
+      "scope": "Renewal event times from positive supplied waiting times",
+      "level": "L2",
+      "modules": [
+        "Processes/TimeSeries"
+      ],
+      "definitions": [
+        "Processes.TimeSeries.renewal"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.TimeSeries.renewal_length"
+      ],
+      "assumptions": "Positive finite waiting times, no stochastic waiting-time generation.",
+      "next": "Poisson/Lévy and renewal waiting-time laws and increments."
+    },
+    {
+      "id": "PS-008",
+      "family": "processes",
+      "scope": "Brownian bridge moments and checked finite-state forward step",
+      "level": "L2",
+      "modules": [
+        "Processes/TimeSeries"
+      ],
+      "definitions": [
+        "Processes.TimeSeries.bridge",
+        "Processes.TimeSeries.forwardEquation"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.TimeSeries.bridge_variance",
+        "AxiomGP.Processes.TimeSeries.bridge_endpoints",
+        "AxiomGP.Processes.TimeSeries.forwardEquation_mass"
+      ],
+      "assumptions": "Positive total duration, admissible elapsed time, nonnegative variance; checked finite generator transition.",
+      "next": "Bridge law, continuous Fokker-Planck discretization and sensitivity; generator exponential."
+    },
+    {
+      "id": "KE-018",
+      "family": "kernel",
+      "scope": "Finite projected latent covariance and checked graph inverse covariance",
+      "level": "L2",
+      "modules": [
+        "Kernels/FiniteModels"
+      ],
+      "definitions": [
+        "Kernels.FiniteModels.projected",
+        "Kernels.FiniteModels.graphCovariance"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.FiniteModels.projected_valid",
+        "AxiomGP.Kernels.FiniteModels.graphCovariance_psd"
+      ],
+      "assumptions": "PSD supplied latent covariance or precision; checked inverse.",
+      "next": "Manifold geometry, intrinsic precision and metric graph differential covariance."
+    },
+    {
+      "id": "KE-019",
+      "family": "kernel",
+      "scope": "Two-fidelity independent discrepancy covariance kernel",
+      "level": "L2",
+      "modules": [
+        "Kernels/FiniteModels"
+      ],
+      "definitions": [
+        "Kernels.FiniteModels.fidelityLoading",
+        "Kernels.FiniteModels.blockCovariance",
+        "Kernels.FiniteModels.fidelityKernel"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.FiniteModels.blockCovariance_psd",
+        "AxiomGP.Kernels.FiniteModels.fidelityKernel_valid"
+      ],
+      "assumptions": "PSD lower-fidelity and discrepancy covariances; linear autoregressive coupling.",
+      "next": "Multiple fidelities, uncertain-input integration and inference."
+    },
+    {
+      "id": "KE-020",
+      "family": "kernel",
+      "scope": "Finite null-space physics-constrained covariance",
+      "level": "L2",
+      "modules": [
+        "Kernels/FiniteModels"
+      ],
+      "definitions": [
+        "Kernels.FiniteModels.physicsCovariance"
+      ],
+      "theorems": [
+        "AxiomGP.Kernels.FiniteModels.physicsCovariance_psd",
+        "AxiomGP.Kernels.FiniteModels.physicsCovariance_null"
+      ],
+      "assumptions": "Supplied basis in observation-constraint null space; PSD latent covariance.",
+      "next": "Construct basis for differential operators and prove continuum constraint/approximation."
+    },
+    {
+      "id": "SD-023",
+      "family": "sde",
+      "scope": "Recursive Brownian tree integration with checked path reconstruction",
+      "level": "L2",
+      "modules": [
+        "SDE/Recursive"
+      ],
+      "definitions": [
+        "SDE.Recursive.integrate",
+        "SDE.Recursive.check"
+      ],
+      "theorems": [
+        "AxiomGP.SDE.Recursive.check_sound",
+        "AxiomGP.SDE.Recursive.integrate_sound"
+      ],
+      "assumptions": "Caller-supplied finite bridge tree, nonnegative tolerance, valid time/noise path; can reject exhausted tree.",
+      "next": "Global error controller, bridge distribution and stochastic convergence."
+    },
+    {
+      "id": "SD-024",
+      "family": "sde",
+      "scope": "Local scalar Ito-Stratonovich conversion and additive jump accumulation",
+      "level": "L2",
+      "modules": [
+        "SDE/Recursive"
+      ],
+      "definitions": [
+        "SDE.Recursive.itoDrift",
+        "SDE.Recursive.stratonovichDrift",
+        "SDE.Recursive.jumpStep"
+      ],
+      "theorems": [
+        "AxiomGP.SDE.Recursive.drift_roundtrip",
+        "AxiomGP.SDE.Recursive.jumpStep_append"
+      ],
+      "assumptions": "Supplied scalar coefficients, derivative and finite jump increments.",
+      "next": "Integral-law correspondence, multidimensional correction and jump diffusion law."
+    },
+    {
+      "id": "PD-005",
+      "family": "spde",
+      "scope": "Finite separable space-time stencil precision PSD",
+      "level": "L2",
+      "modules": [
+        "SPDE/SpaceTime"
+      ],
+      "definitions": [
+        "SPDE.SpaceTime.spatialRows",
+        "SPDE.SpaceTime.temporalRows",
+        "SPDE.SpaceTime.precision"
+      ],
+      "theorems": [
+        "AxiomGP.SPDE.SpaceTime.precision_psd"
+      ],
+      "assumptions": "Nonnegative weights and ridge; finite product index set.",
+      "next": "Coupled nonseparable spacetime evolution and continuum SPDE law."
+    },
+    {
+      "id": "PD-006",
+      "family": "spde",
+      "scope": "Linear one-dimensional finite-element local stiffness PSD",
+      "level": "L2",
+      "modules": [
+        "SPDE/SpaceTime"
+      ],
+      "definitions": [
+        "SPDE.SpaceTime.elementMass",
+        "SPDE.SpaceTime.elementStiffness"
+      ],
+      "theorems": [
+        "AxiomGP.SPDE.SpaceTime.elementStiffness_psd"
+      ],
+      "assumptions": "Positive element length; exact local matrices; proof of stiffness PSD only.",
+      "next": "Mass PSD, global assembly, boundary constraints and mesh discretization."
+    },
+    {
+      "id": "PN-023",
+      "family": "probabilistic numerics",
+      "scope": "Finite orthonormal polynomial-chaos coefficient projection and energy",
+      "level": "L2",
+      "modules": [
+        "ProbabilisticNumerics/Chaos"
+      ],
+      "definitions": [
+        "ProbabilisticNumerics.Chaos.expansion",
+        "ProbabilisticNumerics.Chaos.gram",
+        "ProbabilisticNumerics.Chaos.coefficients",
+        "ProbabilisticNumerics.Chaos.project"
+      ],
+      "theorems": [
+        "AxiomGP.ProbabilisticNumerics.Chaos.gram_psd",
+        "AxiomGP.ProbabilisticNumerics.Chaos.coefficients_exact",
+        "AxiomGP.ProbabilisticNumerics.Chaos.expansion_secondMoment",
+        "AxiomGP.ProbabilisticNumerics.Chaos.orthonormal_energy",
+        "AxiomGP.ProbabilisticNumerics.Chaos.project_sound"
+      ],
+      "assumptions": "Supplied finite basis and nonnegative quadrature weights; checked orthonormality.",
+      "next": "Build polynomial basis and quadrature for specific measures; nonlinear propagation and approximation error."
+    },
+    {
+      "id": "NG-023",
+      "family": "likelihoods",
+      "scope": "Finite truncated Poisson recurrence and censored event mass",
+      "level": "L2",
+      "modules": [
+        "Likelihoods/Counts"
+      ],
+      "definitions": [
+        "Likelihoods.Counts.truncatedPoisson",
+        "Likelihoods.Counts.censoredMass"
+      ],
+      "theorems": [
+        "AxiomGP.Likelihoods.Counts.poissonWeight_nonnegative",
+        "AxiomGP.Likelihoods.Counts.poissonWeight_ratio",
+        "AxiomGP.Likelihoods.Counts.truncatedPoisson_simplex",
+        "AxiomGP.Likelihoods.Counts.censoredMass_bounds"
+      ],
+      "assumptions": "Finite count support and nonnegative rate; normalized supplied mass for censored bounds.",
+      "next": "Untruncated count law, ordinal likelihood parameterization and inference."
+    },
+    {
+      "id": "GP-028",
+      "family": "GP approximation",
+      "scope": "Fixed-feature canonical Gaussian batch assimilation",
+      "level": "L2",
+      "modules": [
+        "Approximation/Online"
+      ],
+      "definitions": [
+        "Approximation.Online.assimilate"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.Online.assimilate_psd"
+      ],
+      "assumptions": "PSD initial precision and observation noise; successful exact canonical update.",
+      "next": "Online feature adaptation, forgetting, variational objective and non-Gaussian updates."
+    },
+    {
+      "id": "GP-029",
+      "family": "GP approximation",
+      "scope": "Low-rank inducing covariance plus Vecchia residual",
+      "level": "L2",
+      "modules": [
+        "Approximation/Online"
+      ],
+      "definitions": [
+        "Approximation.Online.hybridCovariance"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.Online.hybridCovariance_psd"
+      ],
+      "assumptions": "PSD inducing covariance; valid Vecchia residual factor and checked inverse.",
+      "next": "Hybrid training and posterior factorized solve."
+    },
+    {
+      "id": "GP-030",
+      "family": "GP approximation",
+      "scope": "Checked rank downdate inverse and covariance pivot deflation",
+      "level": "L2",
+      "modules": [
+        "Approximation/RankDowndates"
+      ],
+      "definitions": [
+        "Approximation.RankDowndates.downdate",
+        "Approximation.RankDowndates.pivotStep",
+        "Approximation.RankDowndates.deflate"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.RankDowndates.downdate_inverse",
+        "AxiomGP.Approximation.RankDowndates.pivotStep_psd",
+        "AxiomGP.Approximation.RankDowndates.deflate_psd"
+      ],
+      "assumptions": "Checked two-sided inverse; PSD initial covariance for deflation; admissible positive pivot.",
+      "next": "Completeness of safe downdate, pivot selection and full low-rank factor reconstruction."
+    },
+    {
+      "id": "GP-031",
+      "family": "GP approximation",
+      "scope": "Finite independent latent multiresolution covariance and sum",
+      "level": "L2",
+      "modules": [
+        "Approximation/Multiresolution"
+      ],
+      "definitions": [
+        "Approximation.Multiresolution.covariance",
+        "Approximation.Multiresolution.combine"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.Multiresolution.covariance_psd",
+        "AxiomGP.Approximation.Multiresolution.combine_psd"
+      ],
+      "assumptions": "Positive checked level precision, supplied basis; finite independent levels.",
+      "next": "LatticeKrig basis generation, multilevel solver and continuum error."
+    },
+    {
+      "id": "GF-023",
+      "family": "spatial",
+      "scope": "Squared finite graph precision PSD",
+      "level": "L2",
+      "modules": [
+        "Approximation/Multiresolution"
+      ],
+      "definitions": [
+        "Approximation.Multiresolution.squaredGraph"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.Multiresolution.squaredGraph_psd"
+      ],
+      "assumptions": "Finite weighted graph and ridge.",
+      "next": "Metric-graph and manifold Matérn law, discretization and boundary conditions."
+    },
+    {
+      "id": "GE-022",
+      "family": "geostatistics",
+      "scope": "Total normalized finite inverse-CDF selection",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/RankTransforms"
+      ],
+      "definitions": [
+        "Geostatistics.Categorical.choose"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.RankTransforms.bin_exists",
+        "AxiomGP.Geostatistics.RankTransforms.choose_complete"
+      ],
+      "assumptions": "Nonnegative normalized finite masses and supplied uniform in [0,1).",
+      "next": "Uniform RNG correspondence and conditional categorical field law."
+    },
+    {
+      "id": "GE-023",
+      "family": "geostatistics",
+      "scope": "Finite empirical midrank and ordered score lookup",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/RankTransforms"
+      ],
+      "definitions": [
+        "Geostatistics.RankTransforms.midrank",
+        "Geostatistics.RankTransforms.orderedTransform"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.RankTransforms.midrank_bounds",
+        "AxiomGP.Geostatistics.RankTransforms.orderedTransform_mono"
+      ],
+      "assumptions": "Nonempty training bank; supplied ordered score table.",
+      "next": "Certified inverse-normal score evaluation, back-transform and copula law."
+    },
+    {
+      "id": "GF-024",
+      "family": "spatial",
+      "scope": "Finite positive scale-mixture covariance",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/ScaleMixtures"
+      ],
+      "definitions": [
+        "Geostatistics.ScaleMixtures.covariance",
+        "Geostatistics.ScaleMixtures.checked"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.ScaleMixtures.covariance_psd",
+        "AxiomGP.Geostatistics.ScaleMixtures.checked_psd"
+      ],
+      "assumptions": "Nonnegative masses/scales; PSD base; validated normalization.",
+      "next": "Inverse-gamma mixing, Student-t process law and copula dependence."
+    },
+    {
+      "id": "IO-023",
+      "family": "interoperability",
+      "scope": "Unique task ownership and checked worker memory capacity",
+      "level": "L2",
+      "modules": [
+        "Interop/WorkPlan"
+      ],
+      "definitions": [
+        "Interop.WorkPlan.assigned",
+        "Interop.WorkPlan.load",
+        "Interop.WorkPlan.check"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.WorkPlan.assigned_iff",
+        "AxiomGP.Interop.WorkPlan.assigned_unique",
+        "AxiomGP.Interop.WorkPlan.check_sound"
+      ],
+      "assumptions": "Finite supplied ownership map and byte sizes/capacity; no native scheduling.",
+      "next": "Generate feasible balanced plans, execution correspondence and real allocation overhead."
     }
   ]
 }

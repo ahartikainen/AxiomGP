@@ -41,3 +41,5 @@ The renderer supports all L0-L4 levels for future campaigns. The current Lean pr
 The generator updates only the README section between `AXIOMGP-PROGRESS:BEGIN` and `AXIOMGP-PROGRESS:END`. Do not edit the generated block, SVG or HTML by hand. Make layout changes in `scripts/progress.py` and `scripts/progress_template.html`. Generation is deterministic: there are no timestamps or environment-dependent URLs. The script uses Python's standard library only.
 
 CI checks that the generated files match the committed manifests and fails if they are stale, without committing back to the repository. This avoids recursive workflow runs, permissions changes and unreviewed changes to proof claims. The existing consolidated audit ZIP includes both progress views when available and the progress-check log.
+
+The per-subject [L2 closure register](l2-closure.md) is rendered from the same manifests. Run `python3 scripts/l2_closure.py` and `python3 scripts/l2_closure.py --check` after editing scope or roadmap entries.

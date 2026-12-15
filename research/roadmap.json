@@ -190,7 +190,8 @@
             "SS-005",
             "GP-004",
             "GP-005",
-            "SS-019"
+            "SS-019",
+            "SS-029"
           ]
         },
         {
@@ -228,8 +229,11 @@
         {
           "id": "R03-05",
           "subject": "continuous-discrete and Kalman-Bucy",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SS-027"
+          ]
         },
         {
           "id": "R03-06",
@@ -237,7 +241,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "SS-019"
+            "SS-019",
+            "SS-029"
           ]
         },
         {
@@ -247,7 +252,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "SS-006",
-            "SS-016"
+            "SS-016",
+            "SS-026"
           ]
         },
         {
@@ -257,7 +263,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "SS-006",
-            "SS-016"
+            "SS-016",
+            "SS-026"
           ]
         },
         {
@@ -276,14 +283,18 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "SS-006",
-            "SS-016"
+            "SS-016",
+            "SS-028"
           ]
         },
         {
           "id": "R03-11",
           "subject": "robust Student-t/adaptive noise",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SS-025"
+          ]
         },
         {
           "id": "R03-12",
@@ -299,8 +310,11 @@
         {
           "id": "R03-13",
           "subject": "ensemble transform Kalman methods",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SS-028"
+          ]
         },
         {
           "id": "R03-14",
@@ -350,8 +364,12 @@
         {
           "id": "R04-04",
           "subject": "thin-plate and tensor-product splines",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SP-018",
+            "SP-020"
+          ]
         },
         {
           "id": "R04-05",
@@ -359,14 +377,18 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "SP-001"
+            "SP-001",
+            "SP-020"
           ]
         },
         {
           "id": "R04-06",
           "subject": "GAM/GAMM",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SP-018"
+          ]
         },
         {
           "id": "R04-07",
@@ -374,14 +396,18 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "GE-016"
+            "GE-016",
+            "SP-020"
           ]
         },
         {
           "id": "R04-08",
           "subject": "wavelets and multiscale bases",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SP-019"
+          ]
         }
       ]
     },
@@ -484,8 +510,11 @@
         {
           "id": "R05-10",
           "subject": "manifold and graph fields",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-018"
+          ]
         },
         {
           "id": "R05-11",
@@ -493,14 +522,18 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "KE-005"
+            "KE-005",
+            "PD-005"
           ]
         },
         {
           "id": "R05-12",
           "subject": "Student-t and copula fields",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GF-024"
+          ]
         },
         {
           "id": "R05-13",
@@ -537,7 +570,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "GF-020",
-            "GE-019"
+            "GE-019",
+            "GE-022"
           ]
         },
         {
@@ -547,14 +581,19 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "GF-020",
-            "GE-019"
+            "GE-019",
+            "GE-020",
+            "GE-022"
           ]
         },
         {
           "id": "R05-18",
           "subject": "Gaussian anamorphosis and normal-score transform",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GE-023"
+          ]
         },
         {
           "id": "R05-19",
@@ -583,20 +622,30 @@
         {
           "id": "R05-22",
           "subject": "multiple-point statistics",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GE-020",
+            "GE-022"
+          ]
         },
         {
           "id": "R05-23",
           "subject": "extreme-value random fields",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GE-021"
+          ]
         },
         {
           "id": "R05-24",
           "subject": "random closed sets and excursion sets",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GE-021"
+          ]
         },
         {
           "id": "R05-25",
@@ -610,8 +659,12 @@
         {
           "id": "R05-26",
           "subject": "metric-graph Matern and manifold domains",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-018",
+            "GF-023"
+          ]
         }
       ]
     },
@@ -625,7 +678,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "LA-003",
-            "ST-003"
+            "ST-003",
+            "ST-004"
           ]
         },
         {
@@ -636,7 +690,8 @@
           "scopes": [
             "ST-001",
             "ST-002",
-            "ST-003"
+            "ST-003",
+            "ST-004"
           ]
         },
         {
@@ -661,7 +716,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "ST-001"
+            "ST-001",
+            "ST-006"
           ]
         },
         {
@@ -727,8 +783,11 @@
         {
           "id": "R06-12",
           "subject": "hybrid Vecchia inducing",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GP-029"
+          ]
         },
         {
           "id": "R06-13",
@@ -742,14 +801,21 @@
         {
           "id": "R06-14",
           "subject": "HODLR/hierarchical and multiresolution",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "ST-005",
+            "GP-031"
+          ]
         },
         {
           "id": "R06-15",
           "subject": "GPU/parallel planning",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "IO-023"
+          ]
         },
         {
           "id": "R06-16",
@@ -767,7 +833,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "GP-025"
+            "GP-025",
+            "GP-030"
           ]
         },
         {
@@ -776,7 +843,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "LA-027"
+            "LA-027",
+            "GP-030"
           ]
         },
         {
@@ -809,26 +877,38 @@
         {
           "id": "R06-22",
           "subject": "contour-integral quadrature for matrix functions and sampling",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "ST-007"
+          ]
         },
         {
           "id": "R06-23",
           "subject": "fast multipole, H2 and recursive skeletonization",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "ST-005"
+          ]
         },
         {
           "id": "R06-24",
           "subject": "online variational conditioning",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GP-028"
+          ]
         },
         {
           "id": "R06-25",
           "subject": "LatticeKrig and fixed-rank multiresolution models",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "GP-031"
+          ]
         },
         {
           "id": "R06-26",
@@ -836,7 +916,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "GE-016"
+            "GE-016",
+            "KE-020"
           ]
         },
         {
@@ -851,8 +932,11 @@
         {
           "id": "R06-28",
           "subject": "multi-fidelity and uncertain-input GP models",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-019"
+          ]
         }
       ]
     },
@@ -867,7 +951,8 @@
           "scopes": [
             "PS-004",
             "KE-006",
-            "GA-007"
+            "GA-007",
+            "PS-008"
           ]
         },
         {
@@ -888,22 +973,27 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "PS-002",
-            "PS-004"
+            "PS-004",
+            "PS-006"
           ]
         },
         {
           "id": "R07-04",
           "subject": "fractional Brownian and ARFIMA",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
-        },
-        {
-          "id": "R07-05",
-          "subject": "Poisson/L\u00e9vy and renewal",
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "PR-020"
+            "PS-006"
+          ]
+        },
+        {
+          "id": "R07-05",
+          "subject": "Poisson/Lévy and renewal",
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PR-020",
+            "PS-007"
           ]
         },
         {
@@ -951,8 +1041,11 @@
         {
           "id": "R08-01",
           "subject": "Ito and Stratonovich semantics",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "SD-024"
+          ]
         },
         {
           "id": "R08-02",
@@ -988,7 +1081,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "SD-002",
-            "SD-022"
+            "SD-022",
+            "SD-023"
           ]
         },
         {
@@ -1003,8 +1097,12 @@
         {
           "id": "R08-07",
           "subject": "jump diffusion and diffusion bridges",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PS-008",
+            "SD-024"
+          ]
         },
         {
           "id": "R08-08",
@@ -1023,7 +1121,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "GF-018"
+            "GF-018",
+            "GF-023"
           ]
         },
         {
@@ -1032,7 +1131,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "IO-009"
+            "IO-009",
+            "PD-006"
           ]
         },
         {
@@ -1042,7 +1142,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "PD-002",
-            "GF-018"
+            "GF-018",
+            "PD-006"
           ]
         },
         {
@@ -1066,8 +1167,11 @@
         {
           "id": "R09-06",
           "subject": "spatiotemporal SPDE",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PD-005"
+          ]
         },
         {
           "id": "R09-07",
@@ -1090,7 +1194,9 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "NG-020",
-            "NG-022"
+            "NG-022",
+            "SS-025",
+            "NG-023"
           ]
         },
         {
@@ -1099,7 +1205,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "NG-020"
+            "NG-020",
+            "NG-023"
           ]
         },
         {
@@ -1180,8 +1287,11 @@
         {
           "id": "R11-05",
           "subject": "physics-informed kernels",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "KE-020"
+          ]
         },
         {
           "id": "R11-06",
@@ -1195,8 +1305,11 @@
         {
           "id": "R11-07",
           "subject": "polynomial chaos and uncertainty propagation",
-          "status": "planned",
-          "target": "L0-L2 before L3/L4"
+          "status": "partial_L2",
+          "target": "L0-L2 before L3/L4",
+          "scopes": [
+            "PN-023"
+          ]
         },
         {
           "id": "R11-08",
@@ -1256,7 +1369,8 @@
             "IO-013",
             "IO-014",
             "IO-021",
-            "IO-022"
+            "IO-022",
+            "IO-023"
           ]
         },
         {

@@ -5,13 +5,13 @@ A Lean-first scientific computing project for Gaussian processes, stochastic pro
 <!-- AXIOMGP-PROGRESS:BEGIN -->
 ## Library progress
 
-**Round 0025** — 146 research subjects, 124 scoped verification entries, 499 registered theorems.
+**Round 0026** — 146 research subjects, 159 scoped verification entries, 576 registered theorems.
 
 [![AxiomGP full-library progress](docs/progress.svg)](docs/progress.html)
 
-**Scope levels:** L0: 0 · L1: 0 · L2: 124 · L3: 0 · L4: 0.
+**Scope levels:** L0: 0 · L1: 0 · L2: 159 · L3: 0 · L4: 0.
 
-**Research subjects:** 12 complete reference claims · 101 partial · 33 planned.
+**Research subjects:** 12 complete reference claims · 128 partial · 6 planned.
 
 **Other delivery targets:** 36 benchmark adapters and 4 native/language targets (not proof levels).
 
@@ -20,6 +20,10 @@ Green = L4; purple = L3; blue = L2; amber = L1; slate = L0; grey outline = plann
 [Interactive offline HTML](docs/progress.html) — download and open locally for search, filters, item details, theorem names and next obligations. GitHub renders the SVG directly in this README; it does not execute the HTML file from the repository view. See [progress maintenance](docs/progress.md).
 
 <!-- AXIOMGP-PROGRESS:END -->
+
+## L2 closure work
+
+[Per-subject L2 closure register](docs/l2-closure.md) — current reference scopes and remaining obligations for every research subject. Regenerate with `python3 scripts/l2_closure.py` after manifest changes.
 
 ## Build and audit
 
