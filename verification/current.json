@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "round": "0008",
-  "scope": "Lean reference batch 0006-0008: scoped structural proofs for filtering, spatial constraints/simulation, and splines. Real analytic Matern specifications audited separately; no family-wide L3 or native L4.",
+  "round": "0015",
+  "scope": "Lean reference campaign 0009-0015: structured GP updates, spatial precisions, finite process dynamics, pathwise SDEs, local Bayesian approximation, probabilistic design and provider planning. Scoped structural claims only; no native or family-wide certification.",
   "algorithms": [
     {
       "id": "LA-001",
@@ -637,7 +637,7 @@
         "AxiomGP.SPDE.discrete_precision_psd"
       ],
       "assumptions": "",
-      "next": "Continuous weak forms, finite element meshes, Matérn SPDE convergence and fractional operators."
+      "next": "Continuous weak forms, finite element meshes, Mat\u00e9rn SPDE convergence and fractional operators."
     },
     {
       "id": "NG-001",
@@ -1938,7 +1938,411 @@
         "AxiomGP.StateSpace.Stationary.m52_kernel"
       ],
       "assumptions": "Real-valued specifications, not executable rational solvers. Nonnegative variance/time for OU noise PSD.",
-      "next": "Executable interval-to-transition evaluator, native state space solver, remaining Matern transition noise PSD if not separately proved."
+      "next": "Executable interval-to-transition evaluator and native state-space solver. Real process-noise PSD is now established separately in SS-023."
+    },
+    {
+      "id": "GP-023",
+      "family": "GP approximation",
+      "scope": "Structured interpolation covariance and matrix-free action",
+      "level": "L2",
+      "modules": [
+        "Approximation/StructuredUpdates"
+      ],
+      "definitions": [
+        "Approximation.StructuredUpdates.ski"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.StructuredUpdates.ski_psd",
+        "AxiomGP.Approximation.StructuredUpdates.ski_apply"
+      ],
+      "assumptions": "PSD base covariance; exact rational reference.",
+      "next": "Sparse interpolation construction, native complexity, approximation error."
+    },
+    {
+      "id": "GP-024",
+      "family": "GP approximation",
+      "scope": "FITC residual diagonal and Gaussian VFE trace component",
+      "level": "L2",
+      "modules": [
+        "Approximation/StructuredUpdates"
+      ],
+      "definitions": [
+        "Approximation.StructuredUpdates.fitc",
+        "Approximation.StructuredUpdates.tracePenalty"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.StructuredUpdates.fitc_psd",
+        "AxiomGP.Approximation.StructuredUpdates.fitc_diagonal",
+        "AxiomGP.Approximation.StructuredUpdates.fitc_offDiagonal",
+        "AxiomGP.Approximation.StructuredUpdates.tracePenalty_nonnegative"
+      ],
+      "assumptions": "PSD low-rank component; nonnegative residual and noise; positive scalar noise for trace term.",
+      "next": "Full VFE/SVGP objective, residual PSD from inducing law, variational gradients."
+    },
+    {
+      "id": "GP-025",
+      "family": "GP approximation",
+      "scope": "Checked low-rank inverse update (Woodbury for A+UU\u1d40)",
+      "level": "L2",
+      "modules": [
+        "Approximation/StructuredUpdates"
+      ],
+      "definitions": [
+        "Approximation.StructuredUpdates.rankUpdate"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.StructuredUpdates.rankUpdate_inverse"
+      ],
+      "assumptions": "Two-sided checked supplied inverse and checked candidate; singular systems can fail.",
+      "next": "Downdates, efficient native rank updates, numerical error."
+    },
+    {
+      "id": "LA-026",
+      "family": "linear",
+      "scope": "Exact weighted trace probing with identity second moment",
+      "level": "L2",
+      "modules": [
+        "Structured/Probing"
+      ],
+      "definitions": [
+        "Structured.Probing.probeMoment",
+        "Structured.Probing.estimate"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.Probing.estimate_contract",
+        "AxiomGP.Structured.Probing.estimate_exact"
+      ],
+      "assumptions": "Finite weighted probe second moment is identity for exact trace.",
+      "next": "Random probing law, Hutch++ variance, concentration, Lanczos quadrature."
+    },
+    {
+      "id": "GF-018",
+      "family": "spatial",
+      "scope": "Graph ridge, SAR and mass-weighted SPDE precision assembly",
+      "level": "L2",
+      "modules": [
+        "GMRF/SpatialPrecision"
+      ],
+      "definitions": [
+        "GMRF.Spatial.properGraph",
+        "GMRF.Spatial.sarPrecision",
+        "GMRF.Spatial.massPrecision"
+      ],
+      "theorems": [
+        "AxiomGP.GMRF.Spatial.properGraph_psd",
+        "AxiomGP.GMRF.Spatial.properGraph_constant",
+        "AxiomGP.GMRF.Spatial.sar_psd",
+        "AxiomGP.GMRF.Spatial.massPrecision_psd"
+      ],
+      "assumptions": "Nonnegative weights; no general invertibility, continuum or propriety claim.",
+      "next": "CAR/BYM2 and boundary laws; fractional continuum SPDE and convergence."
+    },
+    {
+      "id": "GF-019",
+      "family": "spatial",
+      "scope": "Selected inverse-column solve and covariance extraction",
+      "level": "L2",
+      "modules": [
+        "GMRF/SpatialPrecision"
+      ],
+      "definitions": [
+        "GMRF.Spatial.selectedColumns",
+        "GMRF.Spatial.selectedCovariance"
+      ],
+      "theorems": [
+        "AxiomGP.GMRF.Spatial.selectedColumns_residual"
+      ],
+      "assumptions": "Exact successful solve; no sparse factor efficiency claim.",
+      "next": "Selected inversion recurrence (Takahashi), sparse diagonal and selected-inverse bounds."
+    },
+    {
+      "id": "GF-020",
+      "family": "spatial",
+      "scope": "Finite categorical threshold counts and compositional normalization",
+      "level": "L2",
+      "modules": [
+        "Geostatistics/FiniteFields"
+      ],
+      "definitions": [
+        "Geostatistics.Fields.category",
+        "Geostatistics.Fields.composition"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Fields.category_bound",
+        "AxiomGP.Geostatistics.Fields.composition_simplex"
+      ],
+      "assumptions": "Nonnegative positive-total scores for normalization; sorted thresholds for ordered categories.",
+      "next": "Plurigaussian, indicator simulation, log-ratio and posterior laws."
+    },
+    {
+      "id": "GF-021",
+      "family": "spatial",
+      "scope": "Independent-region discontinuous covariance",
+      "level": "L2",
+      "modules": [
+        "Kernels/SpatialModels",
+        "Geostatistics/FiniteFields"
+      ],
+      "definitions": [
+        "Geostatistics.Fields.barrier"
+      ],
+      "theorems": [
+        "AxiomGP.Geostatistics.Fields.barrier_valid"
+      ],
+      "assumptions": "Region labels with decidable equality and valid base real kernel.",
+      "next": "Partially permeable barriers, metric-graph and manifold fields."
+    },
+    {
+      "id": "PR-020",
+      "family": "processes",
+      "scope": "Checked finite-generator Euler stochastic transition",
+      "level": "L2",
+      "modules": [
+        "Processes/FiniteDynamics"
+      ],
+      "definitions": [
+        "Processes.FiniteDynamics.eulerMatrix",
+        "Processes.FiniteDynamics.eulerKernel"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.FiniteDynamics.euler_rowMass",
+        "AxiomGP.Processes.FiniteDynamics.euler_nonnegative",
+        "AxiomGP.Processes.FiniteDynamics.eulerKernel_matrix"
+      ],
+      "assumptions": "Conservative finite generator; nonnegative admissible time step.",
+      "next": "Exact continuous-time semigroup, birth-death and jump path laws."
+    },
+    {
+      "id": "PR-021",
+      "family": "processes",
+      "scope": "GARCH variance recursion and stationary moment balance",
+      "level": "L2",
+      "modules": [
+        "Processes/FiniteDynamics"
+      ],
+      "definitions": [
+        "Processes.FiniteDynamics.garch",
+        "Processes.FiniteDynamics.garchStationary"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.FiniteDynamics.garch_nonnegative",
+        "AxiomGP.Processes.FiniteDynamics.garchStationary_balance"
+      ],
+      "assumptions": "Nonnegative coefficients and alpha+beta<1 for stationary moment.",
+      "next": "Full stochastic volatility and stationarity laws."
+    },
+    {
+      "id": "PR-022",
+      "family": "processes",
+      "scope": "Hawkes supplied-decay event intensity recurrence",
+      "level": "L2",
+      "modules": [
+        "Processes/FiniteDynamics"
+      ],
+      "definitions": [
+        "Processes.FiniteDynamics.hawkesUpdate"
+      ],
+      "theorems": [
+        "AxiomGP.Processes.FiniteDynamics.hawkes_aboveBaseline"
+      ],
+      "assumptions": "Nonnegative decay/excitation; old intensity above baseline.",
+      "next": "Exponential evaluator, counting law and simulation."
+    },
+    {
+      "id": "SD-020",
+      "family": "sde",
+      "scope": "Pathwise implicit linear Euler reference",
+      "level": "L2",
+      "modules": [
+        "SDE/Implicit"
+      ],
+      "definitions": [
+        "SDE.implicitMatrix",
+        "SDE.implicitEuler"
+      ],
+      "theorems": [
+        "AxiomGP.SDE.implicitEuler_residual"
+      ],
+      "assumptions": "Exact rational linear solve with supplied increments.",
+      "next": "Stiff stability, strong/weak convergence and Brownian path semantics."
+    },
+    {
+      "id": "SD-021",
+      "family": "sde",
+      "scope": "Additive-noise Heun step and limiting identities",
+      "level": "L2",
+      "modules": [
+        "SDE/Implicit"
+      ],
+      "definitions": [
+        "SDE.additiveHeun"
+      ],
+      "theorems": [
+        "AxiomGP.SDE.additiveHeun_constant",
+        "AxiomGP.SDE.additiveHeun_zero"
+      ],
+      "assumptions": "Supplied increments and constant diffusion.",
+      "next": "General stochastic RK order conditions and convergence."
+    },
+    {
+      "id": "NG-020",
+      "family": "likelihoods",
+      "scope": "Finite Bayes and bounded Bernoulli probability",
+      "level": "L2",
+      "modules": [
+        "Likelihoods/FiniteBayes"
+      ],
+      "definitions": [
+        "Likelihoods.FiniteBayes.bernoulli",
+        "Likelihoods.FiniteBayes.evidence",
+        "Likelihoods.FiniteBayes.update"
+      ],
+      "theorems": [
+        "AxiomGP.Likelihoods.FiniteBayes.bernoulli_nonnegative",
+        "AxiomGP.Likelihoods.FiniteBayes.update_simplex",
+        "AxiomGP.Likelihoods.FiniteBayes.update_balance"
+      ],
+      "assumptions": "Normalized nonnegative prior and nonnegative likelihood; positive evidence.",
+      "next": "Real log likelihoods, Poisson/Student-t, posterior integration."
+    },
+    {
+      "id": "NG-021",
+      "family": "likelihoods",
+      "scope": "Checked local Laplace quadratic covariance and mean",
+      "level": "L2",
+      "modules": [
+        "Likelihoods/FiniteBayes"
+      ],
+      "definitions": [
+        "Likelihoods.FiniteBayes.laplace"
+      ],
+      "theorems": [
+        "AxiomGP.Likelihoods.FiniteBayes.laplace_covariance"
+      ],
+      "assumptions": "Checked positive-pivot LDL and inverse; supplied score and Hessian.",
+      "next": "Mode convergence, normalized Laplace law, EP, VI, INLA."
+    },
+    {
+      "id": "PN-020",
+      "family": "probabilistic numerics",
+      "scope": "Scalar observation variance reduction",
+      "level": "L2",
+      "modules": [
+        "ProbabilisticNumerics/Design"
+      ],
+      "definitions": [
+        "ProbabilisticNumerics.Design.reduction",
+        "ProbabilisticNumerics.Design.updatedVariance"
+      ],
+      "theorems": [
+        "AxiomGP.ProbabilisticNumerics.Design.reduction_nonnegative",
+        "AxiomGP.ProbabilisticNumerics.Design.updatedVariance_bounds"
+      ],
+      "assumptions": "Positive innovation variance; reject negative resulting variance.",
+      "next": "Design across batches, continuous functionals, Bayesian optimization."
+    },
+    {
+      "id": "PN-021",
+      "family": "probabilistic numerics",
+      "scope": "Finite averages and pathwise two-level correction",
+      "level": "L2",
+      "modules": [
+        "ProbabilisticNumerics/Design"
+      ],
+      "definitions": [
+        "ProbabilisticNumerics.Design.average",
+        "ProbabilisticNumerics.Design.correction"
+      ],
+      "theorems": [
+        "AxiomGP.ProbabilisticNumerics.Design.average_nonnegative",
+        "AxiomGP.ProbabilisticNumerics.Design.correction_telescopes"
+      ],
+      "assumptions": "Nonempty finite samples for average.",
+      "next": "Sampling-law unbiasedness, variance reduction, MLMC convergence."
+    },
+    {
+      "id": "LA-027",
+      "family": "linear",
+      "scope": "Guarded PCG and checked Jacobi application",
+      "level": "L2",
+      "modules": [
+        "Solvers/Preconditioned"
+      ],
+      "definitions": [
+        "Solvers.PCG.start",
+        "Solvers.PCG.step",
+        "Solvers.PCG.run",
+        "Solvers.PCG.solve",
+        "Solvers.PCG.jacobi"
+      ],
+      "theorems": [
+        "AxiomGP.Solvers.PCG.solve_residual",
+        "AxiomGP.Solvers.PCG.jacobi_residual"
+      ],
+      "assumptions": "Exact operator application and finite budget; checked final residual.",
+      "next": "SPD and linearity contracts, convergence, block CG/MINRES/GMRES."
+    },
+    {
+      "id": "IO-021",
+      "family": "interop",
+      "scope": "Validated provider dispatch and fallback with residual check",
+      "level": "L2",
+      "modules": [
+        "Interop/CheckedDispatch"
+      ],
+      "definitions": [
+        "Interop.CheckedDispatch.eligible",
+        "Interop.CheckedDispatch.dispatch"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.CheckedDispatch.dispatch_sound"
+      ],
+      "assumptions": "Metadata capability/budget checks plus independent exact residual.",
+      "next": "External backend identity, authentic receipts, native adapter integration."
+    },
+    {
+      "id": "IO-022",
+      "family": "interop",
+      "scope": "Minimum declared-cost compatible provider selection",
+      "level": "L2",
+      "modules": [
+        "Interop/Selection"
+      ],
+      "definitions": [
+        "Interop.Selection.best"
+      ],
+      "theorems": [
+        "AxiomGP.Interop.Selection.best_eligible",
+        "AxiomGP.Interop.Selection.best_none",
+        "AxiomGP.Interop.Selection.best_minimum"
+      ],
+      "assumptions": "Finite candidate list; declared metadata and cost, not measured runtime.",
+      "next": "Measured costs, actual memory proof, model exactness and ABI contracts."
+    },
+    {
+      "id": "SS-023",
+      "family": "state-space",
+      "scope": "Real half-integer Matern process-noise PSD via dissipative energy",
+      "level": "L2",
+      "modules": [
+        "StateSpace/MaternNoise"
+      ],
+      "definitions": [
+        "StateSpace.Stationary.energy32",
+        "StateSpace.Stationary.energy52"
+      ],
+      "theorems": [
+        "AxiomGP.StateSpace.Stationary.energy32_deriv",
+        "AxiomGP.StateSpace.Stationary.energy32_antitone",
+        "AxiomGP.StateSpace.Stationary.energy32_noise",
+        "AxiomGP.StateSpace.Stationary.m32_noise_psd",
+        "AxiomGP.StateSpace.Stationary.energy52_deriv",
+        "AxiomGP.StateSpace.Stationary.energy52_antitone",
+        "AxiomGP.StateSpace.Stationary.energy52_noise",
+        "AxiomGP.StateSpace.Stationary.m52_noise_psd"
+      ],
+      "assumptions": "Real exact dimensionless transition; nonnegative time and variance.",
+      "next": "Executable transition enclosures, floating-point correspondence and full conditional laws."
     }
   ]
 }

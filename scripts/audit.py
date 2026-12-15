@@ -159,11 +159,23 @@ def main():
     for n,vals in receipts.items():
         if unexpected:=set(vals)-allowed:
             errors.append(f'{n}: unapproved axioms {sorted(unexpected)}')
-    fixture=ROOT/'lean/AxiomGPTests/Reference.lean'
-    test=run(cmd,fixture,out/'regression.log')
-    guard_count=len(re.findall(r'^#guard\b',strip_comments(fixture.read_text(encoding='utf-8')),re.M))
-    if test.returncode:
-        errors.append('Reference fixtures failed')
+    fixtures=sorted((ROOT/'lean/AxiomGPTests').glob('*.lean'))
+    guard_count=0
+    guard_passed=0
+    guard_time=0.0
+    fixture_reports=[]
+    for fixture in fixtures:
+        count=len(re.findall(r'^#guard\b',strip_comments(fixture.read_text(encoding='utf-8')),re.M))
+        test=run(cmd,fixture,out/f'regression-{fixture.stem}.log')
+        guard_count+=count
+        guard_time+=test.duration
+        if test.returncode:
+            errors.append(f'Reference fixtures failed: {fixture.name}')
+        else:
+            guard_passed+=count
+        fixture_reports.append({'file':fixture.name,'guards':count,'passed':test.returncode==0})
+    if not fixtures:
+        errors.append('No reference fixture files found')
     try:
         revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True,stderr=subprocess.DEVNULL).strip()
     except subprocess.CalledProcessError:
@@ -175,11 +187,11 @@ def main():
             errors.append(f'Unknown scope in roadmap {x["id"]}')
     report={'schema':2,'round':levels['round'],'passed':not errors,'git_revision':revision,
         'theorems_expected':len(names),'theorems_receipted':len(receipts),'theorems':receipts,
-        'reference_guards':guard_count,'reference_guards_passed':guard_count if not test.returncode else None,
+        'reference_guards':guard_count,'reference_guards_passed':guard_passed,'fixture_reports':fixture_reports,
         'scoped_levels':{level:sum(x['level']==level for x in levels['algorithms']) for level in ['L0','L1','L2']},
         'roadmap_status':dict(Counter(x['status'] for x in subjects)),
         'unexpected_axioms':sorted({a for vals in receipts.values() for a in vals}-allowed),
-        'timings_seconds':{'axiom_audit':res.duration,'reference_guards':test.duration},
+        'timings_seconds':{'axiom_audit':res.duration,'reference_guards':guard_time},
         'source_sha256':hashes,'manifest_sha256':{f:sha(ROOT/f) for f in ['lean-toolchain','lakefile.toml','lake-manifest.json','verification/current.json','verification/theorems.json','research/roadmap.json']},'errors':errors}
     (out/'report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k not in {'theorems','source_sha256','manifest_sha256'}},indent=2),flush=True)

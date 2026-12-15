@@ -72,3 +72,14 @@ import AxiomGP.StateSpace.Information
 import AxiomGP.StateSpace.Iterated
 import AxiomGP.StateSpace.PointFilter
 import AxiomGP.StateSpace.ScalarScan
+import AxiomGP.Approximation.StructuredUpdates
+import AxiomGP.Structured.Probing
+import AxiomGP.GMRF.SpatialPrecision
+import AxiomGP.Geostatistics.FiniteFields
+import AxiomGP.Processes.FiniteDynamics
+import AxiomGP.SDE.Implicit
+import AxiomGP.Likelihoods.FiniteBayes
+import AxiomGP.ProbabilisticNumerics.Design
+import AxiomGP.Solvers.Preconditioned
+import AxiomGP.Interop.CheckedDispatch
+import AxiomGP.Interop.Selection
