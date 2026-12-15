@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "description": "Delivery status only, not a proof level. Update when actual native code or bindings are introduced.",
+  "targets": [
+    {"id": "rust", "subject": "Rust native algorithms and ABI", "status": "planned", "source": "rust/README.md"},
+    {"id": "python", "subject": "Python bindings", "status": "planned", "source": "bindings/python/README.md"},
+    {"id": "r", "subject": "R bindings", "status": "planned", "source": "bindings/r/README.md"},
+    {"id": "julia", "subject": "Julia bindings", "status": "planned", "source": "bindings/julia/README.md"}
+  ]
+}

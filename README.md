@@ -1,6 +1,25 @@
 # AxiomGP
 
-A Lean-first scientific computing project for Gaussian processes, stochastic processes, random fields, filtering, smoothing and structured probabilistic computation. **Round 0015: Lean only. 109 scoped L2 components (including analytic Matérn noise PSD); one real-valued transition specification remains L0 pending an executable enclosure evaluator.** Rust algorithms and Python/R/Julia bindings are planned, not implemented. Verification is incremental; this repository does not yet claim production-level formally verified inference.
+A Lean-first scientific computing project for Gaussian processes, stochastic processes, random fields, filtering, smoothing and structured probabilistic computation. Verification is incremental; the current proof levels and planned native/language targets are shown below. This repository does not yet claim production-level formally verified inference.
+
+<!-- AXIOMGP-PROGRESS:BEGIN -->
+## Library progress
+
+**Round 0015** — 146 research subjects, 110 scoped verification entries, 439 registered theorems.
+
+[![AxiomGP full-library progress](docs/progress.svg)](docs/progress.html)
+
+**Scope levels:** L0: 1 · L1: 0 · L2: 109 · L3: 0 · L4: 0.
+
+**Research subjects:** 11 complete reference claims · 97 partial · 38 planned.
+
+**Other delivery targets:** 36 benchmark adapters and 4 native/language targets (not proof levels).
+
+Green = L4; purple = L3; blue = L2; amber = L1; slate = L0; grey outline = planned. Outlined numbered circles mean partial coverage. Counts describe the committed manifests, not a new successful proof audit or a percentage of the entire project. Roadmap subjects and proof scopes overlap; do not add them together.
+
+[Interactive offline HTML](docs/progress.html) — download and open locally for search, filters, item details, theorem names and next obligations. GitHub renders the SVG directly in this README; it does not execute the HTML file from the repository view. See [progress maintenance](docs/progress.md).
+
+<!-- AXIOMGP-PROGRESS:END -->
 
 ## Build and audit
 
@@ -12,7 +31,10 @@ lake --version
 lake exe cache get
 lake build
 python3 scripts/audit.py
+python3 scripts/progress.py --check
 ```
+
+After a manifest change, regenerate the README visualization and offline dashboard with `python3 scripts/progress.py` before committing.
 
 The `Lean CI and proof audit` workflow also runs on push, PR and manual dispatch with no parameters. It produces one `zip-axiomgp-audit-...` artifact containing a single evidence ZIP, including available failure logs. Every run audits the complete registered theorem inventory and regression suite, not just the latest round. Do not upgrade the toolchain without reviewing proof and dependency changes.
 
@@ -38,7 +60,7 @@ def model : GaussianProcesses.Model ℚ ℚ :=
 - `lean/AxiomGP`: kernels, GP/BLUP, state space, splines, precision fields, structured approximations, processes, SDE/SPDE, local non-Gaussian and probabilistic numerics.
 - `lean/AxiomGPTests`: executable fixtures including singular matrices, duplicate observations, invalid neighbors and bad provider output.
 - `verification/current.json` and `theorems.json`: scoped proof claims and theorem inventory. `research/roadmap.json`: planned and partially covered research subjects; these are not family-wide certification.
-- `benchmarks/registry.json`: extensible external black-box targets including GPy, GPyTorch and GPflow; no benchmark adapters yet.
-- `rust/`, `bindings/python/`, `bindings/r/`, `bindings/julia/`: reserved design boundaries.
+- `benchmarks/registry.json`: extensible external black-box targets including GPy, GPyTorch and GPflow; see the benchmark delivery statuses in the dashboard.
+- `rust/`, `bindings/python/`, `bindings/r/`, `bindings/julia/`: native and language delivery boundaries.
 
-Read [Rounds 0009–0015](docs/round-0009-0015.md), [Rounds 0006–0008](docs/round-0006-0008.md), [Round 0005](docs/round-0005.md), [Round 0004](docs/round-0004.md), [interoperability](docs/interoperability.md), [architecture](docs/architecture.md), [verification policy](docs/verification.md), and [research registry](research/README.md). AxiomAD, AxiomInfer and AxiomGeo adapters are optional future integrations, not dependencies of the Lean build. No L4 native claims. License choice is pending repository-owner selection.
+Read [Rounds 0009–0015](docs/round-0009-0015.md), [Rounds 0006–0008](docs/round-0006-0008.md), [Round 0005](docs/round-0005.md), [Round 0004](docs/round-0004.md), [interoperability](docs/interoperability.md), [architecture](docs/architecture.md), [verification policy](docs/verification.md), and [research registry](research/README.md). AxiomAD, AxiomInfer and AxiomGeo adapters are optional future integrations, not dependencies of the Lean build. License choice is pending repository-owner selection.

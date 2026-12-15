@@ -33,6 +33,12 @@ def main():
                 z.write(path, 'audit/' + path.relative_to(evidence).as_posix())
         for rel in ['lean-toolchain', 'lakefile.toml', 'lake-manifest.json', 'verification/current.json', 'verification/theorems.json', 'research/roadmap.json']:
             z.write(ROOT / rel, 'manifests/' + rel)
+        for rel in ['benchmarks/registry.json', 'verification/delivery.json']:
+            if (ROOT / rel).is_file():
+                z.write(ROOT / rel, 'manifests/' + rel)
+        for rel in ['docs/progress.svg', 'docs/progress.html']:
+            if (ROOT / rel).is_file():
+                z.write(ROOT / rel, 'progress/' + Path(rel).name)
     print(a.out)
 
 if __name__ == '__main__':
