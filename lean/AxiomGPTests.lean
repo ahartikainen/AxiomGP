@@ -6,3 +6,5 @@ import AxiomGPTests.Campaign0026
 
 import AxiomGPTests.Campaign0027
 import AxiomGPTests.Campaign0028
+import AxiomGPTests.Campaign0029
+import AxiomGPTests.Campaign0029Variational

@@ -1,6 +1,6 @@
 # L2 closure register
 
-Round 0028. 146 research subjects: 16 complete scoped reference claims, 128 partial, 2 planned.
+Round 0029. 146 research subjects: 18 complete scoped reference claims, 126 partial, 2 planned.
 
 This is a work register, not a proof audit. L2 means an executable reference and structural invariants under stated assumptions; L3 probability-law/convergence claims and L4 native/IEEE correspondence remain separate. The linked scope descriptions and `next` fields are recorded verbatim as evidence and follow-up obligations. Some follow-up obligations belong to later levels. A partial subject must not be promoted merely because a linked scope is L2. Review the subject-specific remaining algorithm coverage and explicitly justify promotion in the roadmap.
 
@@ -18,15 +18,16 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R01-02 — Gaussian disintegration and conditional law
 
-**Status:** `partial_L2`. **Scopes:** GA-003, GA-004, GA-006, GP-004, GP-005, GA-008, GA-009.
+**Status:** `partial_L2`. **Scopes:** GA-003, GA-004, GA-006, GP-004, GP-005, GA-008, GA-009, GA-010.
 
 - **GA-003** — conditioning gain residual, Joseph PSD and subtractive covariance identity. Next: Conditional probability law and native correspondence.
-- **GA-004** — supported degenerate moment conditioning and gain-choice invariance. Next: Conditional law on support, pseudoinverse/minimum norm and support completeness; joint PSD and covariance reduction now covered by GA-008/009.
+- **GA-004** — supported degenerate moment conditioning and gain-choice invariance. Next: Conditional law on support and rank-solver totality; canonical pseudoinverse support and minimum-norm witness now covered by GA-010, joint PSD and covariance reduction by GA-008/009.
 - **GA-006** — rectangular linear and affine Gaussian law pushforward and cross covariance. Next: Extend to joint conditional probability kernels and path-space laws.
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
-- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel, completeness of support and pseudoinverse construction.
+- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel and rank-solver completeness; pseudoinverse construction and conditional support equivalence now covered by GA-010.
 - **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
+- **GA-010** — Canonical supported degenerate conditioning with Moore-Penrose inverse. Next: Conditional measure and support/disintegration law; rank-solver totality and floating-point stability.
 
 ### R01-03 — Kolmogorov projective consistency
 
@@ -37,15 +38,21 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R01-04 — degenerate/pseudoinverse Gaussian conditioning
 
-**Status:** `partial_L2`. **Scopes:** GA-004, LA-004, GA-006, GP-004, GA-008, GA-009, LA-028.
+**Status:** `reference_L2`. **Scopes:** GA-004, LA-004, GA-006, GP-004, GA-008, GA-009, LA-028, LA-030, GA-010.
 
-- **GA-004** — supported degenerate moment conditioning and gain-choice invariance. Next: Conditional law on support, pseudoinverse/minimum norm and support completeness; joint PSD and covariance reduction now covered by GA-008/009.
-- **LA-004** — rank-aware rational solve: returned solution satisfies possibly singular system. Next: Completeness, null-space characterization and pseudoinverse.
+The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
+
+**Completion boundary:** Finite exact reference only: checked rectangular Moore-Penrose inverse and minimum-norm solution, equivalent compatibility tests given a certified inverse, canonical supported Gaussian moment update, agreement with rank-aware conditioning and joint-PSD preservation. Total rank-solver acceptance, conditional probability laws and native numerical stability remain separate.
+
+- **GA-004** — supported degenerate moment conditioning and gain-choice invariance. Next: Conditional law on support and rank-solver totality; canonical pseudoinverse support and minimum-norm witness now covered by GA-010, joint PSD and covariance reduction by GA-008/009.
+- **LA-004** — rank-aware rational solve: returned solution satisfies possibly singular system. Next: Completeness of rank solve and null-space characterization; LA-030 now supplies the checked Moore-Penrose reference and minimum-norm proofs.
 - **GA-006** — rectangular linear and affine Gaussian law pushforward and cross covariance. Next: Extend to joint conditional probability kernels and path-space laws.
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
-- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel, completeness of support and pseudoinverse construction.
+- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel and rank-solver completeness; pseudoinverse construction and conditional support equivalence now covered by GA-010.
 - **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
 - **LA-028** — Checked semidefinite LDL with zero pivots and weighted covariance factors. Next: Factorization completeness and native stability.
+- **LA-030** — Checked rectangular Moore-Penrose inverse and minimum-norm least squares. Next: Prove rank-solver totality for consistent systems; stable rank-revealing numerical factorization.
+- **GA-010** — Canonical supported degenerate conditioning with Moore-Penrose inverse. Next: Conditional measure and support/disintegration law; rank-solver totality and floating-point stability.
 
 ### R01-05 — intrinsic generalized covariance and improper priors
 
@@ -55,9 +62,10 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R01-06 — real density/log determinant and gradients
 
-**Status:** `partial_L2`. **Scopes:** GP-002.
+**Status:** `partial_L2`. **Scopes:** GP-002, GP-033.
 
 - **GP-002** — likelihood sufficient statistics and exact positive LDL determinant. Next: Real Gaussian log density, log determinant, gradients and numerical bounds.
+- **GP-033** — Finite Gaussian mean and covariance objective optimum via trace-logdet gap. Next: Derive probability-law ELBO integration and connect existing ELBO statistics, prove certificate completeness and gradients; certified log evaluation.
 
 ### R01-07 — conditional simulation law and RNG
 
@@ -343,12 +351,14 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-02 — ordinary/universal constrained BLUP variance
 
-**Status:** `reference_L2`. **Scopes:** KR-002, KR-003.
+**Status:** `reference_L2`. **Scopes:** KR-002, KR-003, LA-030, GA-010.
 
 The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
 
 - **KR-002** — ordinary/universal drift constraints and constrained BLUP optimality for successful KKT solves. Next: Full-rank and singular acceptance, variance formula, law equivalence and intrinsic kriging.
 - **KR-003** — Rank-aware ordinary/universal constrained BLUP and kriging variance. Next: Solver completeness and native numeric tolerance/error; intrinsic generalized covariance and statistical estimation assumptions.
+- **LA-030** — Checked rectangular Moore-Penrose inverse and minimum-norm least squares. Next: Prove rank-solver totality for consistent systems; stable rank-revealing numerical factorization.
+- **GA-010** — Canonical supported degenerate conditioning with Moore-Penrose inverse. Next: Conditional measure and support/disintegration law; rank-solver totality and floating-point stability.
 
 ### R05-03 — co-kriging and block kriging
 
@@ -425,12 +435,13 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R05-13 — Matheron pathwise conditioning and efficient conditional draws
 
-**Status:** `partial_L2`. **Scopes:** GP-004, GP-005, GA-008, GA-009.
+**Status:** `partial_L2`. **Scopes:** GP-004, GP-005, GA-008, GA-009, GA-010.
 
 - **GP-004** — checked pathwise conditioning, residual covariance, PSD and orthogonality. Next: Conditional law and efficient conditional sampling with certified RNG.
 - **GP-005** — Gaussian law of pathwise update and residual independence. Next: Disintegration, observation support and native sampling.
-- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel, completeness of support and pseudoinverse construction.
+- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel and rank-solver completeness; pseudoinverse construction and conditional support equivalence now covered by GA-010.
 - **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
+- **GA-010** — Canonical supported degenerate conditioning with Moore-Penrose inverse. Next: Conditional measure and support/disintegration law; rank-solver totality and floating-point stability.
 
 ### R05-14 — sequential Gaussian and direct sequential simulation
 
@@ -522,12 +533,13 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-01 — Cholesky and sparse Cholesky
 
-**Status:** `partial_L2`. **Scopes:** LA-003, ST-003, ST-004, LA-028.
+**Status:** `partial_L2`. **Scopes:** LA-003, ST-003, ST-004, LA-028, ST-008.
 
 - **LA-003** — positive LDL factor reconstruction and determinant identity. Next: Prove acceptance on all SPD inputs; native square-root implementation.
 - **ST-003** — Rank-space semiseparable LDL recurrence with verified factor reconstruction. Next: Prove recurrence acceptance for all SPD inputs and generator triangular recurrence equivalence (ST-004 supplies a residual-checked solve); native complexity and floating-point guarantees.
 - **ST-004** — Semiseparable generator forward/backward substitutions and residual-checked solve. Next: Triangular recurrence correctness for all admissible factors, SPD totality and native performance.
 - **LA-028** — Checked semidefinite LDL with zero pivots and weighted covariance factors. Next: Factorization completeness and native stability.
+- **ST-008** — Symbolic elimination fill and checked masked LDL factorization. Next: Prove symbolic closure and factorization acceptance for all admissible SPD inputs; sparse compressed storage, ordering and numerical complexity.
 
 ### R06-02 — celerite semiseparable solve
 
@@ -567,19 +579,25 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-07 — PCG/Lanczos/logdet
 
-**Status:** `partial_L2`. **Scopes:** LA-007, LA-027.
+**Status:** `partial_L2`. **Scopes:** LA-007, LA-027, LA-029, LA-031, LA-032, LA-033.
 
 - **LA-007** — matrix-free bounded-iteration rational CG with checked exact residual. Next: Convergence for SPD linear operators, PCG, tolerances and numerical bounds.
-- **LA-027** — Guarded PCG and checked Jacobi application. Next: SPD and linearity contracts, convergence, block CG/MINRES/GMRES.
+- **LA-027** — Guarded PCG and checked Jacobi application. Next: SPD and linearity contracts, block CG and convergence; LA-031/032 supply residual-error and finite GMRES/Galerkin optimality references.
+- **LA-029** — Exact rational finite Euclidean and energy identities. Next: Connect exact identities to verified floating-point bounds.
+- **LA-031** — Exact line minimization and coercive residual-error certificates. Next: Certified coercivity estimators and iterative convergence, native residual evaluation.
+- **LA-032** — Finite Krylov GMRES minimum residual and Galerkin energy-optimal reference. Next: Arnoldi and short-recurrence MINRES, block methods, convergence and stable native implementation.
+- **LA-033** — Rational unnormalized Lanczos recurrence with adjacent orthogonality. Next: Full Krylov orthogonality, Ritz and quadrature error/convergence, numerical reorthogonalization.
 
 ### R06-08 — inducing FITC/VFE/SVGP
 
-**Status:** `partial_L2`. **Scopes:** AP-001, GP-024, GP-026, GP-027.
+**Status:** `partial_L2`. **Scopes:** AP-001, GP-024, GP-026, GP-027, GP-032, GP-033.
 
 - **AP-001** — finite basis covariance and inducing decomposition identity. Next: Residual PSD, approximation bounds, HSGP, FITC/VFE/SVGP objectives and gradients.
 - **GP-024** — FITC residual diagonal and Gaussian VFE trace component. Next: Full VFE/SVGP objective, residual PSD from inducing law, variational gradients.
-- **GP-026** — Gaussian sparse variational residual and complete finite objective statistics. Next: Prove the probability-law ELBO integration theorem, certified log evaluation, and variational covariance optimum/gradients.
-- **GP-027** — Checked Gaussian variational mean normal equations. Next: Full optimizer theorem and general likelihood/online updates.
+- **GP-026** — Gaussian sparse variational residual and complete finite objective statistics. Next: Prove probability-law ELBO integration, connect the natural-parameter objective of GP-032/033 to the ELBO statistics, certified log evaluation and gradients.
+- **GP-027** — Checked Gaussian variational mean normal equations. Next: GP-032/033 supply finite canonical posterior mean/covariance optimum and additive statistics; link objectives, general likelihood and stochastic online updates.
+- **GP-032** — Additive Gaussian linear-site sufficient statistics and exact posterior mean optimization. Next: Probabilistic inducing-site bridge, stochastic minibatch and general-likelihood objectives, native precision evaluation.
+- **GP-033** — Finite Gaussian mean and covariance objective optimum via trace-logdet gap. Next: Derive probability-law ELBO integration and connect existing ELBO statistics, prove certificate completeness and gradients; certified log evaluation.
 
 ### R06-09 — HSGP/KL and random Fourier features
 
@@ -631,10 +649,16 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-16 — selected sparse inversion and marginal variances
 
-**Status:** `partial_L2`. **Scopes:** GF-019, GF-022.
+**Status:** `reference_L2`. **Scopes:** GF-019, GF-022, ST-008, GF-025.
+
+The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
+
+**Completion boundary:** Finite exact reference only: symbolic masked LDL, descending selected recurrence, checked dependency closure and proof of correspondence on selected inverse entries. The reference returns failure for invalid certificates. Automatic mask completeness, unconditional acceptance and native sparse complexity remain open.
 
 - **GF-019** — Selected inverse-column solve and covariance extraction. Next: Selected inversion recurrence (Takahashi), sparse diagonal and selected-inverse bounds.
-- **GF-022** — Descending Takahashi-style LDL inverse recurrence and checked marginal variances. Next: Prove recurrence completeness and sparse elimination dependency closure; native selected inversion.
+- **GF-022** — Descending Takahashi-style LDL inverse recurrence and checked marginal variances. Next: GF-025 supplies selected recurrence correspondence and checked dependency closure; prove automatic symbolic closure/totality and native selected inversion.
+- **ST-008** — Symbolic elimination fill and checked masked LDL factorization. Next: Prove symbolic closure and factorization acceptance for all admissible SPD inputs; sparse compressed storage, ordering and numerical complexity.
+- **GF-025** — Dependency-closed selected Takahashi inverse recurrence. Next: Prove automatic mask closure/acceptance for all SPD inputs; native sparse storage and complexity.
 
 ### R06-17 — incremental rank updates and downdates
 
@@ -645,28 +669,38 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-18 — pivoted Cholesky and structured preconditioning
 
-**Status:** `partial_L2`. **Scopes:** LA-027, GP-030.
+**Status:** `partial_L2`. **Scopes:** LA-027, GP-030, ST-010, LA-031.
 
-- **LA-027** — Guarded PCG and checked Jacobi application. Next: SPD and linearity contracts, convergence, block CG/MINRES/GMRES.
+- **LA-027** — Guarded PCG and checked Jacobi application. Next: SPD and linearity contracts, block CG and convergence; LA-031/032 supply residual-error and finite GMRES/Galerkin optimality references.
 - **GP-030** — Checked rank downdate inverse and covariance pivot deflation. Next: Completeness of safe downdate, pivot selection and full low-rank factor reconstruction.
+- **ST-010** — Greedy positive-diagonal covariance deflation and trace-residual factor certificate. Next: Prove full-rank completion and spectral/trace convergence; structured preconditioner construction and native complexity.
+- **LA-031** — Exact line minimization and coercive residual-error certificates. Next: Certified coercivity estimators and iterative convergence, native residual evaluation.
 
 ### R06-19 — block CG, MINRES and GMRES provider contracts
 
-**Status:** `partial_L2`. **Scopes:** LA-027.
+**Status:** `partial_L2`. **Scopes:** LA-027, LA-030, LA-031, LA-032.
 
-- **LA-027** — Guarded PCG and checked Jacobi application. Next: SPD and linearity contracts, convergence, block CG/MINRES/GMRES.
+- **LA-027** — Guarded PCG and checked Jacobi application. Next: SPD and linearity contracts, block CG and convergence; LA-031/032 supply residual-error and finite GMRES/Galerkin optimality references.
+- **LA-030** — Checked rectangular Moore-Penrose inverse and minimum-norm least squares. Next: Prove rank-solver totality for consistent systems; stable rank-revealing numerical factorization.
+- **LA-031** — Exact line minimization and coercive residual-error certificates. Next: Certified coercivity estimators and iterative convergence, native residual evaluation.
+- **LA-032** — Finite Krylov GMRES minimum residual and Galerkin energy-optimal reference. Next: Arnoldi and short-recurrence MINRES, block methods, convergence and stable native implementation.
 
 ### R06-20 — Hutchinson/Hutch++ trace estimators and stochastic Lanczos quadrature
 
-**Status:** `partial_L2`. **Scopes:** LA-026.
+**Status:** `partial_L2`. **Scopes:** LA-026, LA-033, ST-009.
 
 - **LA-026** — Exact weighted trace probing with identity second moment. Next: Random probing law, Hutch++ variance, concentration, Lanczos quadrature.
+- **LA-033** — Rational unnormalized Lanczos recurrence with adjacent orthogonality. Next: Full Krylov orthogonality, Ritz and quadrature error/convergence, numerical reorthogonalization.
+- **ST-009** — Orthogonal projector trace decomposition and supplied-probe Hutch++ reference. Next: Random-probe law, unbiasedness/variance, stochastic Lanczos quadrature and native matrix-free execution.
 
 ### R06-21 — BBMM matrix-free GP inference and LOVE predictive variance
 
-**Status:** `partial_L2`. **Scopes:** LA-027.
+**Status:** `partial_L2`. **Scopes:** LA-027, LA-031, LA-032, ST-010.
 
-- **LA-027** — Guarded PCG and checked Jacobi application. Next: SPD and linearity contracts, convergence, block CG/MINRES/GMRES.
+- **LA-027** — Guarded PCG and checked Jacobi application. Next: SPD and linearity contracts, block CG and convergence; LA-031/032 supply residual-error and finite GMRES/Galerkin optimality references.
+- **LA-031** — Exact line minimization and coercive residual-error certificates. Next: Certified coercivity estimators and iterative convergence, native residual evaluation.
+- **LA-032** — Finite Krylov GMRES minimum residual and Galerkin energy-optimal reference. Next: Arnoldi and short-recurrence MINRES, block methods, convergence and stable native implementation.
+- **ST-010** — Greedy positive-diagonal covariance deflation and trace-residual factor certificate. Next: Prove full-rank completion and spectral/trace convergence; structured preconditioner construction and native complexity.
 
 ### R06-22 — contour-integral quadrature for matrix functions and sampling
 
@@ -682,9 +716,11 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R06-24 — online variational conditioning
 
-**Status:** `partial_L2`. **Scopes:** GP-028.
+**Status:** `partial_L2`. **Scopes:** GP-028, GP-032, GP-033.
 
 - **GP-028** — Fixed-feature canonical Gaussian batch assimilation. Next: Online feature adaptation, forgetting, variational objective and non-Gaussian updates.
+- **GP-032** — Additive Gaussian linear-site sufficient statistics and exact posterior mean optimization. Next: Probabilistic inducing-site bridge, stochastic minibatch and general-likelihood objectives, native precision evaluation.
+- **GP-033** — Finite Gaussian mean and covariance objective optimum via trace-logdet gap. Next: Derive probability-law ELBO integration and connect existing ELBO statistics, prove certificate completeness and gradients; certified log evaluation.
 
 ### R06-25 — LatticeKrig and fixed-rank multiresolution models
 
@@ -900,12 +936,14 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R10-03 — Laplace, EP, VI and INLA
 
-**Status:** `partial_L2`. **Scopes:** NG-001, NG-021, NG-022, NG-024.
+**Status:** `partial_L2`. **Scopes:** NG-001, NG-021, NG-022, NG-024, GP-032, GP-033.
 
 - **NG-001** — local quadratic Newton direction residual. Next: Concrete likelihoods, derivatives, Laplace normalization, EP, VI, INLA, non-Gaussian inference.
 - **NG-021** — Checked local Laplace quadratic covariance and mean. Next: Mode convergence, normalized Laplace law, EP, VI, INLA.
 - **NG-022** — Finite scalar EP cavity, tilted-moment projection and positive-precision damping. Next: Automatic likelihood quadrature, evidence, convergence and multivariate EP; bounded multi-site sweeps in NG-024.
 - **NG-024** — Bounded multi-site scalar EP sweeps with exact cavity accounting and positive posterior precision. Next: Automatic tilted likelihood quadrature, evidence, convergence and multivariate EP.
+- **GP-032** — Additive Gaussian linear-site sufficient statistics and exact posterior mean optimization. Next: Probabilistic inducing-site bridge, stochastic minibatch and general-likelihood objectives, native precision evaluation.
+- **GP-033** — Finite Gaussian mean and covariance objective optimum via trace-logdet gap. Next: Derive probability-law ELBO integration and connect existing ELBO statistics, prove certificate completeness and gradients; certified log evaluation.
 
 ### R10-04 — multi-output/warped/deep GP
 
@@ -933,9 +971,11 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R11-02 — probabilistic ODE/PDE and linear solves
 
-**Status:** `partial_L2`. **Scopes:** PN-022.
+**Status:** `partial_L2`. **Scopes:** PN-022, LA-031, LA-032.
 
 - **PN-022** — Noise-free finite Gaussian collocation with supported observations and observed-direction zero variance. Next: ODE/PDE-specific bases/operators, probability-law semantics and continuum error.
+- **LA-031** — Exact line minimization and coercive residual-error certificates. Next: Certified coercivity estimators and iterative convergence, native residual evaluation.
+- **LA-032** — Finite Krylov GMRES minimum residual and Galerkin energy-optimal reference. Next: Arnoldi and short-recurrence MINRES, block methods, convergence and stable native implementation.
 
 ### R11-03 — Bayesian inverse problems
 
@@ -1004,7 +1044,7 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R12-04 — exactness/error certificates and planner
 
-**Status:** `partial_L2`. **Scopes:** IO-002, IO-013, IO-014, IO-021, IO-022, IO-023.
+**Status:** `partial_L2`. **Scopes:** IO-002, IO-013, IO-014, IO-021, IO-022, IO-023, LA-031.
 
 - **IO-002** — planner checks declared exactness, error and memory eligibility. Next: Verify provider bounds, actual memory and optimal scheduling.
 - **IO-013** — checked deterministic componentwise error and composition. Next: Actual model/numerical errors and probabilistic bounds, physical units and native correspondence.
@@ -1012,6 +1052,7 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 - **IO-021** — Validated provider dispatch and fallback with residual check. Next: External backend identity, authentic receipts, native adapter integration.
 - **IO-022** — Minimum declared-cost compatible provider selection. Next: Measured costs, actual memory proof, model exactness and ABI contracts.
 - **IO-023** — Unique task ownership and checked worker memory capacity. Next: Generate feasible balanced plans, execution correspondence and real allocation overhead.
+- **LA-031** — Exact line minimization and coercive residual-error certificates. Next: Certified coercivity estimators and iterative convergence, native residual evaluation.
 
 ### R12-05 — native extraction/IEEE correspondence
 
@@ -1035,13 +1076,14 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R12-08 — provider-independent supported moment conditioning
 
-**Status:** `reference_L2`. **Scopes:** IO-004, GA-008, GA-009.
+**Status:** `reference_L2`. **Scopes:** IO-004, GA-008, GA-009, GA-010.
 
 The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
 
 - **IO-004** — checked linear solves and supported conditioning independent of provider. Next: Probability-law conditioning, numerical tolerances and native adapters.
-- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel, completeness of support and pseudoinverse construction.
+- **GA-008** — Rank-aware linear conditioning with covariance reduction and exact observation preservation. Next: Conditional probability kernel and rank-solver completeness; pseudoinverse construction and conditional support equivalence now covered by GA-010.
 - **GA-009** — Joint covariance certification and supported conditional residual PSD. Next: Conditional probability law and native correspondence.
+- **GA-010** — Canonical supported degenerate conditioning with Moore-Penrose inverse. Next: Conditional measure and support/disintegration law; rank-solver totality and floating-point stability.
 
 ### R12-09 — implicit differentiation through numerical solves
 
@@ -1058,12 +1100,13 @@ The roadmap records a complete reference-level claim. Preserve its regression ch
 
 ### R12-11 — canonical latent reconstruction reference
 
-**Status:** `reference_L2`. **Scopes:** IO-008, IO-015.
+**Status:** `reference_L2`. **Scopes:** IO-008, IO-015, LA-030.
 
 The roadmap records a complete reference-level claim. Preserve its regression checks; this does not certify the full native or probability-law implementation.
 
 - **IO-008** — checked canonical latent Gaussian reconstruction. Next: Law-level reconstruction and RNG; native AxiomInfer adapter.
 - **IO-015** — parameterized latent oracle checked canonical reconstruction. Next: Correct marginal and conditional probability laws; actual AxiomInfer integration.
+- **LA-030** — Checked rectangular Moore-Penrose inverse and minimum-norm least squares. Next: Prove rank-solver totality for consistent systems; stable rank-revealing numerical factorization.
 
 ### R12-12 — geometry provider mesh and barycentric exchange
 

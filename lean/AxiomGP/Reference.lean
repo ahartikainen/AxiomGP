@@ -130,3 +130,15 @@ import AxiomGP.Processes.HMMTrace
 import AxiomGP.Likelihoods.EPSweeps
 import AxiomGP.StateSpace.SmoothingQueries
 import AxiomGP.StateSpace.CanonicalUKF
+import AxiomGP.Approximation.VariationalCanonical
+import AxiomGP.Approximation.VariationalGap
+import AxiomGP.Foundations.Euclidean
+import AxiomGP.Foundations.Pseudoinverse
+import AxiomGP.Foundations.PseudoinverseConditioning
+import AxiomGP.GMRF.SparseMarginals
+import AxiomGP.Solvers.Certificates
+import AxiomGP.Solvers.Krylov
+import AxiomGP.Solvers.Lanczos
+import AxiomGP.Structured.PivotedFactor
+import AxiomGP.Structured.SparseLDL
+import AxiomGP.Structured.TraceSplit

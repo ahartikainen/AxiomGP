@@ -26,7 +26,8 @@
             "GP-004",
             "GP-005",
             "GA-008",
-            "GA-009"
+            "GA-009",
+            "GA-010"
           ]
         },
         {
@@ -42,7 +43,7 @@
         {
           "id": "R01-04",
           "subject": "degenerate/pseudoinverse Gaussian conditioning",
-          "status": "partial_L2",
+          "status": "reference_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "GA-004",
@@ -51,8 +52,11 @@
             "GP-004",
             "GA-008",
             "GA-009",
-            "LA-028"
-          ]
+            "LA-028",
+            "LA-030",
+            "GA-010"
+          ],
+          "completion_note": "Finite exact reference only: checked rectangular Moore-Penrose inverse and minimum-norm solution, equivalent compatibility tests given a certified inverse, canonical supported Gaussian moment update, agreement with rank-aware conditioning and joint-PSD preservation. Total rank-solver acceptance, conditional probability laws and native numerical stability remain separate."
         },
         {
           "id": "R01-05",
@@ -69,7 +73,8 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "GP-002"
+            "GP-002",
+            "GP-033"
           ]
         },
         {
@@ -454,7 +459,9 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "KR-002",
-            "KR-003"
+            "KR-003",
+            "LA-030",
+            "GA-010"
           ]
         },
         {
@@ -569,7 +576,8 @@
             "GP-004",
             "GP-005",
             "GA-008",
-            "GA-009"
+            "GA-009",
+            "GA-010"
           ]
         },
         {
@@ -711,7 +719,8 @@
             "LA-003",
             "ST-003",
             "ST-004",
-            "LA-028"
+            "LA-028",
+            "ST-008"
           ]
         },
         {
@@ -772,7 +781,11 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "LA-007",
-            "LA-027"
+            "LA-027",
+            "LA-029",
+            "LA-031",
+            "LA-032",
+            "LA-033"
           ]
         },
         {
@@ -784,7 +797,9 @@
             "AP-001",
             "GP-024",
             "GP-026",
-            "GP-027"
+            "GP-027",
+            "GP-032",
+            "GP-033"
           ]
         },
         {
@@ -855,12 +870,15 @@
         {
           "id": "R06-16",
           "subject": "selected sparse inversion and marginal variances",
-          "status": "partial_L2",
+          "status": "reference_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "GF-019",
-            "GF-022"
-          ]
+            "GF-022",
+            "ST-008",
+            "GF-025"
+          ],
+          "completion_note": "Finite exact reference only: symbolic masked LDL, descending selected recurrence, checked dependency closure and proof of correspondence on selected inverse entries. The reference returns failure for invalid certificates. Automatic mask completeness, unconditional acceptance and native sparse complexity remain open."
         },
         {
           "id": "R06-17",
@@ -879,7 +897,9 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "LA-027",
-            "GP-030"
+            "GP-030",
+            "ST-010",
+            "LA-031"
           ]
         },
         {
@@ -888,7 +908,10 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "LA-027"
+            "LA-027",
+            "LA-030",
+            "LA-031",
+            "LA-032"
           ]
         },
         {
@@ -897,7 +920,9 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "LA-026"
+            "LA-026",
+            "LA-033",
+            "ST-009"
           ]
         },
         {
@@ -906,7 +931,10 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "LA-027"
+            "LA-027",
+            "LA-031",
+            "LA-032",
+            "ST-010"
           ]
         },
         {
@@ -933,7 +961,9 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "GP-028"
+            "GP-028",
+            "GP-032",
+            "GP-033"
           ]
         },
         {
@@ -1257,7 +1287,9 @@
             "NG-001",
             "NG-021",
             "NG-022",
-            "NG-024"
+            "NG-024",
+            "GP-032",
+            "GP-033"
           ]
         },
         {
@@ -1302,7 +1334,9 @@
           "status": "partial_L2",
           "target": "L0-L2 before L3/L4",
           "scopes": [
-            "PN-022"
+            "PN-022",
+            "LA-031",
+            "LA-032"
           ]
         },
         {
@@ -1411,7 +1445,8 @@
             "IO-014",
             "IO-021",
             "IO-022",
-            "IO-023"
+            "IO-023",
+            "LA-031"
           ]
         },
         {
@@ -1443,7 +1478,8 @@
           "scopes": [
             "IO-004",
             "GA-008",
-            "GA-009"
+            "GA-009",
+            "GA-010"
           ]
         },
         {
@@ -1472,7 +1508,8 @@
           "target": "L0-L2 before L3/L4",
           "scopes": [
             "IO-008",
-            "IO-015"
+            "IO-015",
+            "LA-030"
           ]
         },
         {

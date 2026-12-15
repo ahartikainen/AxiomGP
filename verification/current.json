@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "round": "0028",
-  "scope": "Lean reference L2 closure campaign: finite algorithm extensions with structural proofs; all broad family, continuum and native gaps remain explicit.",
+  "round": "0029",
+  "scope": "Lean finite reference L2 closure: structured linear solves, selected sparse inversion and Gaussian variational objectives; broader algorithm completeness and native guarantees remain explicit.",
   "algorithms": [
     {
       "id": "LA-001",
@@ -715,7 +715,7 @@
         "AxiomGP.Linear.solveConsistentVec_residual"
       ],
       "assumptions": "Checked residual; free variables zero in candidate.",
-      "next": "Completeness, null-space characterization and pseudoinverse."
+      "next": "Completeness of rank solve and null-space characterization; LA-030 now supplies the checked Moore-Penrose reference and minimum-norm proofs."
     },
     {
       "id": "LA-005",
@@ -798,7 +798,7 @@
         "AxiomGP.Conditioning.supported_covariance_invariant"
       ],
       "assumptions": "Accepted gain and supported innovation; invariant moment formulas.",
-      "next": "Conditional law on support, pseudoinverse/minimum norm and support completeness; joint PSD and covariance reduction now covered by GA-008/009."
+      "next": "Conditional law on support and rank-solver totality; canonical pseudoinverse support and minimum-norm witness now covered by GA-010, joint PSD and covariance reduction by GA-008/009."
     },
     {
       "id": "GA-005",
@@ -2295,7 +2295,7 @@
         "AxiomGP.Solvers.PCG.jacobi_residual"
       ],
       "assumptions": "Exact operator application and finite budget; checked final residual.",
-      "next": "SPD and linearity contracts, convergence, block CG/MINRES/GMRES."
+      "next": "SPD and linearity contracts, block CG and convergence; LA-031/032 supply residual-error and finite GMRES/Galerkin optimality references."
     },
     {
       "id": "IO-021",
@@ -2380,7 +2380,7 @@
         "AxiomGP.Approximation.Variational.statistics_positive"
       ],
       "assumptions": "Centered inducing prior, supplied linear projection and residual covariance, SPD inducing and variational covariances, positive scalar observation noise. Expected-residual positivity assumes PSD residual.",
-      "next": "Prove the probability-law ELBO integration theorem, certified log evaluation, and variational covariance optimum/gradients."
+      "next": "Prove probability-law ELBO integration, connect the natural-parameter objective of GP-032/033 to the ELBO statistics, certified log evaluation and gradients."
     },
     {
       "id": "GP-027",
@@ -2400,7 +2400,7 @@
         "AxiomGP.Approximation.Variational.optimumMean_normal"
       ],
       "assumptions": "Positive observation noise; checked prior inverse and exact linear solve. PSD precision assumes PSD prior precision.",
-      "next": "Full optimizer theorem and general likelihood/online updates."
+      "next": "GP-032/033 supply finite canonical posterior mean/covariance optimum and additive statistics; link objectives, general likelihood and stochastic online updates."
     },
     {
       "id": "ST-002",
@@ -2507,7 +2507,7 @@
         "AxiomGP.GMRF.SelectedInverse.marginalVariances_sound"
       ],
       "assumptions": "Positive checked LDL factor, independently checked two-sided inverse. Full dense recurrence, not selective sparse execution.",
-      "next": "Prove recurrence completeness and sparse elimination dependency closure; native selected inversion."
+      "next": "GF-025 supplies selected recurrence correspondence and checked dependency closure; prove automatic symbolic closure/totality and native selected inversion."
     },
     {
       "id": "SS-024",
@@ -3516,7 +3516,7 @@
         "AxiomGP.Conditioning.linearSupported_preserves"
       ],
       "assumptions": "Exact rational finite covariance, compatible observations and supported gains.",
-      "next": "Conditional probability kernel, completeness of support and pseudoinverse construction."
+      "next": "Conditional probability kernel and rank-solver completeness; pseudoinverse construction and conditional support equivalence now covered by GA-010."
     },
     {
       "id": "LA-028",
@@ -3781,6 +3781,326 @@
       ],
       "assumptions": "Nonzero rank, admissible alpha beta kappa and supplied exact rational square roots; propagated joint moments checked PSD.",
       "next": "Quadrature accuracy, certified irrational root evaluation, native correspondence."
+    },
+    {
+      "id": "LA-029",
+      "family": "linear",
+      "scope": "Exact rational finite Euclidean and energy identities",
+      "level": "L2",
+      "modules": [
+        "Foundations/Euclidean"
+      ],
+      "definitions": [
+        "Linear.dot",
+        "Linear.mv",
+        "Linear.quadratic"
+      ],
+      "theorems": [
+        "AxiomGP.Linear.dot_scale_right",
+        "AxiomGP.Linear.dot_scale_left",
+        "AxiomGP.Linear.mv_scale",
+        "AxiomGP.Linear.norm2_nonnegative",
+        "AxiomGP.Linear.norm2_zero",
+        "AxiomGP.Linear.norm2_positive",
+        "AxiomGP.Linear.dot_zero_right",
+        "AxiomGP.Linear.dot_zero_left",
+        "AxiomGP.Linear.add_difference",
+        "AxiomGP.Linear.quadratic_shift",
+        "AxiomGP.Linear.squaredNorm_shift",
+        "AxiomGP.Linear.norm2_cauchy"
+      ],
+      "assumptions": "Finite rational vectors and matrices.",
+      "next": "Connect exact identities to verified floating-point bounds."
+    },
+    {
+      "id": "LA-030",
+      "family": "linear",
+      "scope": "Checked rectangular Moore-Penrose inverse and minimum-norm least squares",
+      "level": "L2",
+      "modules": [
+        "Foundations/Pseudoinverse"
+      ],
+      "definitions": [
+        "Linear.Pseudoinverse.compute",
+        "Linear.Pseudoinverse.leastSquares"
+      ],
+      "theorems": [
+        "AxiomGP.Linear.Pseudoinverse.check_sound",
+        "AxiomGP.Linear.Pseudoinverse.compute_sound",
+        "AxiomGP.Linear.Pseudoinverse.gramCandidate_valid",
+        "AxiomGP.Linear.Pseudoinverse.compute_accepts_gram",
+        "AxiomGP.Linear.Pseudoinverse.projection_idempotent",
+        "AxiomGP.Linear.Pseudoinverse.normal_matrix",
+        "AxiomGP.Linear.Pseudoinverse.normal_residual",
+        "AxiomGP.Linear.Pseudoinverse.leastSquares_gap",
+        "AxiomGP.Linear.Pseudoinverse.leastSquares_minimal",
+        "AxiomGP.Linear.Pseudoinverse.range_orthogonal",
+        "AxiomGP.Linear.Pseudoinverse.minimumNorm_gap",
+        "AxiomGP.Linear.Pseudoinverse.minimumNorm_unique",
+        "AxiomGP.Linear.Pseudoinverse.leastSquares_minimumNorm",
+        "AxiomGP.Linear.Pseudoinverse.leastSquares_sound"
+      ],
+      "assumptions": "Exact rational squared-Gram rank solve must return a consistent solution; all four Penrose identities checked.",
+      "next": "Prove rank-solver totality for consistent systems; stable rank-revealing numerical factorization."
+    },
+    {
+      "id": "GA-010",
+      "family": "gaussian",
+      "scope": "Canonical supported degenerate conditioning with Moore-Penrose inverse",
+      "level": "L2",
+      "modules": [
+        "Foundations/PseudoinverseConditioning"
+      ],
+      "definitions": [
+        "Conditioning.Pseudo.condition",
+        "Conditioning.Pseudo.check"
+      ],
+      "theorems": [
+        "AxiomGP.Conditioning.Pseudo.support_iff",
+        "AxiomGP.Conditioning.Pseudo.gain_iff",
+        "AxiomGP.Conditioning.Pseudo.check_sound",
+        "AxiomGP.Conditioning.Pseudo.condition_sound",
+        "AxiomGP.Conditioning.Pseudo.condition_accepts",
+        "AxiomGP.Conditioning.Pseudo.condition_agrees",
+        "AxiomGP.Conditioning.Pseudo.condition_joint_psd"
+      ],
+      "assumptions": "Certified pseudoinverse available; observation innovation and cross covariance compatible; joint PSD for posterior PSD.",
+      "next": "Conditional measure and support/disintegration law; rank-solver totality and floating-point stability."
+    },
+    {
+      "id": "LA-031",
+      "family": "linear",
+      "scope": "Exact line minimization and coercive residual-error certificates",
+      "level": "L2",
+      "modules": [
+        "Solvers/Certificates"
+      ],
+      "definitions": [
+        "Solvers.energy",
+        "Solvers.lineStep",
+        "Solvers.boundedResidual"
+      ],
+      "theorems": [
+        "AxiomGP.Solvers.solution_energy_gap",
+        "AxiomGP.Solvers.coercive_unique",
+        "AxiomGP.Solvers.residual_error_squared",
+        "AxiomGP.Solvers.line_energy",
+        "AxiomGP.Solvers.lineStep_optimal",
+        "AxiomGP.Solvers.lineStep_descent",
+        "AxiomGP.Solvers.boundedResidual_error"
+      ],
+      "assumptions": "Positive directional energy for line minimization; valid positive coercivity bound supplied for error guarantee.",
+      "next": "Certified coercivity estimators and iterative convergence, native residual evaluation."
+    },
+    {
+      "id": "LA-032",
+      "family": "linear",
+      "scope": "Finite Krylov GMRES minimum residual and Galerkin energy-optimal reference",
+      "level": "L2",
+      "modules": [
+        "Solvers/Krylov"
+      ],
+      "definitions": [
+        "Solvers.Krylov.gmres",
+        "Solvers.Krylov.galerkin",
+        "Solvers.Krylov.leastResidual"
+      ],
+      "theorems": [
+        "AxiomGP.Solvers.Krylov.basis_first",
+        "AxiomGP.Solvers.Krylov.residual_trial",
+        "AxiomGP.Solvers.Krylov.leastResidual_optimal",
+        "AxiomGP.Solvers.Krylov.gmres_nonincreasing",
+        "AxiomGP.Solvers.Krylov.galerkin_orthogonal",
+        "AxiomGP.Solvers.Krylov.galerkin_trial_optimal"
+      ],
+      "assumptions": "Exact rational power basis and accepted checked solves; symmetry and PSD for energy optimality.",
+      "next": "Arnoldi and short-recurrence MINRES, block methods, convergence and stable native implementation."
+    },
+    {
+      "id": "LA-033",
+      "family": "linear",
+      "scope": "Rational unnormalized Lanczos recurrence with adjacent orthogonality",
+      "level": "L2",
+      "modules": [
+        "Solvers/Lanczos"
+      ],
+      "definitions": [
+        "Solvers.Lanczos.orthogonalize",
+        "Solvers.Lanczos.run"
+      ],
+      "theorems": [
+        "AxiomGP.Solvers.Lanczos.orthogonalize_valid",
+        "AxiomGP.Solvers.Lanczos.beta_coefficient",
+        "AxiomGP.Solvers.Lanczos.advance_orthogonal",
+        "AxiomGP.Solvers.Lanczos.run_orthogonal"
+      ],
+      "assumptions": "Symmetric operator and compatible preceding recurrence for adjacent orthogonality; positive squared norm for nonbreakdown.",
+      "next": "Full Krylov orthogonality, Ritz and quadrature error/convergence, numerical reorthogonalization."
+    },
+    {
+      "id": "ST-008",
+      "family": "structured",
+      "scope": "Symbolic elimination fill and checked masked LDL factorization",
+      "level": "L2",
+      "modules": [
+        "Structured/SparseLDL"
+      ],
+      "definitions": [
+        "Structured.SparseLDL.symbolic",
+        "Structured.SparseLDL.factor",
+        "Structured.SparseLDL.automatic"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.SparseLDL.original_symm",
+        "AxiomGP.Structured.SparseLDL.fillStep_contains",
+        "AxiomGP.Structured.SparseLDL.fillStep_symm",
+        "AxiomGP.Structured.SparseLDL.fold_contains",
+        "AxiomGP.Structured.SparseLDL.fold_symm",
+        "AxiomGP.Structured.SparseLDL.symbolic_contains",
+        "AxiomGP.Structured.SparseLDL.symbolic_symm",
+        "AxiomGP.Structured.SparseLDL.correction_dense",
+        "AxiomGP.Structured.SparseLDL.factor_sound",
+        "AxiomGP.Structured.SparseLDL.automatic_sound"
+      ],
+      "assumptions": "Exact rational positive LDL pivots, mask and reconstruction checked on successful factorization.",
+      "next": "Prove symbolic closure and factorization acceptance for all admissible SPD inputs; sparse compressed storage, ordering and numerical complexity."
+    },
+    {
+      "id": "GF-025",
+      "family": "spatial",
+      "scope": "Dependency-closed selected Takahashi inverse recurrence",
+      "level": "L2",
+      "modules": [
+        "GMRF/SparseMarginals"
+      ],
+      "definitions": [
+        "GMRF.SparseMarginals.selected",
+        "GMRF.SparseMarginals.marginalEntries"
+      ],
+      "theorems": [
+        "AxiomGP.GMRF.SparseMarginals.tail_dense",
+        "AxiomGP.GMRF.SparseMarginals.check_sound",
+        "AxiomGP.GMRF.SparseMarginals.triangular_inverse",
+        "AxiomGP.GMRF.SparseMarginals.transpose_product_tail",
+        "AxiomGP.GMRF.SparseMarginals.inverse_recurrence",
+        "AxiomGP.GMRF.SparseMarginals.recurrence_unique",
+        "AxiomGP.GMRF.SparseMarginals.selected_sound",
+        "AxiomGP.GMRF.SparseMarginals.marginalEntries_sound"
+      ],
+      "assumptions": "Positive valid LDL, dependency-closed selected mask, existing two-sided inverse for correspondence. Recurrence verification does not construct dense inverse.",
+      "next": "Prove automatic mask closure/acceptance for all SPD inputs; native sparse storage and complexity."
+    },
+    {
+      "id": "GP-032",
+      "family": "GP approximation",
+      "scope": "Additive Gaussian linear-site sufficient statistics and exact posterior mean optimization",
+      "level": "L2",
+      "modules": [
+        "Approximation/VariationalCanonical"
+      ],
+      "definitions": [
+        "Approximation.VariationalCanonical.summarize",
+        "Approximation.VariationalCanonical.combine",
+        "Approximation.VariationalCanonical.fit",
+        "Approximation.VariationalCanonical.posterior"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.VariationalCanonical.combine_assoc",
+        "AxiomGP.Approximation.VariationalCanonical.combine_zero",
+        "AxiomGP.Approximation.VariationalCanonical.combine_comm",
+        "AxiomGP.Approximation.VariationalCanonical.summarize_append",
+        "AxiomGP.Approximation.VariationalCanonical.site_psd",
+        "AxiomGP.Approximation.VariationalCanonical.summarize_psd",
+        "AxiomGP.Approximation.VariationalCanonical.loss_combine",
+        "AxiomGP.Approximation.VariationalCanonical.site_loss",
+        "AxiomGP.Approximation.VariationalCanonical.summarize_loss",
+        "AxiomGP.Approximation.VariationalCanonical.posterior_normal",
+        "AxiomGP.Approximation.VariationalCanonical.posterior_psd",
+        "AxiomGP.Approximation.VariationalCanonical.posterior_mean_gap",
+        "AxiomGP.Approximation.VariationalCanonical.posterior_mean_optimal",
+        "AxiomGP.Approximation.VariationalCanonical.fit_sound"
+      ],
+      "assumptions": "Nonnegative rational site weights, checked prior SPD and posterior solve; PSD prior and site precision for objective optimality.",
+      "next": "Probabilistic inducing-site bridge, stochastic minibatch and general-likelihood objectives, native precision evaluation."
+    },
+    {
+      "id": "GP-033",
+      "family": "GP approximation",
+      "scope": "Finite Gaussian mean and covariance objective optimum via trace-logdet gap",
+      "level": "L2",
+      "modules": [
+        "Approximation/VariationalGap"
+      ],
+      "definitions": [
+        "Approximation.VariationalGap.objective",
+        "Approximation.VariationalGap.covarianceGap",
+        "Approximation.VariationalGap.relative"
+      ],
+      "theorems": [
+        "AxiomGP.Approximation.VariationalGap.trace_cycle",
+        "AxiomGP.Approximation.VariationalGap.trace_relative",
+        "AxiomGP.Approximation.VariationalGap.pivot_le_diagonal",
+        "AxiomGP.Approximation.VariationalGap.relative_det",
+        "AxiomGP.Approximation.VariationalGap.product_pivots",
+        "AxiomGP.Approximation.VariationalGap.trace_pivot_bound",
+        "AxiomGP.Approximation.VariationalGap.covarianceGap_nonnegative",
+        "AxiomGP.Approximation.VariationalGap.covarianceGap_inverse",
+        "AxiomGP.Approximation.VariationalGap.posterior_objective_optimal"
+      ],
+      "assumptions": "Positive checked LDL of posterior precision and transformed competitor covariance; PSD prior and sufficient statistics. Log is exact real specification, not executable floating-point evaluation.",
+      "next": "Derive probability-law ELBO integration and connect existing ELBO statistics, prove certificate completeness and gradients; certified log evaluation."
+    },
+    {
+      "id": "ST-009",
+      "family": "structured",
+      "scope": "Orthogonal projector trace decomposition and supplied-probe Hutch++ reference",
+      "level": "L2",
+      "modules": [
+        "Structured/TraceSplit"
+      ],
+      "definitions": [
+        "Structured.TraceSplit.projector",
+        "Structured.TraceSplit.estimate"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.TraceSplit.trace_cycle",
+        "AxiomGP.Structured.TraceSplit.trace_add",
+        "AxiomGP.Structured.TraceSplit.projector_valid",
+        "AxiomGP.Structured.TraceSplit.complement_valid",
+        "AxiomGP.Structured.TraceSplit.trace_projected",
+        "AxiomGP.Structured.TraceSplit.trace_decomposition",
+        "AxiomGP.Structured.TraceSplit.projected_psd",
+        "AxiomGP.Structured.TraceSplit.estimate_exact",
+        "AxiomGP.Structured.TraceSplit.estimate_nonnegative"
+      ],
+      "assumptions": "Certified pseudoinverse and symmetric idempotent projector; exact probe second moment for exactness, PSD operator and nonnegative weights for nonnegativity.",
+      "next": "Random-probe law, unbiasedness/variance, stochastic Lanczos quadrature and native matrix-free execution."
+    },
+    {
+      "id": "ST-010",
+      "family": "structured",
+      "scope": "Greedy positive-diagonal covariance deflation and trace-residual factor certificate",
+      "level": "L2",
+      "modules": [
+        "Structured/PivotedFactor"
+      ],
+      "definitions": [
+        "Structured.PivotedFactor.choose",
+        "Structured.PivotedFactor.factor",
+        "Structured.PivotedFactor.approximate"
+      ],
+      "theorems": [
+        "AxiomGP.Structured.PivotedFactor.contribution_psd",
+        "AxiomGP.Structured.PivotedFactor.deflate_psd",
+        "AxiomGP.Structured.PivotedFactor.deflate_column",
+        "AxiomGP.Structured.PivotedFactor.deflate_reconstruct",
+        "AxiomGP.Structured.PivotedFactor.choose_maximum",
+        "AxiomGP.Structured.PivotedFactor.step_invariant",
+        "AxiomGP.Structured.PivotedFactor.run_invariant",
+        "AxiomGP.Structured.PivotedFactor.factor_sound"
+      ],
+      "assumptions": "PSD input and successful finite budget/trace stopping checks.",
+      "next": "Prove full-rank completion and spectral/trace convergence; structured preconditioner construction and native complexity."
     }
   ]
 }
