@@ -1,5 +1,14 @@
 # Research registry
 
+For local development, [work-packages.json](work-packages.json) assigns every existing
+roadmap subject to a primary agent task group. The queue is a scheduling aid, not
+a proof-status register. Run `python3 scripts/agent_tasks.py --open` from the
+repository root and `python3 scripts/agent_tasks.py --task WP-P01` for current
+scope/module links and acceptance cases. When introducing a new roadmap subject,
+assign it to exactly one package and run `python3 scripts/agent_tasks.py --check`.
+Read the [development stages](../docs/development-roadmap.md) and
+[agent workflow](../docs/agent-workflow.md) before implementation.
+
 `roadmap.json` separates planned families from implemented scoped obligations. Use a short note per new algorithm: precise assumptions, mathematical law, computational complexity, approximation class, counterexamples, original references, recent developments, and comparison packages. The first core focuses on stable shared algebra rather than implementing new research heuristically. The following anchor references identify established methods; the broader 2025–2026 survey from the design discussion should be turned into per-method notes and checked before implementation.
 
 - Rasmussen and Williams (2006), *Gaussian Processes for Machine Learning*: covariance conditioning, marginal likelihood and kernels.

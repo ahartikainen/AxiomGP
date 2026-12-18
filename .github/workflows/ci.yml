@@ -36,14 +36,15 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/audit.py 2>&1 | tee .audit/audit.log
-      - name: Check committed library progress views
+      - name: Check committed progress and agent task assignments
         if: always()
         run: |
           set -o pipefail
           mkdir -p .audit
           { python3 scripts/progress.py --check &&
             python3 scripts/l2_closure.py --check &&
-            python3 -m unittest discover -s scripts -p 'test_progress.py'; } 2>&1 | tee .audit/progress.log
+            python3 scripts/agent_tasks.py --check &&
+            python3 -m unittest discover -s scripts -p 'test_*.py'; } 2>&1 | tee .audit/progress.log
       - name: Package consolidated verification evidence
         if: always()
         env:
