@@ -21,6 +21,15 @@ Green = L4; purple = L3; blue = L2; amber = L1; slate = L0; grey outline = plann
 
 <!-- AXIOMGP-PROGRESS:END -->
 
+## Project plan and local development
+
+- [Project mission and intended product](docs/product.md): scientific scope, shared mathematical/native interfaces and completion criteria.
+- [Development roadmap and stage gates](docs/development-roadmap.md): finite references → laws/convergence → Rust refinement → Python/R/Julia and release.
+- [AGENTS.md](AGENTS.md): requirements for local coding agents, proof integrity and delivery boundaries.
+- [Agent workflow](docs/agent-workflow.md) and [work packages](research/work-packages.json): choose a bounded task and inspect its linked scopes, acceptance cases and later obligations.
+
+From the repository root, `python3 scripts/agent_tasks.py --open` lists packages with open reference subjects; `python3 scripts/agent_tasks.py --task WP-D01` explains one package. The queue reads status from the existing manifests rather than keeping independent completion counts.
+
 ## L2 closure work
 
 [Per-subject L2 closure register](docs/l2-closure.md) — current reference scopes and remaining obligations for every research subject. Regenerate with `python3 scripts/l2_closure.py` after manifest changes.
@@ -36,6 +45,8 @@ lake exe cache get
 lake build
 python3 scripts/audit.py
 python3 scripts/progress.py --check
+python3 scripts/l2_closure.py --check
+python3 scripts/agent_tasks.py --check
 ```
 
 After a manifest change, regenerate the README visualization and offline dashboard with `python3 scripts/progress.py` before committing.

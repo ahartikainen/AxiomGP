@@ -1,0 +1,718 @@
+{
+  "schema": 1,
+  "purpose": "Suggested agent work partition; subject status and proof scope are derived from research/roadmap.json and verification/current.json. Reference targets are proposed next work, not proved claims; review actual code before implementation.",
+  "priority_meaning": {
+    "1": "Next process/numerics campaign",
+    "2": "Remaining Lean closure and law preparation",
+    "3": "Later delivery/refinement gate"
+  },
+  "packages": [
+    {
+      "id": "WP-P01",
+      "title": "Gaussian time grids and exact linear transitions",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R07-01",
+        "R07-02"
+      ],
+      "reference_targets": [
+        "Extend finite Brownian increment construction to arbitrary ordered nonnegative grids: covariance min(t_i,t_j) and consistency under selecting grid points.",
+        "For exact linear SDE/OU, assemble affine transition and innovation covariance from supplied certified decay/integral values; prove composition and stationarity at the finite moment level."
+      ],
+      "acceptance": [
+        "Check irregular times, repeated times/zero variance and invalid decreasing grid; compare to shared transition composition and dense moments.",
+        "Scalar OU stationary variance remains unchanged; zero interval is identity; split interval equals composed transition under exact semigroup assumptions."
+      ],
+      "later": "Brownian path measure, independence of increments as probability laws, OU exponential evaluation and continuous SDE law."
+    },
+    {
+      "id": "WP-P02",
+      "title": "Recursive time-series and volatility",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R07-03",
+        "R07-04",
+        "R07-09"
+      ],
+      "reference_targets": [
+        "Build terminating ARMA/ARIMA and finite VAR recursion with explicit initial history, innovations and differencing; connect to state-space representation where valid.",
+        "Extend fractional-differencing and GARCH references to finite traces, coefficient/variance balance and truncation metadata."
+      ],
+      "acceptance": [
+        "Zero history and order, AR(1) special case, two-output VAR and insufficient history; reject negative variances and invalid parameters where required.",
+        "Compare finite scalar recursion to explicit hand enumeration; no stationary claim without conditions."
+      ],
+      "later": "Stationarity, ergodicity, ARFIMA infinite-series and fractional Brownian kernel law; stochastic volatility probability model."
+    },
+    {
+      "id": "WP-P03",
+      "title": "Finite jump, renewal and point-process traces",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R07-05",
+        "R07-06",
+        "R07-08"
+      ],
+      "reference_targets": [
+        "Extend finite generator transition and renewal traces with explicit event intervals, birth/death/branching transitions and supplied event marks.",
+        "Reference Hawkes and Cox finite intensity/event recursion with nonnegative admissible parameters and deterministic supplied randomness."
+      ],
+      "acceptance": [
+        "Generator row sums zero, accepted transitions nonnegative and total mass preserved; zero rate absorbing state and bad rate/step rejected.",
+        "Renewal event times increasing for positive waits, Hawkes zero excitation reduces to baseline, invalid event order rejected."
+      ],
+      "later": "Poisson/Lévy and branching path laws, exact CTMC semigroup, conditional-intensity point-process law and certified sampling."
+    },
+    {
+      "id": "WP-P04",
+      "title": "HMM paths and switching Gaussian models",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R07-07"
+      ],
+      "reference_targets": [
+        "Implement finite Viterbi dynamic program and checked path score against brute-force enumeration.",
+        "Specify and implement a finite switching state-space mixture reference (explicit mode sequence weights and Gaussian conditionals) without untracked pruning."
+      ],
+      "acceptance": [
+        "Single state, tie policy, impossible observation, zero probability transition; compare posterior path and pair marginals with all paths on two states.",
+        "Single mode reduces to existing linear Gaussian filter; reject inconsistent hard observation or invalid mixture mass."
+      ],
+      "later": "Forward-backward/path distribution law and scalable mixture pruning error; not equivalence to approximate IMM without proof."
+    },
+    {
+      "id": "WP-D01",
+      "title": "SDE steps and adaptive Brownian trees",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R08-02",
+        "R08-03",
+        "R08-04",
+        "R08-05"
+      ],
+      "reference_targets": [
+        "Extend Euler-Maruyama/Milstein and additive Heun to explicit supported step families, retaining dimension and derivative assumptions.",
+        "Track accepted leaves, per-leaf local error, tolerance, budget and path in recursive integration; prove every accepted leaf meets its local criterion and time/noise sums match assigned root."
+      ],
+      "acceptance": [
+        "Constant drift/diffusion split equivalence, zero diffusion deterministic limit, scalar Milstein constant-diffusion identity.",
+        "Rejected step reuses its split noise; forced budget exhaustion and invalid durations/tolerance reject; never confuse per-leaf tolerance with global error."
+      ],
+      "later": "Strong/weak order, Brownian-bridge law, rejection-correct adaptive randomness, global stochastic error controller and general stochastic RK theory."
+    },
+    {
+      "id": "WP-D02",
+      "title": "Noise transformations, implicit steps and bridges",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R08-01",
+        "R08-06",
+        "R08-07"
+      ],
+      "reference_targets": [
+        "Extend Ito–Stratonovich finite drift correction to explicitly shaped diffusion columns/derivatives.",
+        "Build checked implicit linear update and finite jump/bridge steps; prove residual and constant/zero limits; show a scoped stiff contraction where parameters suffice."
+      ],
+      "acceptance": [
+        "1D reduces to existing scalar correction; constant diffusion correction zero; noncommuting noise not silently treated as commutative.",
+        "Singular implicit system fails or follows documented support semantics; zero jumps equal base step; bridge endpoints and incompatible support tested."
+      ],
+      "later": "Stochastic calculus law, conditions for drift conversion, diffusion/jump bridge distribution, multidimensional noise and stiff convergence."
+    },
+    {
+      "id": "WP-D03",
+      "title": "Conservative Fokker–Planck and sensitivity",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R08-08"
+      ],
+      "reference_targets": [
+        "Construct finite-volume generator from explicitly oriented face flux/rates and boundary choice, rather than only checking supplied generator.",
+        "Compose checked forward and tangent steps; prove mass/positivity with stated CFL restriction and the discrete sensitivity identity."
+      ],
+      "acceptance": [
+        "No-flux two-cell exchange preserves total mass and nonnegativity; zero drift/diffusion identity; excessive dt and negative rates rejected.",
+        "Compare tangent against exact polynomial perturbation including its remainder; absorbing boundaries report lost or augmented mass explicitly."
+      ],
+      "later": "Continuum Fokker–Planck convergence, adjoint/continuous sensitivity, boundary approximation and stable time integration."
+    },
+    {
+      "id": "WP-E01",
+      "title": "Finite-element and graph SPDE construction",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R09-01",
+        "R09-02",
+        "R09-03",
+        "R09-04"
+      ],
+      "reference_targets": [
+        "Extend existing element mass/stiffness references: prove mass PSD and positive-length conditions; assemble global operators using finite connectivity and scatter.",
+        "Specify anisotropic/nonstationary positive coefficients, Dirichlet elimination and Neumann/null-space constraints; prove assembly and boundary invariants."
+      ],
+      "acceptance": [
+        "Two elements sharing one node; exact hand-assembled mass/stiffness; symmetry and constant null space under no-flux boundary.",
+        "Reject invalid connectivity/length/weights; check positive shift versus intrinsic zero shift without hidden jitter."
+      ],
+      "later": "Weak form and Matérn differential-operator law, mesh refinement/regularity and continuum convergence; actual AxiomGeo geometry adapter."
+    },
+    {
+      "id": "WP-E02",
+      "title": "Fractional, space-time and multigrid SPDE",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R09-05",
+        "R09-06",
+        "R09-07"
+      ],
+      "reference_targets": [
+        "Extend shifted-resolvent mixture to explicit valid coefficients and finite residuals; separate rational approximation from exact operator.",
+        "Implement finite coupled space-time evolution/precision and a checked two-grid cycle with documented smoother and coarse correction."
+      ],
+      "acceptance": [
+        "Single shift/term, zero temporal coupling, positive weighted rows and coarse residual; small result compared to assembled dense oracle.",
+        "Reject negative/inadmissible shifts where required, incompatible coarse rank and boundary inputs; report residual rather than assumed convergence."
+      ],
+      "later": "Fractional quadrature error, multigrid contraction/rate, nonseparable continuum law and mesh/time discretization error."
+    },
+    {
+      "id": "WP-N01",
+      "title": "Quadrature, collocation and inverse/assimilation references",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R11-01",
+        "R11-02",
+        "R11-03",
+        "R11-04",
+        "R11-05"
+      ],
+      "reference_targets": [
+        "Construct finite weighted kernel integral moments and joint posterior via shared observation support; extend collocation with explicit basis/operator and finite residual.",
+        "Represent finite inverse/data assimilation and physics constraints using the same joint model; prove accepted hard constraints and uncertainty in unobserved directions."
+      ],
+      "acceptance": [
+        "Known polynomial/finite weighted integral, duplicate observation, zero noise, empty observation and inconsistent constraint cases.",
+        "Rank-deficient inverse fixture with identical predicted observations for two distinct states; posterior retains unobserved uncertainty, not fictitious identifiability."
+      ],
+      "later": "Continuous kernel integral existence, Bayesian quadrature law/error, ODE/PDE error calibration and continuum inverse probability model."
+    },
+    {
+      "id": "WP-N02",
+      "title": "Design, chaos and multilevel estimators",
+      "priority": 1,
+      "phase": "reference",
+      "subjects": [
+        "R11-06",
+        "R11-07",
+        "R11-08"
+      ],
+      "reference_targets": [
+        "Extend scalar reduction to finite candidate batches with explicit cost/selection and deterministic tie handling; prove nonnegative reduction under valid joint moments.",
+        "Build finite polynomial basis/quadrature fixtures and a multilevel coupled estimator over supplied samples; prove exact telescoping and energy identities with assumptions."
+      ],
+      "acceptance": [
+        "Zero cross-covariance yields zero design gain; redundant hard observation adds no gain; invalid covariance/empty samples rejected.",
+        "Known orthonormal coefficients and repeated/constant levels, multi-level telescoping checked against direct fine estimate when coupled as specified."
+      ],
+      "later": "Bayesian optimization/acquisition law, nonlinear chaos truncation error and MLMC unbiasedness/variance/cost and convergence from actual sampling laws."
+    },
+    {
+      "id": "WP-G01",
+      "title": "Gaussian law, singular support and process consistency",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R01-01",
+        "R01-02",
+        "R01-03",
+        "R01-04",
+        "R01-07"
+      ],
+      "reference_targets": [
+        "Extend finite Gaussian marginal and supported conditional reference: characterize support compatibility, exact hard conditioning and joint/marginal consistency.",
+        "For conditional simulation use a shared law-level Gaussian construction when possible; preserve rank-aware accepted-output vs existence distinctions."
+      ],
+      "acceptance": [
+        "Zero-dimensional/degenerate Gaussian, repeated compatible/incompatible hard observations; direct and sequential conditioning on admissible finite cases.",
+        "Check prior/posterior marginal indexing, mean/covariance and conditional draw constraints; no independence claim from moment identity alone."
+      ],
+      "later": "Disintegration on support, projective probability families, process existence and RNG law; these are primarily L3, not artificial L2 computations."
+    },
+    {
+      "id": "WP-G02",
+      "title": "Intrinsic Gaussian models and density objective",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R01-05",
+        "R01-06"
+      ],
+      "reference_targets": [
+        "Specify intrinsic precision/null-space and constrained proper support, and extend finite log-density sufficient-statistic reference with explicit determinant and support conditions.",
+        "Provide reference derivative identities and certified domain checks or bounds for real log evaluation where executable."
+      ],
+      "acceptance": [
+        "Unconstrained singular precision is not a proper density; constrained one-dimensional null-space case; exact determinant and bad pivots.",
+        "Likelihood agrees with dense reference and respects parameter/noise domain; verify directional derivative against exact algebra where applicable."
+      ],
+      "later": "Propriety/normalization, generalized covariance, density/gradient law and floating-point log/inverse evaluation."
+    },
+    {
+      "id": "WP-K01",
+      "title": "Basic, Matérn and compact kernel families",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R02-01",
+        "R02-02",
+        "R02-03",
+        "R02-04",
+        "R02-05"
+      ],
+      "reference_targets": [
+        "Reconcile executable interval/rational evaluation with formal PSD claims for stationary kernel constructions (dimension/domain and hyperparameter restrictions).",
+        "Where not already proved, derive valid finite Gram construction for RBF, Matérn, periodic, rational quadratic and supported compact kernels using existing feature/spectral theorems."
+      ],
+      "acceptance": [
+        "Boundary/zero distance and repeated inputs; symmetry; diagonal amplitude; reject invalid scale or unsupported dimension.",
+        "Finite Gram guards and theorem over all admissible finite sets; no inference of PSD from entrywise positive values."
+      ],
+      "later": "Continuous spectral/measure semantics, complete special-function evaluation accuracy and native numerical bounds."
+    },
+    {
+      "id": "WP-K02",
+      "title": "Spectral, nonstationary and operator kernels",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R02-06",
+        "R02-07",
+        "R02-08"
+      ],
+      "reference_targets": [
+        "Build valid composition rules for spatially varying features, spectral mixtures and vector/operator observations, including derivative or integrated observations within stated regularity.",
+        "Refine finite block-support error and operator covariance bridges and note unsupported derivative/integral cases."
+      ],
+      "acceptance": [
+        "Multi-output cross-covariance transpose consistency; one-component limits; zero/duplicate observation operator and singular support.",
+        "Compare kernel functional Gram matrix with explicit finite weighted transform; reject uncertified operators rather than assume PSD."
+      ],
+      "later": "Bochner/integral construction where needed, differentiation under integral/path regularity, continuum block support and evaluator error."
+    },
+    {
+      "id": "WP-F01",
+      "title": "Linear Gaussian filters, smoothing and scan",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R03-01",
+        "R03-02",
+        "R03-03",
+        "R03-04",
+        "R03-05",
+        "R03-06",
+        "R03-12"
+      ],
+      "reference_targets": [
+        "Extend shared transition/conditioning references to batch equivalence, factorized QR/UD/information update and supported backward recursion under explicit conditions.",
+        "Complete finite associative scan equivalence and continuous-discrete exact moment construction; preserve missing and hard observation semantics."
+      ],
+      "acceptance": [
+        "Compare sequential prediction/filter/smooth to full joint dense conditioning; check covariance, residual and exact observations.",
+        "Singular innovations, zero steps, entirely missing trace, invalid factor, irregular times; no automatic jitter or inverse assumptions."
+      ],
+      "later": "Kalman-Bucy/SDE and RTS/FFBS distribution law, factorization completeness, stable native square-root and parallel implementations."
+    },
+    {
+      "id": "WP-F02",
+      "title": "Nonlinear, robust and ensemble filtering",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R03-07",
+        "R03-08",
+        "R03-09",
+        "R03-10",
+        "R03-11",
+        "R03-13",
+        "R03-14"
+      ],
+      "reference_targets": [
+        "Extend sigma-point/cubature/Gauss-Hermite rules with stated moment exactness, iterated EKF and robust-noise update contracts.",
+        "Reference ensemble transform/smoother and constrained moving-horizon estimation with objective, residual and convergence status explicit."
+      ],
+      "acceptance": [
+        "Linear map special case moment equality; one/empty ensemble and invalid sigma weights; distinguish signed weights from PSD certificates.",
+        "Compare constrained finite estimate to exact KKT reference and test rejected/inconsistent measurement and zero-scale robustness."
+      ],
+      "later": "Approximation consistency, statistical ensemble law, nonlinear convergence/calibration and native error; UKF not general exact posterior."
+    },
+    {
+      "id": "WP-B01",
+      "title": "Spline bases, curvature and stochastic spline references",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R04-01",
+        "R04-02",
+        "R04-03",
+        "R04-04",
+        "R04-05"
+      ],
+      "reference_targets": [
+        "Extend basis recursion, Hermite/cubic/natural conditions and roughness/penalty quadratic forms; assemble tensor and thin-plate finite references.",
+        "Build arbitrary-order finite integrated-Wiener state transition and compare supported spline penalty/conditional objective."
+      ],
+      "acceptance": [
+        "Repeated/invalid knots and endpoints, reproduction of low-degree polynomials, constant/linear null spaces; compare explicit small basis matrices.",
+        "Check continuity/boundary claims at stated orders; reject inconsistent conditions; do not infer path-level IWP equivalence from matching penalty alone."
+      ],
+      "later": "Sobolev/variational minimizer law, continuum stochastic spline equivalence and approximation/error theory."
+    },
+    {
+      "id": "WP-B02",
+      "title": "GAM, adaptive/shape constrained and multiscale bases",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R04-06",
+        "R04-07",
+        "R04-08"
+      ],
+      "reference_targets": [
+        "Assemble additive models with identifiable intercept/null-space constraints, finite coefficient constraints and adaptive knot/basis proposal.",
+        "Extend wavelet/multiresolution references with finite reconstruction/energy and supported boundary/shape policies."
+      ],
+      "acceptance": [
+        "Rank-deficient design, constant response, monotonic constraints and impossible shape constraints; exact reconstruction on small wavelet grid.",
+        "Explicit constraint and selection diagnostics, no hidden removal of coefficients or identifiability claims."
+      ],
+      "later": "Statistical smoothing and model-selection consistency, adaptive approximation rates and native sparse basis implementation."
+    },
+    {
+      "id": "WP-C01",
+      "title": "Kriging, field kernels and change of support",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R05-01",
+        "R05-02",
+        "R05-03",
+        "R05-04",
+        "R05-05",
+        "R05-07",
+        "R05-19",
+        "R05-21",
+        "R05-25"
+      ],
+      "reference_targets": [
+        "Finish finite reference gaps in kriging, co-kriging, variogram fitting, drift/generalized covariance, block integration, dual and disjunctive predictors.",
+        "Use shared KKT, canonical supported Gaussian and operator/block references; verify optimality under exact covariance/variogram assumptions."
+      ],
+      "acceptance": [
+        "Constant trend/drift reproduction, joint covariance error, CND variogram condition, duplicate sites and inconsistent data.",
+        "Same support as point limit, finite block average as linear observation; compare dual and primal prediction where both are valid."
+      ],
+      "later": "Random field/process law, intrinsic higher-order continuum semantics, variogram fitting convergence and block integral error."
+    },
+    {
+      "id": "WP-C02",
+      "title": "Graph, precision, barrier and spatiotemporal models",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R05-06",
+        "R05-10",
+        "R05-11",
+        "R05-20",
+        "R05-26"
+      ],
+      "reference_targets": [
+        "Extend finite precision graph/mesh models including CAR/ICAR/SAR/BYM2 and metric-graph construction with stated constraints and normalization.",
+        "Construct admissible barrier/nonstationary and spatiotemporal models using PSD/precision structure."
+      ],
+      "acceptance": [
+        "Disconnected graph/null spaces and isolated vertex; incompatible constraints; finite space-time separable case compared to explicit assembly.",
+        "Removing cross-barrier edges must not be claimed to produce a target covariance without proof; distinguish covariance and precision."
+      ],
+      "later": "Intrinsic propriety, continuum metric/manifold/barrier law, nonseparable field construction and discretization error."
+    },
+    {
+      "id": "WP-C03",
+      "title": "Conditional and sequential field simulation",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R05-08",
+        "R05-13",
+        "R05-14",
+        "R05-15"
+      ],
+      "reference_targets": [
+        "Extend rank-aware Matheron update and sequential simulation with supplied innovations/draws and explicit neighborhood policy.",
+        "Finite turning-bands or other linear-transform reference with target covariance relation and retained observations."
+      ],
+      "acceptance": [
+        "All exact site and affine constraints preserved; reject incompatible observation; complete neighborhood agrees with sequential dense finite conditioning.",
+        "Compare finite joint mean/covariance under stated draw assumptions; approximate neighborhoods reported, no RNG law from replay."
+      ],
+      "later": "Conditional field sampling laws, Gaussian simulator RNG semantics, turning-bands and neighborhood approximation error."
+    },
+    {
+      "id": "WP-C04",
+      "title": "Transformed, categorical and non-Gaussian fields",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R05-09",
+        "R05-12",
+        "R05-16",
+        "R05-17",
+        "R05-18",
+        "R05-22",
+        "R05-23",
+        "R05-24"
+      ],
+      "reference_targets": [
+        "Extend finite compositions/rank transforms, Student-t mixtures and categorical/plurigaussian/indicator conditioning with explicit finite distributions.",
+        "Build finite field-bank or training-pattern, excursion/random-set and extreme-event references with exact normalization and event semantics."
+      ],
+      "acceptance": [
+        "Ties and zero mass, incompatible observations, composition sums and positivity, finite inverse-CDF boundaries.",
+        "Compare small conditional field bank to enumeration; distinguish categorical marginal from spatial joint law; defined handling of empty excursion."
+      ],
+      "later": "Copula/Student-t and extreme-value process laws, normal-score calibration, training-image generalization and multiple-point stochastic sampling."
+    },
+    {
+      "id": "WP-S01",
+      "title": "Factorization and structured exact solves",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R06-01",
+        "R06-02",
+        "R06-05",
+        "R06-06",
+        "R06-16",
+        "R06-17",
+        "R06-18"
+      ],
+      "reference_targets": [
+        "Extend reusable checked dense/sparse factors, semiseparable/Toeplitz/Kronecker operations and rank update/downdate with exact residuals and representation equivalence.",
+        "Complete selected inversion and pivoted Cholesky/preconditioning references with proper singular/zero-pivot semantics."
+      ],
+      "acceptance": [
+        "Compare small structured multiplication/factor/selected inverse to independent dense matrix; zero size, duplicate indices and missing grid.",
+        "Reject invalid pivot, downdate losing PSD and unsupported factor; logdet only with correct positivity."
+      ],
+      "later": "Factorization/solver totality, numerical stability, pivot/rank error and native structured storage/complexity guarantees."
+    },
+    {
+      "id": "WP-S02",
+      "title": "Structured kernel representations and interpolation",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R06-03",
+        "R06-04",
+        "R06-09",
+        "R06-10",
+        "R06-13",
+        "R06-27",
+        "R06-28"
+      ],
+      "reference_targets": [
+        "Extend half-integer Matérn state representation, positive rational/spectral feature and HSGP/KL/RFF references, SKI and tapering constructions.",
+        "Specify exact versus approximate change points, multi-fidelity and uncertain-input models/convolution with finite operator comparisons."
+      ],
+      "acceptance": [
+        "Half-integer state transition/noise boundary; interpolation row/shape validity; exact small feature Gram vs constructed kernel.",
+        "Small same-model and approximation examples with discrepancy recorded; invalid hyperparameters rejected."
+      ],
+      "later": "Continuous spectral approximation and state-space correspondence, random feature error, uncertain-input integral and native performance."
+    },
+    {
+      "id": "WP-S03",
+      "title": "Iterative and matrix-free solver certificates",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R06-07",
+        "R06-15",
+        "R06-19",
+        "R06-20",
+        "R06-21",
+        "R06-22"
+      ],
+      "reference_targets": [
+        "Extend block CG/MINRES/GMRES, Lanczos and trace/SLQ, BBMM/LOVE/matrix function reference contracts with accepted residuals and finite spectral assumptions.",
+        "Plan operator composition, preconditioner and execution paths with explicit resource/accuracy bounds where provable."
+      ],
+      "acceptance": [
+        "Small SPD and indefinite systems (use solver-appropriate conditions), breakdown and zero residual, max iterations, invalid preconditioner.",
+        "Compare exact probe/trace, covariance marginal and matrix-function small cases; report residual vs actual error and no hidden dense materialization claim."
+      ],
+      "later": "Convergence/rate and probabilistic estimator bounds, stable finite precision, parallel/GPU correspondence and measured resources."
+    },
+    {
+      "id": "WP-S04",
+      "title": "Approximate GP inference and hierarchies",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R06-08",
+        "R06-11",
+        "R06-12",
+        "R06-14",
+        "R06-23",
+        "R06-24",
+        "R06-25",
+        "R06-26"
+      ],
+      "reference_targets": [
+        "Extend FITC/VFE/SVGP and online variants, Vecchia/NNGP and hybrid conditioning, hierarchical/multipole/skeleton/multiresolution, constrained GP references.",
+        "Prove finite objective, PSD, reconstruction, rank/support and exact limiting cases, with approximation type explicit."
+      ],
+      "acceptance": [
+        "Full inducing set where reference exact, restricted neighbor order and invalid neighbors, singular inducing covariance and incompatible hard constraints.",
+        "Distinguish exact Vecchia model reconstruction from approximation to arbitrary dense GP; compare finite objectives and posterior error where defined."
+      ],
+      "later": "Variational law/ELBO and approximation convergence/error, hierarchical approximation bounds and scalable native algorithms."
+    },
+    {
+      "id": "WP-L01",
+      "title": "Non-Gaussian likelihood and local approximations",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R10-01",
+        "R10-02",
+        "R10-03"
+      ],
+      "reference_targets": [
+        "Define finite likelihood/score domain and observation semantics for count, binary, robust, censored, ordinal and compositional data.",
+        "Extend checked Laplace/EP/VI/INLA components with accepted-update certificates, explicit normalization and termination/status."
+      ],
+      "acceptance": [
+        "Zero counts, impossible outcomes, extreme/invalid parameters, zero likelihood and singular latent Gaussian.",
+        "Tiny finite normalized posterior enumeration; compare local approximation only as approximation, rejected site or nonconvergence visible."
+      ],
+      "later": "Probability law, ELBO/EP/Laplace target correspondence, approximation accuracy and continuous integration/normalization."
+    },
+    {
+      "id": "WP-L02",
+      "title": "Warped/deep/multi-output models and inference provider",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R10-04",
+        "R10-05"
+      ],
+      "reference_targets": [
+        "Define composed observation/latent model contracts, output mapping and explicit non-Gaussian transformations.",
+        "Extend marginal objective and conditional latent reference with checked support; isolate AxiomInfer adapter obligations."
+      ],
+      "acceptance": [
+        "Identity warp/single layer reduces to existing GP; invalid output/latent shape or unsupported likelihood rejected.",
+        "Exact finite latent marginal and reconstruction comparison where tractable; no assumption composition remains Gaussian."
+      ],
+      "later": "Nonlinear process law, posterior inference/approximation accuracy, actual AxiomInfer API integration."
+    },
+    {
+      "id": "WP-I01",
+      "title": "Numerical, derivative and inference provider contracts",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R12-01",
+        "R12-02",
+        "R12-07",
+        "R12-08",
+        "R12-09",
+        "R12-10",
+        "R12-11"
+      ],
+      "reference_targets": [
+        "Extend typed operator/adjoint and tangent/implicit derivative relations; enforce checked marginal objective, conditional support and latent reconstruction.",
+        "Provide shared finite conformance cases without importing optional repositories."
+      ],
+      "acceptance": [
+        "Wrong operator shape/residual, invalid rank witness, incompatible latent conditioning and gradient tangent sign tested.",
+        "Same output across two valid providers; unsupported derivative or Hessian explicitly reported."
+      ],
+      "later": "Differentiability theorem and native derivative rules; actual AxiomAD/AxiomInfer adapters pinned and tested."
+    },
+    {
+      "id": "WP-I02",
+      "title": "Errors, provenance, RNG tape and provider negotiation",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R12-04",
+        "R12-14",
+        "R12-15",
+        "R12-17"
+      ],
+      "reference_targets": [
+        "Extend compatible endpoint/norm/unit error certificates, strict model/approximation policy and provider capability selection.",
+        "Reference deterministic RNG tape/counter allocation and replay, version/evidence consistency and cross-repository conformance schemas."
+      ],
+      "acceptance": [
+        "Counter overlap, exhaustion, mismatched key/version, declared bound without checked witness, incompatible units and provider capability.",
+        "No false proof inheritance through provider metadata; distinguish deterministic addresses from distributional independence."
+      ],
+      "later": "Actual RNG distribution laws, machine counters/concurrency, evidence authentication and cross-library/native replay."
+    },
+    {
+      "id": "WP-I03",
+      "title": "Geometry, layouts and ABI model lifecycle",
+      "priority": 2,
+      "phase": "reference",
+      "subjects": [
+        "R12-03",
+        "R12-12",
+        "R12-13",
+        "R12-16",
+        "R12-18"
+      ],
+      "reference_targets": [
+        "Complete finite typed geometry and aggregation contracts and serialization schema semantics with version negotiation.",
+        "Extend handle lifecycle/access and layout checks for ownership, invalid transitions, index ranges and mutable vs read-only views."
+      ],
+      "acceptance": [
+        "Wrong coordinate frame/units, invalid mesh or barycentric/aggregation weights; transpose/stride and empty shapes.",
+        "Stale/double-free or invalid handle transition rejected in reference; version mismatch explicit; no native memory guarantee from finite algebra."
+      ],
+      "later": "AxiomGeo exchange adapter, actual serialization, C ABI pointer/layout/ownership safety and cross-language integration."
+    },
+    {
+      "id": "WP-I04",
+      "title": "Native refinement, bindings and benchmarks",
+      "priority": 3,
+      "phase": "delivery",
+      "subjects": [
+        "R12-05",
+        "R12-06"
+      ],
+      "reference_targets": [
+        "Delivery package: preserve finite fixture schemas and specify operation-by-operation refinement/error/ABI obligations for the next stages.",
+        "Do not claim L2 completion for planned native or binding delivery. Start implementation only per approved stage and vertical-slice gate."
+      ],
+      "acceptance": [
+        "Native dense GP and rank-aware condition fixture match Lean; verify invalid inputs, numerical error contract, and actual cross-language ABI conformance.",
+        "Independent pinned benchmark fixtures report unsupported/failed outcomes, timing and peak memory; evidence bound to revision and actual execution path."
+      ],
+      "later": "Native extraction/IEEE/RNG/safety correspondence (L4), Python/R/Julia delivery and platform release approval."
+    }
+  ]
+}
